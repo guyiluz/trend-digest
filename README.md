@@ -1,8 +1,9 @@
 # RepoStack app
 
-A RepoStack app: plain HTML and JavaScript on GitHub Pages, with its data,
-sign-in and background jobs in this GitHub repo. No build step and nothing
-to install besides Node.js, git and the GitHub CLI.
+A morning digest reader in Hebrew: trending GitHub projects, live mentions,
+Reddit and Hacker News, with likes, a to-try list, notes, hidden items and
+followed topics that shape the next digests. Built with RepoStack: plain
+HTML and JavaScript on GitHub Pages, with its data in this GitHub repo.
 
 ## Develop
 

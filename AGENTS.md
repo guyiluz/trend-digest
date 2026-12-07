@@ -21,10 +21,16 @@ nothing. Docs: `.agents/README.md`. Runbooks, in `.agents/runbooks/`:
 
 ## Files
 
-- `app/index.html`: the page. It imports `./repostack.js`, `./repostack.config.js` and `./app.js`.
-- `app/app.js`: the code. `start(document, client)` signs in with a token, lists notes and adds them.
-- `app/repostack.config.js`: the collections and their schemas. The only config file.
-- `functions/*.js`: background jobs, one per file, named after the file.
+- `app/index.html`: the page shell (Hebrew, RTL): sign-in, and four views: day, saved, archive, topics.
+- `app/app.js`: the code. `start(document, client)` signs in, loads editions, marks, topics and requests, and draws the views from the URL hash (`#/day/<date>[/<item key>]`, `#/saved`, `#/archive`, `#/topics`).
+- `app/html.js`: DOM helpers and `safeHtml`, which keeps only plain formatting tags from the digest's rich text.
+- `app/topics.js`: automatic topics from item text and the "fits you" score. Also used by `scripts/prefs.mjs`.
+- `app/style.css`: the digest's dark design plus the app's controls.
+- `app/repostack.config.js`: collections: `days` (one row per digest, id = date), `editions` (small index row per day), `marks` (liked, to try, tried with a note, hidden), `topics` (follow or mute), `requests` (research in depth).
+- `lib/html-to-day.mjs`: turns a digest HTML page into a `days` row.
+- `scripts/publish-day.mjs`: writes `days` and `editions` rows from digest pages to the data branch, validates, and pushes with `--push`. `--close <ids>` marks research requests done.
+- `scripts/prefs.mjs`: prints the reader's marks, topics and open requests as JSON for the morning digest.
+- No jobs in `functions/`: the digest is built on the owner's computer and published with `scripts/publish-day.mjs`.
 
 ## Data
 

@@ -189,7 +189,8 @@ export function start(page, client) {
     return null
   }
 
-  const fitBadge = (item, w) => (scoreItem(item, w, follows()) >= FIT_SCORE ? h('span', { className: 'fit', text: 'מתאים לך' }) : null)
+  let fitKeys = new Set()
+  const fitBadge = (item) => (fitKeys.has(item.key) ? h('span', { className: 'fit', text: 'מתאים לך' }) : null)
   const titleNode = (item) => (isHttp(item.url) ? h('a', { href: item.url, target: '_blank', rel: 'noreferrer', text: item.title }) : item.title)
 
   const wire = (node, item) => {
@@ -252,6 +253,7 @@ export function start(page, client) {
       const area = node.querySelector('.mark-area')
       const item = node._item
       if (area && item) area.replaceWith(actions(item))
+      if (item && node.closest('#view-day')) node.hidden = !filters.showHidden && isHidden(item)
     }
     if (!$('#view-saved').hidden) renderSaved()
     if (!$('#view-topics').hidden) renderTopics()
@@ -311,12 +313,15 @@ export function start(page, client) {
         ? [...list].sort((a, b) => scoreItem(b, w, follows()) - scoreItem(a, w, follows()) || a.index - b.index)
         : list
 
-    const fits = items
-      .filter((item) => !['brief', 'alert'].includes(item.section) && !isHidden(item) && !read.has(item.key))
+    // "Fits you": the five best-scoring items of the day, and only above a floor.
+    const ranked = items
+      .filter((item) => !['brief', 'alert'].includes(item.section) && !isHidden(item))
       .map((item) => [item, scoreItem(item, w, follows())])
       .filter(([, score]) => score >= FIT_SCORE)
       .sort((a, b) => b[1] - a[1])
-      .slice(0, 3)
+      .slice(0, 5)
+    fitKeys = new Set(ranked.map(([item]) => item.key))
+    const fits = ranked.filter(([item]) => !read.has(item.key) && !marks.get(item.key)?.liked).slice(0, 3)
     $('#foryou-wrap').hidden = fits.length === 0
     $('#foryou').replaceChildren(
       ...fits.map(([item]) =>

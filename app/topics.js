@@ -5,7 +5,7 @@ export const TOPICS = [
   ['Claude', /claude|anthropic|opus|sonnet|haiku/i],
   ['סוכנים', /agent|סוכנ/i],
   ['MCP', /\bmcp\b/i],
-  ['מודלים מקומיים', /llama|gguf|ollama|qwen|vllm|lm studio|מקומי|vram|quant/i],
+  ['מודלים מקומיים', /llama|gguf|ollama|qwen|vllm|lm studio|מודל(?:ים)? מקומי|local (?:model|llm)|vram|quantiz|קוונטיז/i],
   ['אבטחה', /security|vulnerab|אבטח|פריצ|זדוני|גניב|injection|הזרק|דליפ/i],
   ['כלי פיתוח', /\bcli\b|\bide\b|terminal|טרמינל|vs ?code|neovim|git\b|debug/i],
   ['ממשק ועיצוב', /\bui\b|design|עיצוב|ממשק|css|figma/i],

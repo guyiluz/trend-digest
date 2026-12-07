@@ -31,7 +31,13 @@ const topics = safe('topics')
 const requests = safe('requests')
 const brief = ({ title, url, section, day, note }) => ({ title, url, section, day, ...(note ? { note } : {}) })
 
-const weights = [...topicWeights(marks, new Map())].sort((a, b) => b[1] - a[1])
+const markedDays = new Set(marks.map((mark) => mark.day))
+const items = new Map(
+  safe('days')
+    .filter((day) => markedDays.has(day.date))
+    .flatMap((day) => day.items.map((item) => [item.key, item])),
+)
+const weights = [...topicWeights(marks, items)].sort((a, b) => b[1] - a[1])
 console.log(
   JSON.stringify(
     {
