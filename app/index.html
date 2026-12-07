@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RepoStack app</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <form id="sign-in" hidden>
+      <h1>Sign in</h1>
+      <p>
+        Paste a GitHub token that can read and write this repo.
+        <a id="create-token" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">Create a token</a>
+      </p>
+      <p>
+        Added as a collaborator to someone's personal repo?
+        <a id="create-classic-token" href="https://github.com/settings/tokens/new?scopes=repo" target="_blank" rel="noreferrer">Create a classic token</a>
+        instead.
+      </p>
+      <input name="token" type="password" aria-label="GitHub token" required />
+      <button>Sign in</button>
+    </form>
+    <main id="notes" hidden>
+      <header>
+        Signed in as <span id="user"></span>
+        <button id="sign-out" type="button">Sign out</button>
+      </header>
+      <h1>Notes</h1>
+      <form id="add-note">
+        <input name="text" aria-label="New note" required />
+        <button>Add</button>
+      </form>
+      <ul id="note-list"></ul>
+    </main>
+    <p id="status" role="status"></p>
+    <script type="module">
+      import { createClient } from './repostack.js'
+      import config from './repostack.config.js'
+      import { start } from './app.js'
+
+      start(document, await createClient({ config }))
+    </script>
+  </body>
+</html>
