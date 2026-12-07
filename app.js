@@ -1,4 +1,4 @@
-import { ConflictError, ValidationError, tokenSetupUrl } from './repostack.js'
+import { ConflictError, ForgeError, ValidationError, tokenSetupUrl } from './repostack.js'
 import { el, hebrewDate, isHttp, safeHtml } from './html.js'
 import { TOPICS, matchesTopic, scoreItem, topicWeights, topicsOf } from './topics.js'
 
@@ -463,7 +463,7 @@ export function start(page, client) {
       topics = topics.map((other) => (other.id === row.id ? row : other))
     } catch (error) {
       show(describe(error))
-      topics = await db.topics.list()
+      topics = await safeList(db.topics)
     }
     renderTopics()
   }
@@ -473,7 +473,7 @@ export function start(page, client) {
       topics = topics.filter((other) => other.id !== topic.id)
     } catch (error) {
       show(describe(error))
-      topics = await db.topics.list()
+      topics = await safeList(db.topics)
     }
     renderTopics()
   }
@@ -549,7 +549,7 @@ export function start(page, client) {
   window.addEventListener('visibilitychange', async () => {
     if (document.visibilityState !== 'visible' || !db) return
     try {
-      const fresh = await db.editions.list()
+      const fresh = await safeList(db.editions)
       if (fresh.length !== editions.length) {
         editions = fresh.sort((a, b) => a.date.localeCompare(b.date))
         show('יש סיכום חדש')
@@ -559,9 +559,18 @@ export function start(page, client) {
   })
 
   // Sign-in
+  // A collection with no rows yet has no folder on GitHub, and list() answers "not found".
+  const safeList = async (collection) => {
+    try {
+      return await collection.list()
+    } catch (error) {
+      if (error instanceof ForgeError && /not found/i.test(error.message)) return []
+      throw error
+    }
+  }
   const loadMarks = async () => {
     marks.clear()
-    for (const row of await db.marks.list()) marks.set(row.item, row)
+    for (const row of await safeList(db.marks)) marks.set(row.item, row)
   }
   const signIn = $('#sign-in')
   const signedIn = async (session) => {
@@ -573,7 +582,7 @@ export function start(page, client) {
     db = client.db()
     show('טוען…', true)
     try {
-      const [editionRows, , topicRows, requestRows] = await Promise.all([db.editions.list(), loadMarks(), db.topics.list(), db.requests.list()])
+      const [editionRows, , topicRows, requestRows] = await Promise.all([safeList(db.editions), loadMarks(), safeList(db.topics), safeList(db.requests)])
       editions = editionRows.sort((a, b) => a.date.localeCompare(b.date))
       topics = topicRows
       requests = requestRows
