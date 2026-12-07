@@ -1,0 +1,40 @@
+name: repostack validate
+on:
+  push:
+    branches:
+      - data
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: repostack-validate
+  cancel-in-progress: false
+  queue: max
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: .repostack-data
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: |
+          set -o pipefail
+          node repostack.mjs validate --revert 2>&1 | tee "$RUNNER_TEMP/repostack-validate-report.txt"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSTACK_DATA_DIR: .repostack-data
+          REPOSTACK_BEFORE: ${{ github.event.before }}
+          REPOSTACK_AFTER: ${{ github.event.after }}
+      - if: failure()
+        run: |
+          gh issue create --title "RepoStack: invalid data pushed to $GITHUB_REF_NAME" --body-file "$RUNNER_TEMP/repostack-validate-report.txt"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
