@@ -1,39 +1,107 @@
 <!doctype html>
-<html lang="en">
+<html lang="he" dir="rtl">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RepoStack app</title>
+    <meta name="description" content="סיכום בוקר של פרויקטים, אזכורים, Reddit ו־Hacker News, עם סימונים אישיים." />
+    <title>דברים מעניינים</title>
     <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Heebo:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <form id="sign-in" hidden>
-      <h1>Sign in</h1>
+    <header class="nav"><div class="container">
+      <span class="wordmark">דברים מעניינים</span>
+      <nav class="tabs" id="tabs" aria-label="מסכים" hidden>
+        <a href="#/day" data-tab="day">היום</a>
+        <a href="#/saved" data-tab="saved">שמורים</a>
+        <a href="#/archive" data-tab="archive">ארכיון</a>
+        <a href="#/topics" data-tab="topics">נושאים</a>
+      </nav>
+      <div class="who" id="who" hidden><span id="user"></span><button class="btn" id="sign-out" type="button">יציאה</button></div>
+    </div></header>
+
+    <form id="sign-in" class="container signin" hidden>
+      <h1>כניסה</h1>
+      <p>הסימונים שלך נשמרים בריפו בגיטהאב, ולכן הכניסה היא עם GitHub token. מספיק פעם אחת בכל מכשיר.</p>
       <p>
-        Paste a GitHub token that can read and write this repo.
-        <a id="create-token" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">Create a token</a>
+        <a id="create-token" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">ליצור token</a>:
+        תחת Repository access לבחור Only select repositories ואת <code>trend-digest</code>.
       </p>
       <p>
-        Added as a collaborator to someone's personal repo?
-        <a id="create-classic-token" href="https://github.com/settings/tokens/new?scopes=repo" target="_blank" rel="noreferrer">Create a classic token</a>
-        instead.
+        שותפים לריפו של חשבון אישי צריכים
+        <a id="create-classic-token" href="https://github.com/settings/tokens/new?scopes=public_repo" target="_blank" rel="noreferrer">classic token</a>
+        במקום.
       </p>
-      <input name="token" type="password" aria-label="GitHub token" required />
-      <button>Sign in</button>
+      <div class="row">
+        <input class="field" name="token" type="password" aria-label="GitHub token" autocomplete="off" required />
+        <button class="btn primary">כניסה</button>
+      </div>
     </form>
-    <main id="notes" hidden>
-      <header>
-        Signed in as <span id="user"></span>
-        <button id="sign-out" type="button">Sign out</button>
-      </header>
-      <h1>Notes</h1>
-      <form id="add-note">
-        <input name="text" aria-label="New note" required />
-        <button>Add</button>
-      </form>
-      <ul id="note-list"></ul>
+
+    <main id="app" hidden>
+      <section id="view-day" hidden>
+        <section class="hero"><div class="container">
+          <time id="day-date"></time>
+          <h1 id="day-title"></h1>
+          <ul class="brief" id="brief"></ul>
+        </div></section>
+        <div class="tools"><div class="container">
+          <div class="daynav">
+            <button class="btn" id="prev-day" type="button">→ יום קודם</button>
+            <button class="btn" id="next-day" type="button">יום הבא ←</button>
+          </div>
+          <div class="chips" id="section-chips" role="group" aria-label="מקור"></div>
+          <select class="field" id="verdict" aria-label="המלצה">
+            <option value="">כל ההמלצות</option>
+            <option value="good">שווה לנסות</option>
+            <option value="watch">לעקוב</option>
+            <option value="warn">זהירות</option>
+          </select>
+          <select class="field" id="order" aria-label="סדר">
+            <option value="fit">בשבילך קודם</option>
+            <option value="page">לפי הסדר</option>
+          </select>
+          <input class="field" id="search" type="search" placeholder="חיפוש ביום הזה" aria-label="חיפוש ביום הזה" />
+          <label class="check"><input type="checkbox" id="hide-read" /> בלי מה שקראתי</label>
+          <button class="btn" id="mark-all-read" type="button">סמן הכול כנקרא</button>
+        </div></div>
+        <section class="section" id="foryou-wrap" hidden><div class="container">
+          <div class="section-head"><h2>הכי מתאים לך היום</h2><p>לפי מה שאהבת, מה שסימנת לנסות והנושאים שבחרת לעקוב אחריהם.</p></div>
+          <div class="foryou" id="foryou"></div>
+        </div></section>
+        <div id="day-sections"></div>
+        <div class="container"><p class="muted-line" id="hidden-line" hidden></p></div>
+      </section>
+
+      <section id="view-saved" class="section" hidden><div class="container">
+        <div class="section-head"><h2>שמורים</h2><p>כל מה שסימנת, מכל הימים.</p></div>
+        <div class="chips" id="saved-chips" role="group" aria-label="סוג סימון" style="margin-bottom: var(--s5)"></div>
+        <ul class="rows" id="saved-list"></ul>
+      </div></section>
+
+      <section id="view-archive" class="section" hidden><div class="container">
+        <div class="section-head"><h2>ארכיון</h2><p>כל הסיכומים. לחיצה פותחת את היום.</p></div>
+        <input class="field" id="archive-search" type="search" placeholder="חיפוש בכותרות" aria-label="חיפוש בכותרות" style="margin-bottom: var(--s5)" />
+        <ul class="rows" id="archive-list"></ul>
+      </div></section>
+
+      <section id="view-topics" class="section" hidden><div class="container">
+        <div class="section-head"><h2>נושאים</h2><p>נושא במעקב מקפיץ פריטים למעלה. נושא מושתק מסתיר אותם, חוץ ממה שכבר אהבת.</p></div>
+        <form class="add-topic" id="add-topic">
+          <input class="field" name="name" maxlength="60" placeholder="למשל: MCP, Qwen, Rust" aria-label="נושא" required />
+          <button class="btn primary" name="mode" value="follow">לעקוב</button>
+          <button class="btn" name="mode" value="mute">להשתיק</button>
+        </form>
+        <ul class="rows" id="topic-list"></ul>
+        <div class="section-head" style="margin-top: var(--s7)"><h2>מה מעניין אותך</h2><p>משקל לכל נושא אוטומטי, מחושב מהסימונים: אהבתי ולנסות מוסיפים, לא מעניין מוריד.</p></div>
+        <div class="weights" id="weights"></div>
+      </div></section>
     </main>
-    <p id="status" role="status"></p>
+
+    <footer class="footer"><div class="container">נאסף כל בוקר מ־Trendshift, Reddit ו־Hacker News. הסימונים נשמרים בריפו ציבורי, כך שכל אחד יכול לראות אותם.</div></footer>
+    <p id="status" class="status" role="status"></p>
     <script type="module">
       import { createClient } from './repostack.js'
       import config from './repostack.config.js'
