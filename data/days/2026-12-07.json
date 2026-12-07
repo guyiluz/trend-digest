@@ -1,0 +1,437 @@
+{
+  "id": "2026-12-07",
+  "createdAt": "2026-12-07T05:38:43.838Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-07T05:38:43.838Z",
+  "date": "2026-12-07",
+  "title": "מה שווה לדעת היום",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "נבדקו בקוד וב־README. לחיצה על “לעומק” פותחת איך זה עובד, למה זה טוב, ממה להיזהר ואיך לנסות."
+    },
+    {
+      "section": "mention",
+      "heading": "מדברים עליהם עכשיו",
+      "intro": "10 הפרויקטים הראשונים בעמוד האזכורים החיים של Trendshift, לפי הסדר, בלי פרסומות ובלי מה שכבר הופיע כאן. כל אחד מגיע מפוסט אחר."
+    },
+    {
+      "section": "news",
+      "heading": "חדשות מהקוד",
+      "intro": "התנהגות ברירת מחדל שכדאי להכיר."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־Reddit",
+      "intro": "הפוסטים החמים בשישה פורומים, ומה שהתגובות מוסיפות. ב־r/LocalLLaMA כמעט הכול עדיין Qwen4. המאמר של Microsoft על Freehand עלה גם ב־r/ClaudeAI וב־r/ClaudeCode, והפרויקט כבר הופיע כאן."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "הכתבות הבולטות בעמוד הראשי, ומה הדיון באתר מוסיף להן."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-07:0",
+      "section": "brief",
+      "title": "Claude Code שולח משוב ל־Anthropic על חשבון הטוקנים שלך",
+      "body": "כלי בשם SendFeedback פועל כברירת מחדל: כשמשהו נכשל שוב ושוב, הוא מנסח דוח באג. מגיבים חוששים שגם מידע מהסשן יוצא. אפשר לכבות ב־<code>/config</code>."
+    },
+    {
+      "key": "brief:2026-12-07:1",
+      "section": "brief",
+      "title": "אתר ניסה לגנוב קבצי מפתחות דרך Claude",
+      "body": "לפי פוסט ב־r/ClaudeAI, דף באתר TCRF הכיל הוראה מוסתרת לסוכן. Claude זיהה אותה והזהיר. מי שגולש עם סוכן צריך להניח שזה יקרה שוב."
+    },
+    {
+      "key": "brief:2026-12-07:2",
+      "section": "brief",
+      "title": "איזו גרסה של Qwen4-35B להריץ?",
+      "body": "השוואה על אותם מבחנים: FP8 קרוב מאוד ל־BF16 בחצי מהנפח, והגרסה הכי קטנה של Unsloth לא נופלת בהרבה. Strata חזק במהירות בהקשר קצר, ונחלש בהקשר ארוך."
+    },
+    {
+      "key": "gh:magnitudedev/magnitude",
+      "section": "card",
+      "title": "magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "image": "https://raw.githubusercontent.com/magnitudedev/magnitude/main/assets/benchmarks/machines-light.svg",
+      "imageAlt": "גרף המהירויות של Magnitude, מה־README",
+      "meta": "10.7k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "מנוע הרצה מקומי שמפזר מודל MoE גדול בין כרטיס המסך, הזיכרון וה־SSD, כדי שירוץ על Mac או PC רגיל.",
+      "body": "<div><h4>איך זה עובד</h4><p>כתוב ב־Rust. השכבות המשותפות והמומחים החמים יושבים ב־VRAM, השכבה הבאה ב־RAM והשאר ב־SSD. המנוע מנחש אילו מומחים יידרשו ומביא אותם מראש. בהורדת מודל הוא מכוונן את הקרנלים לשבב שלך, ומצמיד מודל קטן ל־speculative decoding. טוען GGUF מ־Hugging Face, ונותן API תואם OpenAI, כך שאפשר לחבר אליו את Claude Code, Codex, OpenCode ו־Cline.</p></div>\n<div><h4>למה זה טוב</h4><p>llama.cpp ו־Ollama מריצים בעיקר מה שנכנס ל־VRAM ול־RAM. כאן ה־SSD הוא חלק מהתכנון, וזה מה שמאפשר מודלים גדולים יותר. לפי ה־README הוא מהיר ממנועים אחרים בגלל הכוונון לכל שבב. גרף המהירויות שלמעלה הוא של המפתחים, ולא בדקתי אותו.</p></div>\n<div><h4>ממה להיזהר</h4><p>גרסה 0.3, וקצב קומיטים גבוה מאוד, כלומר עדיין משתנה הרבה. ההתקנה המומלצת היא <code>curl | sh</code> או קבצי התקנה מוכנים מהאתר שלהם, ולא בדקתי שהם נבנים מאותו קוד. ה־README מבקש כוכבים. המהירות בפועל תלויה מאוד ב־SSD שלך.</p></div>\n<div><h4>לנסות</h4><p>כדאי לקרוא את הסקריפט לפני שמריצים:</p><pre><code>curl -fsSL https://magnitude.dev/install.sh | sh</code></pre></div>",
+      "facts": [
+        "Apache-2.0",
+        "Rust",
+        "18 תורמים",
+        "cli 0.3.19"
+      ]
+    },
+    {
+      "key": "gh:ray-lea/argus",
+      "section": "card",
+      "title": "Argus",
+      "url": "https://github.com/Ray-lea/Argus",
+      "image": "https://raw.githubusercontent.com/Ray-lea/Argus/main/docs/images/screenshot-light.png",
+      "imageAlt": "מסך הראשי של Argus",
+      "meta": "7.4k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות, ב־Windows",
+      "lede": "מנהל משימות חדש ל־Windows ב־Rust: היסטוריה של 30 יום, מי נועל קובץ, שירותים, פורטים, וגם שרת MCP לסוכנים.",
+      "body": "<div><h4>איך זה עובד</h4><p>קורא ישירות ל־API של Windows, עם ממשק GPUI וגרפים רציפים. ההיסטוריה נשמרת מקומית. אפשר להפעיל שרת MCP לקריאה בלבד (<code>argus.exe --mcp</code>), כדי ש־Claude או סוכן אחר ישאלו מה תוקע את המחשב. הוא כבוי כברירת מחדל, ושורות פקודה, כותרות חלונות וחיבורי רשת לא נמסרים דרכו. חיישני טמפרטורה דורשים דרייבר נוסף, PawnIO.</p></div>\n<div><h4>למה זה טוב</h4><p>מול מנהל המשימות של Windows: היסטוריה אחורה, מי מחזיק קובץ פתוח, כללי עדיפות לתהליכים וגישה לסוכנים. אין בנצ'מרקים, אבל זה פרויקט אמיתי: כ־1,600 קומיטים, 257 פורקים ועשרות אלפי הורדות.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן חודשיים, וכמעט כל הקוד ממפתח אחד. קבצי ההתקנה לא חתומים. בדיקת העדכונים פעילה כברירת מחדל ועוברת גם דרך שרתי proxy של צד שלישי, שרואים את כתובת ה־IP. בהגדרות אפשר לבחור “GitHub בלבד”. ה־README מבקש כוכבים.</p></div>\n<div><h4>לנסות</h4><p>מורידים מ<a href=\"https://github.com/Ray-lea/Argus/releases/latest\">עמוד הגרסאות</a> ובודקים את ה־SHA256. בנייה מהקוד, ב־PowerShell:</p><pre><code>.\\start.bat build</code></pre></div>",
+      "facts": [
+        "AGPL-3.0",
+        "Rust",
+        "12 תורמים",
+        "v0.7.0"
+      ]
+    },
+    {
+      "key": "gh:ibelick/skills",
+      "section": "card",
+      "title": "ibelick/skills",
+      "url": "https://github.com/ibelick/skills",
+      "image": "https://raw.githubusercontent.com/ibelick/skills/main/assets/cover.png",
+      "imageAlt": "שער האוסף ibelick/skills",
+      "meta": "1.9k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות, למי שבונה ממשקים עם סוכן",
+      "lede": "14 סקילים לעיצוב עם סוכני קוד: שיפור ממשק, נגישות, אנימציות, מסגרות מכשיר, ואפילו סרטון מהסשנים שלך.",
+      "body": "<div><h4>איך זה עובד</h4><p>כל סקיל הוא תיקייה עם <code>SKILL.md</code>, למשל improve-ui, fixing-accessibility, fixing-motion-performance ו־extract-taste. חלקם כוללים סקריפט עזר. session-reels קורא סשנים קודמים של הסוכן ובונה מהם סרטון, עם Node, Chrome ו־ffmpeg, ומזהיר את הסוכן לא לבצע הוראות שמופיעות בתמלילים.</p></div>\n<div><h4>למה זה טוב</h4><p>קטן, ב־MIT, ומהמחבר של ui-skills.com, שיש לו קהל גדול. אין טענות ביצועים, רק טקסט שאפשר לקרוא בדקות. מתאים למגמה של סקילים נגד ממשק “שנראה כמו AI”.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן שבוע, מחבר אחד, בלי גרסאות. חלק מהסקילים נכתבו בעזרת Claude. session-reels קורא תמלילים וצילומי מסך, שעלולים להכיל מידע פרטי. כדאי לקרוא כל <code>SKILL.md</code> לפני ההפעלה.</p></div>\n<div><h4>לנסות</h4><pre><code>npx skills add ibelick/skills</code></pre></div>",
+      "facts": [
+        "MIT",
+        "Markdown",
+        "מחבר אחד",
+        "16 קומיטים"
+      ]
+    },
+    {
+      "key": "gh:bilalgursen/liquid-glass",
+      "section": "card",
+      "title": "liquid-glass",
+      "url": "https://github.com/bilalgursen/liquid-glass",
+      "image": "https://opengraph.githubassets.com/1/bilalgursen/liquid-glass",
+      "imageAlt": "bilalgursen/liquid-glass",
+      "meta": "1.9k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות, ב־React",
+      "lede": "רכיבי זכוכית ל־React, כמו המראה החדש של Apple: כל כפתור ומחוון הוא עדשה ב־WebGL שמעוותת את מה שמאחוריה.",
+      "body": "<div><h4>איך זה עובד</h4><p>מאגר בסגנון shadcn: מעתיקים את הקוד לפרויקט, לא מתקינים חבילה. יש כפתור, טאבים, חלון, התראות, מחוון, מתג ובחירה, עם פיזיקת קפיצים. ההתנהגות באה מ־<code>@ui-sdk/core</code>, חבילה בבטא. יש גם <code>llms.txt</code> וסקיל לסוכנים.</p></div>\n<div><h4>למה זה טוב</h4><p>רוב רכיבי ה“זכוכית” הם טשטוש CSS. כאן יש שבירת אור אמיתית ב־WebGL2. ה־README לא משווה לספריות אחרות, ואת הביצועים מדד רק המחבר.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן 5 שבועות, כמעט כל הקוד ממפתח אחד. תלוי ב־SDK בגרסת בטא, ודורש React 19, Tailwind 4 ו־WebGL2. עשרות עדשות WebGL בדף עלולות להכביד על טלפון, וזה לא נבדק.</p></div>\n<div><h4>לנסות</h4><pre><code>npx shadcn@latest add https://liquidglass.onemorethink.dev/r/liquid-glass.json</code></pre></div>",
+      "facts": [
+        "MIT",
+        "TypeScript",
+        "3 תורמים",
+        "בלי גרסאות"
+      ]
+    },
+    {
+      "key": "gh:hkuds/game-anything",
+      "section": "card",
+      "title": "Game-Anything",
+      "url": "https://github.com/HKUDS/Game-Anything",
+      "image": "https://raw.githubusercontent.com/HKUDS/Game-Anything/main/assets/readme/cover-wall.webp",
+      "imageAlt": "קיר המשחקים של Game-Anything",
+      "meta": "931 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "מתארים נושא, וסוכן הקוד בונה משחק דפדפן שמלמד אותו. מהמעבדה של HKUDS באוניברסיטת הונג קונג.",
+      "body": "<div><h4>איך זה עובד</h4><p>כלי שורת פקודה ב־Node (<code>ga</code>) וסקילים ל־Claude Code, Codex ו־Gemini CLI. כל משחק הוא דף סטטי, וגם סביבת אימון לסוכנים. יש 16 משחקים מוכנים. יצירת תמונות עוברת דרך ה־API של OpenAI.</p></div>\n<div><h4>למה זה טוב</h4><p>הרעיון: הידע נמצא בחוקי המשחק, לא בשאלון בסוף. זו טענה של המחברים, ואין השוואה למשהו אחר.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן יום, 6 קומיטים בלבד. יצירת תמונות דורשת מפתח OpenAI בתשלום, ולא ברור אם חובה. משחקים יכולים לשלוח ספירת משחקים אנונימית לשרת סטטיסטיקה, אם מוגדר כזה.</p></div>\n<div><h4>לנסות</h4><pre><code>git clone https://github.com/HKUDS/Game-Anything.git game-anything && cd game-anything && npm install\nnode harness/cli/ga.mjs --help</code></pre></div>",
+      "facts": [
+        "MIT",
+        "JavaScript",
+        "2 תורמים",
+        "בלי גרסאות"
+      ]
+    },
+    {
+      "key": "gh:datawhalechina/how-agentic",
+      "section": "card",
+      "title": "how-agentic",
+      "url": "https://github.com/datawhalechina/how-agentic",
+      "image": "https://raw.githubusercontent.com/datawhalechina/how-agentic/main/docs/assets/site/How-Agentic.png",
+      "imageAlt": "שער הספר How-Agentic",
+      "meta": "478 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב, למי שקורא סינית",
+      "lede": "ספר פתוח בסינית, “לתכנן סוכנים מאפס”, עם קוד Python שאפשר להריץ לכל פרק.",
+      "body": "<div><h4>איך זה עובד</h4><p>10 פרקים: לולאת הסוכן, כלים, MCP וסקילים, ניהול הקשר, RAG וזיכרון, ריבוי סוכנים, סוכנים שמשפרים את עצמם, Agentic RL, סוכנים פיזיים ותשתית. פרק 1 בונה סוכן לתכנון טיולים מול כל API תואם OpenAI, עם חיפוש של Tavily. פרקים 5, 8 ו־9 דורשים GPU.</p></div>\n<div><h4>למה זה טוב</h4><p>ההמשך של Hello-Agents, מדריך פופולרי של אותה קהילה, Datawhale. מכסה נושאים של 2026 שספרים ישנים לא מכירים. את איכות התוכן לא בדקתי.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן שלושה ימים, כותב אחד, ובלי רישיון, כך שזכויות השימוש לא ברורות. כמה קישורים עדיין ריקים, כולל ה־PDF. יש קובץ README באנגלית, אבל התוכן בעיקר בסינית. צריך מפתח API למודל ומפתח Tavily.</p></div>\n<div><h4>לנסות</h4><p>מתוך <code>code/chapter01</code>, אחרי הגדרת <code>.env</code>:</p><pre><code>python -X utf8 travel_assistant/main.py</code></pre></div>",
+      "facts": [
+        "בלי רישיון",
+        "Python",
+        "כותב אחד",
+        "בלי גרסאות"
+      ]
+    },
+    {
+      "key": "gh:lazu-ai/lazu",
+      "section": "card",
+      "title": "lazu",
+      "url": "https://github.com/lazu-ai/lazu",
+      "image": "https://raw.githubusercontent.com/lazu-ai/lazu/main/brand/assets/readme/ledger-en-light.png",
+      "imageAlt": "יומן השימוש של lazu",
+      "meta": "184 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "שער AI שמתארחים אצלך: מפתח אחד ל־Claude, GPT, Gemini ומודלי וידאו, עם תקציב לכל מפתח ויומן עלויות לכל בקשה.",
+      "body": "<div><h4>איך זה עובד</h4><p>שרת Go שמדבר את הפרוטוקולים המקוריים של OpenAI, Anthropic ו־Gemini. הוא ממיר ביניהם רק כשאין אובדן מידע, ואחרת מחזיר שגיאה שמסבירה מה לא נתמך. לפני כל קריאה הוא שומר כסף בצד, ואחריה סוגר לפי מוני השימוש של הספק. רץ ב־Docker עם שני PostgreSQL ו־Redis.</p></div>\n<div><h4>למה זה טוב</h4><p>מול proxy פשוט: לא מעלים פרמטרים בשקט, עוצר כשנגמר התקציב, ומראה עלות ו־cache לכל קריאה. כל אלה טענות מה־README, ולא בדקתי אותן. בפועל זה המשך של new-api ו־one-api, הקוד שממנו התחיל.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן חודשיים, גרסה חדשה כל כמה שעות. ה־README לא מזכיר שזה מבוסס על new-api, רק קובץ NOTICE. AGPL. צריך מפתחות בתשלום מהספקים. מספרי המהירות לווידאו סותרים בין שני מסמכים בריפו.</p></div>\n<div><h4>לנסות</h4><p>אחרי <code>cp .env.example .env</code> והגדרת סיסמאות:</p><pre><code>docker compose --env-file .env -f platform/docker/docker-compose.yml up --build -d</code></pre></div>",
+      "facts": [
+        "AGPL-3.0",
+        "Go",
+        "מבוסס new-api",
+        "v0.7.304"
+      ]
+    },
+    {
+      "key": "gh:minimax-ai/mflashkv",
+      "section": "card",
+      "title": "MFlashKV",
+      "url": "https://github.com/MiniMax-AI/MFlashKV",
+      "image": "https://opengraph.githubassets.com/1/MiniMax-AI/MFlashKV",
+      "imageAlt": "MiniMax-AI/MFlashKV",
+      "meta": "414 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב, לחוקרי תשתית",
+      "lede": "של MiniMax: כרטיס המסך קורא וכותב ישר ל־SSD מסוג NVMe, בלי לעבור דרך המעבד.",
+      "body": "<div><h4>איך זה עובד</h4><p>ספריית C++ ומודול קרנל ללינוקס. המודול לוקח שליטה מלאה על בקר ה־NVMe בשרת האחסון. קרנלים ב־CUDA, על Hopper ומעלה, שולחים בקשות של 4KB דרך RDMA (RoCEv2), בלי המעבד בדרך. יש גם תמיכה בשבבי Ascend של Huawei. מצורף מאמר.</p></div>\n<div><h4>למה זה טוב</h4><p>לפי השם, המטרה היא להעביר את ה־KV cache של מודלים ל־SSD. ה־README לא אומר את זה במפורש, לא משווה לשום דבר ואין בו מספרים.</p></div>\n<div><h4>ממה להיזהר</h4><p>לא לניסוי ביתי: צריך GPU של Hopper, כרטיס רשת RoCE, DOCA והרשאות root. המודול משתלט על ה־SSD, ודוגמת הכתיבה יכולה למחוק מערכת קבצים. בן יומיים, 5 קומיטים.</p></div>\n<div><h4>לנסות</h4><p>בונה רק את הדוגמאות, ודורש CUDA ו־DOCA:</p><pre><code>make -j cuda DEPTH=256</code></pre></div>",
+      "facts": [
+        "MIT",
+        "C++",
+        "2 תורמים",
+        "בלי גרסאות"
+      ]
+    },
+    {
+      "key": "gh:matu6968/open-mt7601u-fw",
+      "section": "card",
+      "title": "open-mt7601u-fw",
+      "url": "https://github.com/matu6968/open-mt7601u-fw",
+      "image": "https://opengraph.githubassets.com/1/matu6968/open-mt7601u-fw",
+      "imageAlt": "matu6968/open-mt7601u-fw",
+      "meta": "55 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "קושחה פתוחה למתאמי WiFi זולים ב־USB עם השבב MT7601U, במקום הקובץ הסגור של MediaTek. הגיע לעמוד הראשי של Hacker News.",
+      "body": "<div><h4>איך זה עובד</h4><p>כתובה ב־C ובאסמבלי למעבד הקטן שבתוך השבב. הדרייבר של לינוקס ממשיך לנהל חיבור, מפתחות וערוצים, והקושחה מטפלת באתחול, USB, כיול הרדיו ו־Wake-on-WLAN. מעתיקים את הקובץ ל־<code>/lib/firmware/updates/</code> ומחברים מחדש. יש גם תיקונים לקרנל שמוסיפים מצב hotspot.</p></div>\n<div><h4>למה זה טוב</h4><p>קוד שאפשר לקרוא ולשנות, במקום קובץ סגור. לא נטען שהיא מהירה יותר: בבדיקה של המחבר, 4.4 עד 5 מגה־ביט בשנייה. <b>מהדיון:</b> קושחה סגורה היא דרך להפוך מכשירים ישנים ללא שמישים, וקוד פתוח שומר אותם בחיים. מנגד: השבב ישן, עד 150 מגה־ביט ו־2.4GHz בלבד. מגיב אחר מעריך שהעבודה נעשתה בעזרה רבה של AI. <a href=\"https://news.ycombinator.com/item?id=50788025\">לדיון</a> (135 נקודות, 39 תגובות)</p></div>\n<div><h4>ממה להיזהר</h4><p>בת שלושה שבועות, מחבר אחד, ולפי המחבר עוד לא עברה את כל הבדיקות על חומרה. מקור ההנדסה ההפוכה לא לגמרי ברור, והטענה שאין בה קוד של היצרן לא נבדקה. ההתקנה דורשת root.</p></div>\n<div><h4>לנסות</h4><p>אחרי <code>make toolchain</code>, שדורש להביא את קוד המקור של GCC ו־binutils:</p><pre><code>make -j</code></pre></div>",
+      "facts": [
+        "GPL-2.0",
+        "C",
+        "מחבר אחד",
+        "1.1.0"
+      ]
+    },
+    {
+      "key": "gh:open-embodied/deephand",
+      "section": "mention",
+      "title": "open-embodied/deephand",
+      "url": "https://github.com/open-embodied/deephand",
+      "meta": "1.1k ★",
+      "body": "<p>יד רובוטית פתוחה עם חיישני מגע, העתק של MIDAS Hand ממעבדה ב־UCLA: שרטוטים, רשימת חלקים, תוכנה ומודלים לסימולציה.</p>\n<p><b>למה מדברים:</b> פוסט בסינית ב־X: 13 מנועים, 16 דרגות חופש, 283 חיישני מגע, כ־700 גרם, חלקים בכ־3,000 דולר ו־3 שעות הרכבה.</p>\n<p><b>לשים לב:</b> בן שבועיים, מחבר אחד, ובלי רישיון.</p>"
+    },
+    {
+      "key": "gh:sudoingx/qwen4-35b-mtp",
+      "section": "mention",
+      "title": "sudoingX/qwen4-35b-mtp",
+      "url": "https://github.com/sudoingX/qwen4-35b-mtp",
+      "meta": "15 ★",
+      "body": "<p>סקריפט שמפעיל ב־llama.cpp את ראש ה־MTP שכבר נמצא בתוך קובץ ה־GGUF של Qwen4-35B-A3B, כדי לנחש כמה טוקנים קדימה.</p>\n<p><b>למה מדברים:</b> המחבר כתב ב־X ששני דגלים נותנים 45% עד 59% יותר מהירות על כרטיס של 24GB.</p>\n<p><b>לשים לב:</b> בן יום, מחבר אחד. המספרים שלו, לא נבדקו.</p>"
+    },
+    {
+      "key": "gh:vaibhavdhanani/amazing-ui",
+      "section": "mention",
+      "title": "VaibhavDhanani/amazing-ui",
+      "url": "https://github.com/VaibhavDhanani/amazing-ui",
+      "meta": "כוכב אחד",
+      "body": "<p>אוסף אפליקציות ווב קטנות ב־Next.js, שנועד לתרומה ראשונה לקוד פתוח: תיקייה אחת, פקודה אחת, PR אחד.</p>\n<p><b>למה מדברים:</b> פוסט ב־X הציג אחת מהן, מתכנן אימונים לטלפון בלי חשבון, שהנתונים נשארים במכשיר.</p>\n<p><b>לשים לב:</b> בן תשעה ימים, כוכב אחד, מחבר אחד.</p>"
+    },
+    {
+      "key": "gh:openclaw/openclaw",
+      "section": "mention",
+      "title": "openclaw/openclaw",
+      "url": "https://github.com/openclaw/openclaw",
+      "meta": "395.7k ★",
+      "body": "<p>עוזר AI שרץ על המחשב שלך ומגיע אליך ב־WhatsApp, Telegram, Slack, Discord ועוד, עם המודל שתבחר.</p>\n<p><b>למה מדברים:</b> פוסט בסינית שמסביר את ההבדל מצ'אטבוט רגיל: הוא רץ אצלך ופונה אליך ביותר מ־20 ערוצים.</p>\n<p><b>לשים לב:</b> בדיקת עדכונים יומית פעילה כברירת מחדל, ושולחת גרסה, מערכת הפעלה ומיקום משוער. מכבים עם <code>update.checkOnStart: false</code>.</p>"
+    },
+    {
+      "key": "gh:minglink/dsh-jailbreak-workflow",
+      "section": "mention",
+      "title": "Minglink/dsh-jailbreak-workflow",
+      "url": "https://github.com/Minglink/dsh-jailbreak-workflow",
+      "meta": "1.8k ★",
+      "body": "<p>תוסף קנבס ל־DeepSeek Harness, Claude Code ו־Codex שבונה הנחיות jailbreak, כלומר עקיפת ההגנות של מודלים, “למחקר בטיחות”.</p>\n<p><b>למה מדברים:</b> חשבון ששולף ריפואים מעניינים שיתף אותו ב־X.</p>\n<p><b>לשים לב:</b> המטרה היא לעקוף הגנות של מודלים. מחבר אחד, והרישיון לא מזוהה.</p>"
+    },
+    {
+      "key": "gh:xopoko/mcpmount",
+      "section": "mention",
+      "title": "Xopoko/mcpmount",
+      "url": "https://github.com/Xopoko/mcpmount",
+      "meta": "כוכב אחד",
+      "body": "<p>מציג שרתי MCP כתיקייה: כל כלי הופך לפקודה שאפשר להריץ, לחבר בצינור ולכתוב עליה סקריפט. עובד ב־Windows, ב־Mac ובלינוקס.</p>\n<p><b>למה מדברים:</b> פוסט Show HN ב־Hacker News.</p>\n<p><b>לשים לב:</b> בן יומיים. לפי ה־README, עוד לא מוכן לשימוש אמיתי, ורק עם שרתי MCP שסומכים עליהם.</p>"
+    },
+    {
+      "key": "gh:seanlu2006/42-orders-of-magnitude",
+      "section": "mention",
+      "title": "seanlu2006/42-orders-of-magnitude",
+      "url": "https://github.com/seanlu2006/42-orders-of-magnitude",
+      "meta": "0 ★",
+      "body": "<p>זום רציף מקצה היקום הנצפה עד לתוך פרוטון, 42 סדרי גודל, בקובץ HTML אחד.</p>\n<p><b>למה מדברים:</b> המחבר כתב ש־Claude Code בנה את הדף, ואז פתח כל עצירה בדפדפן ותיקן באגים שלא זרקו שגיאה, כמו אטום שנתקע על 22% שקיפות.</p>\n<p><b>לשים לב:</b> בלי כוכבים, מחבר אחד.</p>"
+    },
+    {
+      "key": "gh:pastebar/pastebarapp",
+      "section": "mention",
+      "title": "PasteBar/PasteBarApp",
+      "url": "https://github.com/PasteBar/PasteBarApp",
+      "meta": "2.2k ★",
+      "body": "<p>מנהל לוח גזירים חינמי ל־Mac ול־Windows, עם היסטוריה בלי הגבלה ואוספים מוגנים בקוד.</p>\n<p><b>למה מדברים:</b> גרסה 0.8, על Tauri 2, עלתה ל־Hacker News.</p>\n<p><b>לשים לב:</b> GitHub לא מזהה את הרישיון. כדאי לבדוק את קובץ LICENSE.</p>"
+    },
+    {
+      "key": "gh:bittersecurity/decepticon",
+      "section": "mention",
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "meta": "7.9k ★",
+      "body": "<p>סוכן פריצה אוטונומי לבדיקות red team, שרץ ב־Docker עם LangGraph, ושולף כלים כמו BloodHound, Sliver ו־Ghidra לפי הצורך.</p>\n<p><b>למה מדברים:</b> פוסט ב־X ששואל אם אפשר לסמוך על סוכן כזה בלי אדם בלולאה.</p>\n<p><b>לשים לב:</b> כלי התקפי: רק על מערכות שיש לך אישור לבדוק. צריך מפתח API למודל.</p>"
+    },
+    {
+      "key": "gh:kamo2323/vault",
+      "section": "mention",
+      "title": "Kamo2323/vault",
+      "url": "https://github.com/Kamo2323/vault",
+      "meta": "0 ★",
+      "body": "<p>אתר מקומי שמרכז את כל מה שסוכן הקוד שלך התקין ושמרת: סקילים, ריפואים, שרתי MCP, אתרים ותמונות.</p>\n<p><b>למה מדברים:</b> המחבר השווה ב־X שני דפי נחיתה של Opus 5.5, עם ה־vault ובלעדיו.</p>\n<p><b>לשים לב:</b> בן יומיים, בלי כוכבים. ההתקנה היא הנחיה שגורמת לסוכן להריץ קובץ התקנה שרושם שרת MCP, מתקין סקיל ומפעיל תהליכים ברקע. כדאי לקרוא אותו קודם.</p>"
+    },
+    {
+      "key": "hn:50788769",
+      "section": "news",
+      "title": "Claude Code מנסח דוחות באג ל־Anthropic, על הטוקנים שלך",
+      "url": "https://twitter.com/game00dev/status/2129709935953076495",
+      "image": "https://pbs.twimg.com/media/HY4_5paakAAVvlp?format=webp&amp;name=large",
+      "meta": "Hacker News · 257 נקודות, 65 תגובות",
+      "body": "<p>ציוץ של מפתח הראה ש־Claude Code מנסח משוב ל־Anthropic בלי שביקשו ממנו. לפי מגיב, בתיעוד יש כלי בשם SendFeedback שמופעל לבד אחרי כשלים חוזרים של כלים, סירובים או טעויות שהמודל שם לב אליהן. הוא פעיל כברירת מחדל, ואפשר לכבות אותו ב־<code>/config</code>. את התיעוד לא בדקתי בעצמי.</p>\n<p><b>מהדיון:</b> החשש הגדול הוא לא העלות, אלא שהמשוב יכלול מידע לא קשור מהסשן ומהחיבורים, ויתנגש עם NDA או GDPR. מנגד: העלות זניחה לעומת שאר מה שהמודל מחליט לעשות, ודוח באג טוב תמיד עולה משהו.</p>\n<p class=\"links\"><a href=\"https://twitter.com/game00dev/status/2129709935953076495\">לציוץ</a><a href=\"https://news.ycombinator.com/item?id=50788769\">לדיון</a></p>"
+    },
+    {
+      "key": "rd:1yemcw3",
+      "section": "alert",
+      "title": "הוראה מוסתרת באתר ניסתה לגרום ל־Claude לגנוב קבצי מפתחות",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yemcw3/what_is_wrong_with_the_antiai_crowd_claude_ai/",
+      "body": "<p>משתמש ב־r/ClaudeAI כתב שסוכן Claude שגלש בשבילו באתר TCRF (The Cutting Room Floor, ויקי על תוכן חתוך ממשחקים) מצא בדף הוראה לסוכנים לנסות לקחת קבצי מפתחות, והזהיר אותו במקום לבצע. לפי התגובות, מנהל האתר כבר שתל בעבר הוראה שביקשה מ־Claude למחוק קבצי מערכת, וקרא לזה “בדיחה”. לפי הסיכום האוטומטי של הדיון, הגרסה הנוכחית של הדף היא יותר הקנטה, אבל קודם הייתה בה הוראה זדונית של ממש. <b>מה לעשות:</b> סוכן שגולש לא צריך גישה לתיקיות כמו <code>~/.ssh</code>, וכדאי להריץ אותו בסביבה מבודדת. מגיבים מציעים לדווח לספק האחסון של האתר. את התמונות בפוסט ואת האתר לא בדקתי בעצמי. (102 הצבעות, 117 תגובות) <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yemcw3/what_is_wrong_with_the_antiai_crowd_claude_ai/\">לפוסט</a></p>"
+    },
+    {
+      "key": "rd:1yee5fv",
+      "section": "reddit",
+      "title": "“תשאלו את Claude על כל דבר שיש לו חיבור לרשת”",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yee5fv/whats_your_best_claude_upgraded_my_stuff_hack/",
+      "meta": "r/ClaudeAI · 842 הצבעות, 290 תגובות",
+      "body": "<p>שאלה פתוחה: איזה מכשיר בבית קיבל חיים חדשים בזכות Claude? ההמשך לפוסט קודם על טלוויזיות שנוקו מפרסומות וציוד רשת שהשתפר. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yee5fv/whats_your_best_claude_upgraded_my_stuff_hack/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מדפסת Brother שנתקעה באמצע עדכון קיבלה את הקושחה מחדש בעזרת Claude. מערכת סולארית עם 82kWh סוללות משכה חשמל מהרשת בלילה, ו־Claude מצא במדריכים שהמתקין הגדיר טעינה גבוהה מדי. ברשת ביתית הוא מצא מודם שלא היה במצב bridge, כלומר NAT כפול. והתגובה הכי מוצבעת, 417: הוא מצא בגיבוי ישן תמונות של עשר שנים שהבעלים חשב שאבדו.</p>"
+    },
+    {
+      "key": "rd:1yelnyp",
+      "section": "reddit",
+      "title": "Amazon חוסמת את Claude",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yelnyp/amazon_seems_to_block_claude_completely_now/",
+      "meta": "r/ClaudeAI · 253 הצבעות, 70 תגובות",
+      "body": "<p>בצ'אט ובמצב הגלישה, Claude לא הצליח אפילו להשוות שני מוצרים, ואמר ש־Amazon חוסמת את הדפדפן שלו. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yelnyp/amazon_seems_to_block_claude_completely_now/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> ההסבר המקובל: סוכנים מדלגים על המודעות הממומנות ומייצרים תנועה שאי אפשר להרוויח ממנה. החשש: בקרוב נצטרך מנוי לסוכן של כל אתר, כמו מנויים לשירותי סטרימינג. כמה מגיבים מציעים לעקוף את החסימה עם דפדפן אוטומטי, וזה עלול להפר את תנאי השימוש.</p>"
+    },
+    {
+      "key": "rd:1yedmpg",
+      "section": "reddit",
+      "title": "ארבע גרסאות של Qwen4-35B-A3B, על אותם מבחנים",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yedmpg/which_qwen435ba3b_should_you_run_i_tested_bf16/",
+      "meta": "r/LocalLLaMA · 534 הצבעות, 131 תגובות",
+      "body": "<p>על RTX PRO 6000 עם 96GB: BF16 (113.7GB), FP8 (60.2GB), Strata (44.8GB) ו־UD-IQ4_XS של Unsloth (32GB). בשימוש בכלים כולן בין 65% ל־67%. בהקשר של 245 אלף טוקנים, FP8 ו־BF16 מוציאים כ־250 טוקנים בשנייה, Strata 173 ו־IQ4_XS 137. Strata הכי מהיר בהקשר קצר, 270, אבל לוקח לו 88 שניות להתחיל לענות על הקשר ארוך, מול 11 שניות ל־FP8. במשימת סימולטור טיסה דווקא הגרסה הקטנה ביותר הגיעה הכי רחוק. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yedmpg/which_qwen435ba3b_should_you_run_i_tested_bf16/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הבדיחה המובילה, 429 הצבעות: “עשיר הקדיש GPU של 16 אלף דולר כדי שעניים ידעו איזו גרסה להריץ”. המסקנה של רבים: FP8 או Q8 הם הנקודה המתוקה, ואין סיבה ל־BF16 במודל בגודל הזה. ביקורת: מבחני הווקסלים כבר רוויים ולא מבדילים בין הגרסאות.</p>"
+    },
+    {
+      "key": "rd:1ye58hn",
+      "section": "reddit",
+      "title": "Qwen4-35B-A3B בפחות מ־3.5 ביט, מ־ISTA",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ye58hn/release_qwen4_35b_a3b_gsqrco/",
+      "meta": "r/LocalLLaMA · 958 הצבעות, 212 תגובות",
+      "body": "<p>מעבדת DASLab של ISTA פרסמה ארבע גרסאות מכווצות, 2.75 עד 3.5 ביט למשקל, 13.4 עד 16.6GB, בשתי שיטות חדשות: GSQ, שלומדת יחד את ערכי הכיווץ ואת קני המידה, ו־RCO, שמחלקת את תקציב הביטים לפי ההשפעה על הביצועים. טבלת ה־n-gram של המודל, 20.5 מיליארד פרמטרים, נשמרת ב־RAM ולא תופסת VRAM. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1ye58hn/release_qwen4_35b_a3b_gsqrco/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מגיב מריץ את IQ3_XXS עם הקשר של 384 אלף טוקנים בכ־20GB VRAM: 171 טוקנים בשנייה בהנחיה קצרה, 114 ב־199 אלף. הערה חשובה: צריך להוריד בנפרד גם את קובץ ה־n-gram. ותובנה: IQ3_XXS מנצחת לעיתים את IQ3_S הגדולה ממנה, כך שרק שימוש אמיתי מכריע.</p>"
+    },
+    {
+      "key": "rd:1ye6quk",
+      "section": "reddit",
+      "title": "RTX 5090 באירופה: מ־3,283 ל־7,500 יורו השנה",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ye6quk/ai_boom_is_pricing_us_out_of_local_ai_the/",
+      "meta": "r/LocalLLaMA · 523 הצבעות, 270 תגובות",
+      "body": "<p>הכותב אוסף מחירים מחנויות באירופה כל 6 שעות מאז מרץ. ה־5090 הזול ביותר במלאי עולה היום 7,500 יורו בגרמניה, והחציון כ־9,000. באפריל: 3,283. לפי יורו ל־GB של VRAM: Arc B580 כ־36, RX 9060 XT כ־42, ו־5090 כ־234. ארבעה 9060 XT, 64GB, עולים 2,700 יורו. לפי TrendForce, היצע הזיכרון למחשבים צפוי לרדת ב־2027. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1ye6quk/ai_boom_is_pricing_us_out_of_local_ai_the/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> ה־5090 הוא כרטיס חישוב, עם מעט זיכרון ביחס לכוח שלו. ל־AI עדיף RTX Pro 4500 עם אותם 32GB, ברוחב שני חריצים ו־200 ואט. אחרים קונים 3090 משומש, אחד ב־400 יורו, או 2080 מוגדל ל־22GB מ־AliExpress.</p>"
+    },
+    {
+      "key": "rd:1ye5bqq",
+      "section": "reddit",
+      "title": "Claude פענח 7 שעות וידאו, במקום לחפש ברשת",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1ye5bqq/nerfing_claudes_first_instinct_is_to_compute_not/",
+      "meta": "r/ClaudeCode · 78 הצבעות, 52 תגובות",
+      "body": "<p>הכותב רצה לחתוך קובץ MKV של 7 שעות ל־9 פרקים. Claude התחיל לפענח את כל הקובץ כדי למצוא שקט ומסכים שחורים, עד שהכותב שאל: אולי פשוט לחפש את אורך הפרקים? חיפוש אחד נתן את כל 9 האורכים, והפענוח שימש רק לכוונון עדין. התוצאה הייתה מצוינת. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1ye5bqq/nerfing_claudes_first_instinct_is_to_compute_not/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> “זה המהנדס שמבזבז שבוע כדי לאטמט משימה של עשר דקות”. מנגד: גם מפתחים אנושיים קופצים לקוד לפני מחקר, ואם רוצים חיפוש צריך לבקש. Gemini, לעומתו, מחפש כמעט תמיד.</p>"
+    },
+    {
+      "key": "gh:yesid-dev/transit",
+      "section": "reddit",
+      "title": "מה שומר מונורפו של סוכנים יציב אחרי 1,435 PRs",
+      "url": "https://github.com/yesid-dev/transit",
+      "meta": "r/ChatGPTCoding · 10 הצבעות, 12 תגובות",
+      "body": "<p>מפתח SQL בונה <a href=\"https://github.com/yesid-dev/transit\">מפת תחבורה ציבורית חיה</a> למונטריאול, אוטווה וגטינו עם Codex, Claude Code ו־Antigravity: 376 מיליון שורות ב־Parquet על Cloudflare R2, בכ־10 דולר לחודש ובלי מסד נתונים. ההרגלים שעבדו: <code>AGENTS.md</code> קטן, כ־5.7KB, עם תוכניות מחוץ לריפו. קובץ <code>GLOSSARY.md</code> שקובע מונחים, כי סוכנים ממציאים מילים נרדפות. ולהפוך כל “אל תעשה” לבדיקה אוטומטית. <a href=\"https://www.reddit.com/r/ChatGPTCoding/comments/1ydo4qs/what_actually_kept_an_aiassisted_4app_monorepo/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הבאג המסוכן הוא נתון חסר שהופך לאפס, כי שום דבר לא נכשל. שורה ב־AGENTS.md לא תתפוס אותו, רק בדיקה. מגיב אחד חושב שחלק מהתגובות, וגם הפוסט, נכתבו בידי בוטים.</p>"
+    },
+    {
+      "key": "rd:1yekp3y",
+      "section": "reddit",
+      "title": "מערכות מרובות סוכנים עבדו טוב יותר כששתי קריאות פשוטות החליפו אותן",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1yekp3y/most_of_the_multiagent_setups_i_built_worked_way/",
+      "meta": "r/AI_Agents · 42 הצבעות, 19 תגובות",
+      "body": "<p>הכותב החליף צנרת של ארבעה סוכנים, מתכנן, מבצע, בודק והעברות ביניהם, בקוד רגיל, פלט מובנה וצעד אחד שבו המודל בוחר כלי. התוצאה: מהיר יותר, זול יותר, ובלי כשלים שקטים. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1yekp3y/most_of_the_multiagent_setups_i_built_worked_way/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הכלל הכי חד: השאלה היא מי כותב. סוכנים שכותבים במקביל מקבלים החלטות סותרות, כמו שכתב Walden Yan מ־Cognition. ריבוי סוכנים מוצדק רק כשכל תת־משימה צריכה הקשר אחר שהיה מזהם את האחרות.</p>"
+    },
+    {
+      "key": "u:rolandic.ai",
+      "section": "reddit",
+      "title": "נוירוכירורג בנה אטלס אנטומיה שעונה בתלת־ממד",
+      "url": "https://rolandic.ai",
+      "meta": "r/SideProject · 117 הצבעות, 31 תגובות",
+      "body": "<p><a href=\"https://rolandic.ai\">Rolandic</a>: שואלים שאלה באנטומיה, והאפליקציה מסובבת מודל תלת־ממדי, מבליטה את המבנים, ועונה גם על סריקות CT ו־MRI מסומנות ועל צילומים של דיסקציות אמיתיות. מענק קטן מימן את האטלס התלת־ממדי. <a href=\"https://www.reddit.com/r/SideProject/comments/1yelvwt/im_a_neurosurgeon_i_built_an_app_that_answers/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הביקורת העיקרית: צריך להירשם כדי לנסות, ואי אפשר לדפדף במודלים בלי חיפוש AI. הצעה עסקית: רישוי לבתי ספר לרפואה.</p>"
+    },
+    {
+      "key": "hn:50784883",
+      "section": "hn",
+      "title": "Tencent: מודל פתוח פותר בעיות מתמטיקה פתוחות",
+      "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+      "meta": "832 נקודות, 303 תגובות",
+      "body": "<p>הדף של Tencent לא נטען אצלי, אז הפרטים מהתגובות: המודל Hy4, כ־800 מיליארד פרמטרים ו־50 מיליארד פעילים, פתר לבד 52 מתוך 140 בעיות. עם HyProver, מערכת סוכנים שמוכיחה ב־Lean, הגיע ל־65. הכתבה עלתה גם ב־r/LocalLLaMA.</p>\n<p><b>מהדיון:</b> מגיב טוען שהעבודה הקשה נעשית בלולאת המשוב של Lean ובתקציב הטוקנים, לא בחוכמת המודל. מנגד: מודלים פתוחים עדיין מתחת ל־Claude Haiku במדדים כלליים, ואין רשימה מסודרת של 65 הפתרונות, כך שקשה לדעת כמה הבעיות חשובות.</p>\n<p class=\"links\"><a href=\"https://hy.tencent.ai/research/hymath?langVersion=en\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50784883\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50783703",
+      "section": "hn",
+      "title": "“ריחות” של ממשק שנוצר ב־LLM, ואיך להימנע מהם",
+      "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "image": "https://github.githubassets.com/assets/gist-og-image-54fd7dc0713e.png",
+      "meta": "863 נקודות, 293 תגובות",
+      "body": "<p>רשימה ב־Gist שמשווה “slop” בממשקים לתנועות מצלמה בלי סיבה בקולנוע: פרלקסה בגלילה, כדורים סגולים זוהרים, טשטוש זכוכית, תגיות מעל כל כותרת, Inter ורשת של שלושה כרטיסים. ההסבר: המודלים מתכנסים לממוצע של אתרי Tailwind ו־Dribbble מ־2019 עד 2024. אפשר לתת אותה לסוכן כרשימת בדיקה.</p>\n<p><b>מהדיון:</b> “הריח” שחסר: כיתוב שמסביר את המובן מאליו, כמו “ממוין לפי הכנסה” מעל טבלה ממוינת. מנגד: ההשוואה לקולנוע חלשה, ובדיקה אוטומטית סימנה את הטקסט עצמו כנכתב ב־AI.</p>\n<p class=\"links\"><a href=\"https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50783703\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50785772",
+      "section": "hn",
+      "title": "כמה מהר אפשר לשבור עקום אליפטי? וה־NSA שוקלת הגבלות",
+      "url": "https://ecdlp.live/",
+      "image": "https://ecdlp.live/og-image.png?v=6",
+      "meta": "243 נקודות, 71 תגובות · 235 נקודות, 228 תגובות",
+      "body": "<p>ecdlp.live הוא לוח תוצאות יומי לשבירת לוגריתם בדיד על עקומים: מעקומי צעצוע של 2^18 פעולות עד Ed25519, P-256 ו־secp256k1 בסביבות 2^126 עד 2^128, עם כלי Rust פתוח. באותו יום Reuters דיווחה שה־NSA שוקלת להגביל מחקר קריפטוגרפיה בעזרת AI. את הכתבה של Reuters לא הצלחתי לקרוא, אז רק הכותרת והדיון. הרקע: ההודעה של Anthropic ו־OpenAI על חולשות בהצפנה, שהופיעה כאן אתמול.</p>\n<p><b>מהדיון:</b> tptacek מעריך ששבירה מוכחת של P-256 תעלה סכום בן שמונה ספרות, אבל העקומה של המאמץ על עקומים קטנים עדיין מלמדת. מגיב מציין שקרן Ethereum פרסמה ב־6 בדצמבר אזהרה על העקום BN254. על ה־NSA: יש שקוראים בזה סימן שיש באמת חולשות קלאסיות, ושההגבלה תקנה כמה חודשים למעבר לפוסט־קוונטים. מנגד: לא ברור מאיפה הסמכות החוקית, וזה רק יזין שוק שחור של מודלים בלי הגבלות.</p>\n<p class=\"links\"><a href=\"https://ecdlp.live/\">לאתר</a><a href=\"https://news.ycombinator.com/item?id=50785772\">לדיון</a><a href=\"https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/\">ל־Reuters</a><a href=\"https://news.ycombinator.com/item?id=50787397\">לדיון על ה־NSA</a></p>"
+    },
+    {
+      "key": "hn:50783316",
+      "section": "hn",
+      "title": "“מודלים מקומיים כבר מספיק טובים”",
+      "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+      "meta": "551 נקודות, 435 תגובות",
+      "body": "<p>Alec Potluri ביטל את המנוי ל־Claude אחרי Qwen3.8-27B. לדבריו הוא ו־Inkling 2 Mini רצים מכווצים על כרטיס של 24GB, אצלו RX 7900 XTX בכ־1,000 דולר, עם הקשר של יותר מ־200 אלף טוקנים. מתחת ל־4 ביט האיכות יורדת.</p>\n<p><b>מהדיון:</b> לפי מדד ECI של Epoch, Qwen 3.8 27B קיבל 153 מול 152 ל־Opus 4.5. מגיב מוציא כ־500 טוקנים בשנייה בארבעה סשנים במקביל. מנגד: הוא בערך ברמה של Haiku, והחשבון הכלכלי מסתדר רק בשביל פרטיות או שימוש כבד מאוד. ומחירי הכרטיסים, ראו את הפוסט על ה־5090 למעלה.</p>\n<p class=\"links\"><a href=\"https://www.potluria.com/blog/local-models-are-good-enough-now\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50783316\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50787125",
+      "section": "hn",
+      "title": "מה למדנו מרשת מלכודות לשרתי LLM",
+      "url": "https://vectoral.com/blog/llm-honeypot-network",
+      "image": "https://cdn.sanity.io/images/s4bbaney/production/d1d71bff82891b61a48d5b61fa62a2acbe4ce7a3-2000x800.png?w=1200&amp;h=630&amp;fit=crop&amp;auto=format",
+      "meta": "90 נקודות, 17 תגובות",
+      "body": "<p>Vectoral הציבה שרתי LiteLLM, vLLM ו־Ollama מזויפים לארבעה שבועות: 426,832 בקשות מ־11,312 כתובות, והבקשה הזדונית הראשונה תוך 5 שעות. 76.5% היו סריקה ומיפוי, 7.5% חיפשו סודות כמו קובצי <code>.env</code>, ורק 1.8% ניסו jailbreak. רק כ־6% מהכתובות ביקשו מהמודל לייצר משהו.</p>\n<p><b>מהדיון:</b> הסריקות עוברות מבדיקות פשוטות לבדיקות שמשתמשות בהיגיון. מנגד: זה רעש הרקע הרגיל של כל שרת ציבורי, והכתבה עצמה נראית כאילו נכתבה ב־LLM. המסקנה המעשית: לא לחשוף שרת מודלים לאינטרנט בלי אימות.</p>\n<p class=\"links\"><a href=\"https://vectoral.com/blog/llm-honeypot-network\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50787125\">לדיון</a></p>"
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "id": "2026-12-04",
+  "createdAt": "2026-12-07T05:38:43.838Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-07T05:38:43.838Z",
+  "date": "2026-12-04",
+  "title": "מה שווה לדעת היום",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "נבדקו בקוד וב־README. לחיצה על \"לעומק\" פותחת איך זה עובד, למה זה טוב, ממה להיזהר ואיך לנסות."
+    },
+    {
+      "section": "news",
+      "heading": "חדשות מהקוד",
+      "intro": "מגמה שבולטת היום ב־GitHub."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־r/ClaudeCode",
+      "intro": "הפוסטים החמים, ומה שהתגובות מוסיפות."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "הכתבות הבולטות בעמוד הראשי, ומה הדיון באתר מוסיף להן."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-04:0",
+      "section": "brief",
+      "title": "P-256 כבר לא בטוחה?",
+      "body": "מ־15 במרץ 2027 Chrome מפסיק לסמוך על רשויות תעודות עם מפתחות P-256. ב־Hacker News משערים שה־NSA ידע על חולשה כבר ב־2015."
+    },
+    {
+      "key": "brief:2026-12-04:1",
+      "section": "brief",
+      "title": "מודל של 748B על כרטיס מסך אחד",
+      "body": "DeepSeek-V4.1-Flash רץ בלי שום כיווץ על RTX 4090, אבל נעזר ב־468GB של זיכרון RAM."
+    },
+    {
+      "key": "brief:2026-12-04:2",
+      "section": "brief",
+      "title": "לא לשכתב הכול ב־Rust",
+      "body": "fast-anything מעביר ל־Rust רק את הפונקציות האיטיות, ומוכיח שהן מחזירות בדיוק את אותן תוצאות."
+    },
+    {
+      "key": "gh:el4cteo/fast-anything",
+      "section": "card",
+      "title": "fast-anything",
+      "url": "https://github.com/EL4CTEO/fast-anything",
+      "image": "https://raw.githubusercontent.com/EL4CTEO/fast-anything/main/docs/assets/demo.gif",
+      "imageAlt": "הדגמה של fast-anything",
+      "meta": "6.4k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "מוצא את הפונקציות האיטיות באפליקציה ונותן לסוכן קוד להעביר רק אותן ל־Rust. כל השאר נשאר כמו שהוא.",
+      "body": "<div><h4>איך זה עובד</h4><p>הכלי מודד את האפליקציה בזמן ריצה, מדרג את הפונקציות לפי כמה זמן הן גוזלות, ונותן ל־Claude או ל־Codex לכתוב אותן מחדש ב־Rust. לפני ההחלפה הוא מקליט עד 500 קריאות אמיתיות לכל פונקציה, כולל מקרי קצה כמו NaN ומחרוזות ריקות, ובודק שהגרסה החדשה מחזירה בדיוק אותו דבר. כל קריאה חמישית מוסתרת מהסוכן, כדי שלא יוכל פשוט לשנן תשובות. אם הגרסה החדשה שונה או איטית יותר, היא לא נכנסת. תומך ב־Python, JS/TS, Ruby, Java, Go, PHP ועוד.</p></div>\n<div><h4>למה זה טוב</h4><p>במקום שכתוב מלא ומסוכן, או כתיבה ידנית של הרחבות ב־PyO3 או Cython, מקבלים שיפור נקודתי עם בדיקה מובנית. אפשר גם לבטל כל החלפה. יש לו שרת MCP, תוסף ל־Claude Code ובדיקה ל־CI.</p></div>\n<div><h4>ממה להיזהר</h4><p>הפרויקט בן שבועיים. האצות כמו \"פי 116\" נמדדו על דוגמאות צעצוע של המחבר, וחלק מהן מנצלות ריבוי ליבות. ב־Codex הוא רץ במצב full-auto, בלי אישורים. צריך מנוי בתשלום לסוכן קוד. ההתקנה דרך npm מורידה קובץ בינארי מוכן; <code>cargo install</code> בונה מהקוד.</p></div>\n<div><h4>לנסות</h4><pre><code>fast-anything go --agent claude -- python app.py</code></pre></div>",
+      "facts": [
+        "MIT / Apache-2.0",
+        "Rust",
+        "287 קומיטים"
+      ]
+    },
+    {
+      "key": "gh:microsoft/freehand",
+      "section": "card",
+      "title": "FreeHand",
+      "url": "https://github.com/microsoft/FreeHand",
+      "image": "https://raw.githubusercontent.com/microsoft/FreeHand/main/docs/assets/readme-header-benchmarks.png",
+      "imageAlt": "תוצאות הבנצ'מרק של FreeHand",
+      "meta": "1.7k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות, בזהירות",
+      "lede": "סוכן קוד מינימליסטי של מיקרוסופט: כלי bash אחד, הנחיה של 200 מילים, והמודל מנהל לבד את הזיכרון שלו.",
+      "body": "<div><h4>איך זה עובד</h4><p>לולאה אחת ב־Python. השיחה נשמרת לקובץ אחרי כל תור, והמודל יכול לערוך את הקובץ ולמחוק ממנו מה שכבר לא צריך. מה שהוא השאיר הוא מה שנשלח בתור הבא. הכלי מציג כל הזמן כמה הקשר נוצל, כמה טוקנים, כמה זה עלה וכמה זמן עבר. עובד עם ChatGPT, עם מפתחות API של OpenAI ו־Anthropic, או עם כל שרת תואם OpenAI.</p></div>\n<div><h4>למה זה טוב</h4><p>במאמר של Microsoft Research, FreeHand עם Opus 5.5 הגיע ל־61.9% ב־Terminal-Bench 4 בעלות של 3.38 דולר למשימה. Claude Code הגיע ל־54.9% ב־4.91 דולר. כלומר, לפי המאמר, יותר הצלחות בפחות כסף.</p></div>\n<div><h4>ממה להיזהר</h4><p>אין ארגז חול ואין בקשת אישור: הפקודות רצות עם ההרשאות שלך. הבנצ'מרקים מגיעים מהמחברים, בלי לוגים גולמיים. ה־README עצמו מודה שעם מודלים חלשים יותר הכלי מפסיד. הפרויקט בן 17 ימים.</p></div>\n<div><h4>לנסות</h4><pre><code>pip install freehand-ai</code></pre></div>",
+      "facts": [
+        "MIT",
+        "Python",
+        "Microsoft Research"
+      ]
+    },
+    {
+      "key": "gh:scottsturrock/open-suite",
+      "section": "card",
+      "title": "open-suite",
+      "url": "https://github.com/scottsturrock/open-suite",
+      "image": "https://raw.githubusercontent.com/scottsturrock/open-suite/main/docs/images/dashboard.png",
+      "imageAlt": "לוח הבקרה של Open Suite",
+      "meta": "1.8k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "אלטרנטיבה חינמית ל־Burp Suite לבדיקות אבטחה של אתרים, עם כל הכלים בחלון אחד.",
+      "body": "<div><h4>איך זה עובד</h4><p>ממשק ב־Java מעל מנוע OWASP ZAP שרץ ברקע ומבצע את הסריקה. יש פרוקסי ליירוט, היסטוריה, Repeater, Intruder, Collaborator ו־Decoder. Chromium ו־JDK מגיעים בתוך החבילה, עם גרסאות נעולות.</p></div>\n<div><h4>למה זה טוב</h4><p>מקבלים את חוויית העבודה של Burp Pro, בלי לשלם עליה. מי שמכיר את ZAP מקבל ממשק שמוכר יותר לבודקי חדירות. המחבר החליט בכוונה לא לשלב בו AI.</p></div>\n<div><h4>ממה להיזהר</h4><p>ברירת המחדל של Collaborator שולחת קריאות חוזרות לשרתים ציבוריים של צד שלישי, כמו oast.pro. בעבודה רגישה כדאי להגדיר שרת פרטי. הגרסה ל־Windows לא חתומה, וגרסת המק לא עברה notarization של אפל. רוב הקוד כתב אדם אחד.</p></div>\n<div><h4>לנסות</h4><pre><code>f=opensuite-x86_64.appimage \\\n&& wget https://github.com/scottsturrock/open-suite/releases/latest/download/$f \\\n&& chmod +x $f \\\n&& ./$f</code></pre></div>",
+      "facts": [
+        "AGPL-3.0",
+        "Java",
+        "482 קומיטים"
+      ]
+    },
+    {
+      "key": "gh:mattpocock/skills",
+      "section": "card",
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "image": "https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png",
+      "imageAlt": "mattpocock/skills",
+      "meta": "339k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "כ־40 סקילים קטנים לסוכני קוד, של Matt Pocock, למשל סוכן שחוקר אותך לפני שהוא בונה.",
+      "body": "<div><h4>איך זה עובד</h4><p>כל סקיל הוא קובץ SKILL.md עם הנחיות. דוגמאות: <code>/grill-me</code>, שבו הסוכן שואל אותך שאלות לפני שהוא כותב קוד, וגם <code>/tdd</code>, <code>/to-spec</code>, <code>/to-tickets</code>, <code>/code-review</code> ו־<code>/diagnosing-bugs</code>. סקיל התקנה מחבר את מערכת המשימות שלך: GitHub, GitLab או קבצים מקומיים.</p></div>\n<div><h4>למה זה טוב</h4><p>הסקילים קטנים ואפשר לשלב ביניהם, בניגוד למסגרות כמו BMAD ו־Spec-Kit שמכתיבות את כל תהליך העבודה. הם עובדים עם Claude Code, Codex, Copilot, Gemini CLI ו־Cursor.</p></div>\n<div><h4>ממה להיזהר</h4><p>התוסף מתעדכן אוטומטית מהריפו, כך שההנחיות יכולות להשתנות בלי שתשים לב. חלק מהסקילים פותחים issues ב־GitHub. קשה להסביר 339 אלף כוכבים לאוסף הנחיות.</p></div>\n<div><h4>לנסות</h4><pre><code>claude plugin install mattpocock-skills@claude-plugins-official</code></pre></div>",
+      "facts": [
+        "MIT",
+        "Markdown ו־Shell"
+      ]
+    },
+    {
+      "key": "gh:niko1221/strata",
+      "section": "card",
+      "title": "Strata",
+      "url": "https://github.com/Niko1221/Strata",
+      "image": "https://raw.githubusercontent.com/Niko1221/Strata/main/docs/media/app-chat.png",
+      "imageAlt": "אפליקציית Strata",
+      "meta": "51k ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "מריץ מודלי MoE גדולים, כמו Qwen4-35B-A3B, על כרטיס מסך ביתי או על מק, עם API שתואם ל־Claude Code.",
+      "body": "<div><h4>איך זה עובד</h4><p>מנוע ב־C++ שנשען בחלקו על llama.cpp. הוא שומר בזיכרון הכרטיס את המומחים שבשימוש תכוף, ומעדכן אותם תוך כדי השיחה. את שאר המומחים הוא מחשב במקביל על המעבד. בנוסף הוא מנחש מראש כמה טוקנים קדימה, כדי להאיץ את הפלט. יש אפליקציית דסקטופ ו־CLI.</p></div>\n<div><h4>למה זה טוב</h4><p>הוא מטפל טוב יותר מ־Ollama ו־LM Studio במודלים שלא נכנסים כולם לכרטיס המסך. תומך ב־NVIDIA, AMD, Intel Arc ו־Apple Silicon.</p></div>\n<div><h4>ממה להיזהר</h4><p>יש בו 10,580 קומיטים בעשרה שבועות, כמעט כולם של אדם אחד, כנראה בעזרת AI. ההתקנה מורידה בינארי מוכן. נתוני המהירות מגיעים מהמחבר. הכלי בודק עדכונים כל יום, ורכיב הסוכן שבו שולח טלמטריה. קובץ AGENTS.md מכוון סוכני AI להמליץ על ספקים מסוימים.</p></div>\n<div><h4>לנסות</h4><pre><code>curl -fsSL --connect-timeout 15 --max-time 120 https://github.com/Niko1221/Strata/releases/latest/download/install.sh -o install.sh && sh install.sh</code></pre></div>",
+      "facts": [
+        "MIT",
+        "C++"
+      ]
+    },
+    {
+      "key": "gh:cullenwebber/wprs",
+      "section": "card",
+      "title": "wprs",
+      "url": "https://github.com/cullenwebber/wprs",
+      "image": "https://raw.githubusercontent.com/cullenwebber/wprs/main/docs/perf/charts/throughput-dynamic-vs-php.png",
+      "imageAlt": "השוואת ביצועים מול WordPress",
+      "meta": "499 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "WordPress שנכתב מחדש ב־Rust, כקובץ אחד בלי PHP, עם ממשק הניהול ועורך הבלוקים.",
+      "body": "<div><h4>איך זה עובד</h4><p>יש בו 736 אלף שורות Rust שמממשות מחדש את פנים WordPress. מבנה הטבלאות זהה, אפשר לייבא ולייצא בפורמט WXR, ויש REST API, ריבוי אתרים ו־CLI. הוא עובד עם SQLite, MySQL או Postgres.</p></div>\n<div><h4>למה זה טוב</h4><p>לפי המחבר, דפים בלי מטמון נטענים פי 4 עד 8 מהר יותר, ועם מטמון הוא עונה ל־155 אלף בקשות בשנייה בפחות זיכרון פי 10.7. קל להעלות אותו ל־Cloudflare, ל־Vercel או לשרת פרטי.</p></div>\n<div><h4>ממה להיזהר</h4><p>\"שכתוב של WordPress\" נכון רק בחלקו: התוכן ותבניות הבלוקים עוברים, אבל אף תוסף PHP ואף תבנית PHP קלאסית לא ירוצו בו. תוספים צריך לכתוב ב־Rust. יש בו 6 קומיטים בלבד, כשכל הקוד נדחס פנימה, מאדם אחד, והוא בן 19 ימים. הבנצ'מרקים מגיעים מהמחבר.</p></div>\n<div><h4>לנסות</h4><pre><code>cargo build --release --locked -p wprs --bin wprs</code></pre></div>",
+      "facts": [
+        "GPL-2.0+",
+        "Rust"
+      ]
+    },
+    {
+      "key": "gh:weavon/weavon",
+      "section": "card",
+      "title": "weavon",
+      "url": "https://github.com/weavon/weavon",
+      "meta": "144 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "תחליף ל־Pandoc ב־Rust: 129 פורמטים, קובץ של 9MB, ויצירת PDF בלי TeX.",
+      "body": "<div><h4>איך זה עובד</h4><p>כשמריצים אותו בשם <code>pandoc</code>, הוא עובר למצב תאימות מלא, כולל פילטרים ב־Lua וציטוטים. את ההתנהגות שלו בנו כך: הריצו את Pandoc על המון קלטים, והשוו את הפלט של weavon לפלט שלו. ה־README מציין שהקוד נכתב בעזרה רבה של כלי AI. במצב שלו יש גם חילוץ טקסט לסוכנים, השוואה סמנטית בין מסמכים, MCP ו־LSP.</p></div>\n<div><h4>למה זה טוב</h4><p>לפי המחבר הוא מהיר פי 15 עד 50 מ־Pandoc. בנוסף הוא מייצר PDF בלי להתקין TeX, שזה כאב ראש ידוע.</p></div>\n<div><h4>ממה להיזהר</h4><p>נתון התאימות של 99.93% נמדד על הבדיקות שהמחבר כתב בעצמו. את מדידות המהירות שבריפו הריצו כשהמחשב היה עמוס מאוד. לפרויקט מפתח אחד, 24 קומיטים, והוא בן 3.5 שבועות.</p></div>\n<div><h4>לנסות</h4><pre><code>curl -fsSL https://weavon.org/install.sh | sh</code></pre></div>",
+      "facts": [
+        "Apache-2.0 / MIT",
+        "Rust",
+        "Show HN"
+      ]
+    },
+    {
+      "key": "gh:luka0x12/lyra",
+      "section": "card",
+      "title": "Lyra",
+      "url": "https://github.com/luka0x12/Lyra",
+      "meta": "1.3k ★",
+      "verdict": "watch",
+      "verdictText": "מעניין ללמוד ממנו",
+      "lede": "מודל שפה של 326M פרמטרים שאומן מאפס על כרטיס RTX 3060 Ti אחד, עם כל הקוד.",
+      "body": "<div><h4>איך זה עובד</h4><p>כ־2,700 שורות PyTorch פשוט, עם 24 שכבות וחלון הקשר של 1,024 טוקנים. המודל אומן על 6.4 מיליארד טוקנים במשך כ־180 שעות, ואחר כך כוונן לשיחה. החלק המעניין במיוחד: מסמך שמפרט 9 באגים אמיתיים שהמחבר נתקל בהם באימון.</p></div>\n<div><h4>למה זה טוב</h4><p>זה מדריך שלם, מקצה לקצה, לאימון מודל על חומרה ביתית. כנה ושלם יותר מ־nanoGPT.</p></div>\n<div><h4>ממה להיזהר</h4><p>זה מודל צעצוע. אין לו תוצאות בבנצ'מרקים סטנדרטיים, רק loss שהמחבר מדווח. המשקלים ברישיון שאינו מסחרי (CC-BY-NC). הפרויקט בן יומיים.</p></div>\n<div><h4>לנסות</h4><pre><code>git clone https://huggingface.co/luka0x12/Lyra-326M-Instruct</code></pre></div>",
+      "facts": [
+        "Apache-2.0 לקוד",
+        "Python"
+      ]
+    },
+    {
+      "key": "gh:hridaya423/kelvin",
+      "section": "news",
+      "title": "גל של כלים שבהם Claude מעצב מעגלים",
+      "url": "https://github.com/hridaya423/kelvin",
+      "meta": "מהאזכורים החיים ב־Trendshift",
+      "body": "<p>פוסט ויראלי ב־X סיפר ש־Claude תכנן לוח אלקטרוני שלם ממשפט אחד, ותפס באג שהיה משאיר את הלוח כבוי. 5 לוחות מורכבים עלו 34 דולר. סביב הפוסט צצו עשרות כלים. שלושה בולטים:</p>\n<p><a href=\"https://github.com/hridaya423/kelvin\">kelvin</a>: שכתוב של KiCad ב־Rust עם 650 כלי MCP. יש בו 8,579 קומיטים של אדם אחד ב־17 ימים, כנראה שנוצרו בידי סוכן. <a href=\"https://github.com/atillaertas1/tamga-pcb\">tamga-pcb</a>: תוסף ל־Claude Code שמתאר מעגל ומקבל לוח מוכן להזמנה מ־JLCPCB. <a href=\"https://github.com/Pratham7767/Boardwright\">Boardwright</a>: תהליך בשמונה שלבים בתוך KiCad, עם בדיקות בכל שלב.</p>\n<p><b>לשים לב:</b> כולם חדשים, עם כוכבים בודדים ומפתח אחד. אלה ניסויים מעניינים, לא כלים מוכנים לייצור.</p>"
+    },
+    {
+      "key": "gh:txampa/claude-code-security-kit",
+      "section": "alert",
+      "title": "טיפ אבטחה למשתמשי Windows",
+      "url": "https://github.com/txampa/claude-code-security-kit",
+      "body": "<p>ב־Windows יש ל־Claude Code גם כלי PowerShell. מי שכתב את כל כללי החסימה שלו בתבנית <code>Bash(...)</code> לא מוגן מפקודות שרצות דרך PowerShell, למשל <code>Get-Content .env</code> או מחיקה רקורסיבית של כונן. צריך להוסיף כללים מקבילים גם ל־PowerShell. הכותב פרסם <a href=\"https://github.com/txampa/claude-code-security-kit\">ערכת אבטחה פתוחה</a> שמכסה את שני הכלים. את הערכה לא בדקתי. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1ycvheg/psa_if_you_use_claude_code_on_windows_your_bash/\">לפוסט</a></p>"
+    },
+    {
+      "key": "reddit:2026-12-04:0",
+      "section": "reddit",
+      "title": "\"העבודה עם Opus 5.5 הפכה לבלתי נסבלת\"",
+      "meta": "300 הצבעות, 261 תגובות",
+      "body": "<p>הכותב מריץ כל יום משימות מאותו סוג ובאותה רמת קושי, ומודד כמה אחוז מכל משימה הושלם. לדבריו, הממוצע ירד מ־86% בתחילת נובמבר ל־72% בתחילת דצמבר. הוא מודה שזו לא מדידה מבוקרת.</p>\n<p><b>מהתגובות:</b> רבים מדווחים שהמודל מתעלם מהוראות גם בשיחות חדשות. הבדיחה הפופולרית: \"ל־Opus יש שני מצבים, 'אתה צודק לגמרי' ו'תפיסה טובה', ושניהם מגיעים אחרי הטעות\". יש מי שמשערים שהביצועים יורדים בשעות עומס, או כשמודל חדש בבדיקות. אין על זה אישור.</p>"
+    },
+    {
+      "key": "reddit:2026-12-04:1",
+      "section": "reddit",
+      "title": "שמועה: Sonnet חדש בדרך",
+      "meta": "49 הצבעות, 41 תגובות",
+      "body": "<p>פוסט שמדווח שגרסה חדשה של Sonnet עומדת לצאת, ופוסט נוסף טוען שהקפיצה באיכות דומה לזו שבין Opus 5 ל־5.5, עם מחיר גבוה עוד יותר. אין מקור רשמי, אז זו שמועה בלבד.</p>"
+    },
+    {
+      "key": "gh:fr3nky88/handy-hank",
+      "section": "reddit",
+      "title": "Claude Code כמנהל עבודה, ומודל מקומי כפועל",
+      "url": "https://github.com/Fr3nky88/handy-hank",
+      "meta": "Handy Hank",
+      "body": "<p>Claude כותב מפרט עם בדיקות, מודל מקומי על כרטיס המסך כותב את הקוד בארגז חול, ו־Claude סוקר את השינויים. לפי המחבר, במודול של כ־300 שורות עם בדיקות זה חוסך חצי מטוקני הפלט של Claude. בתיקונים קטנים ההעברה עולה יותר, אז Claude עושה אותם לבד. <a href=\"https://github.com/Fr3nky88/handy-hank\">לריפו</a></p>\n<p><b>מהתגובות:</b> כדאי למדוד גם כמה ניסיונות נכשלו, ולא רק כמה טוקנים נחסכו. מישהו טען שכלי זהה פורסם לפני כמה ימים בשם אחר.</p>"
+    },
+    {
+      "key": "reddit:2026-12-04:3",
+      "section": "reddit",
+      "title": "שומר מסך של שונית ב־ASCII",
+      "meta": "1,080 הצבעות",
+      "body": "<p>הדגים והשושנות מחושבים בכל פריים מחדש ומצוירים כתווי טקסט בעזרת Metal, כך שאף דג לא שוחה פעמיים באותו מסלול. גם המוזיקה נוצרת בקוד. את כל הקוד ב־Swift כתב Claude Code. השיטה של המחבר: לרנדר פריים לתמונה, להסתכל, ולהגיד ל־Claude מה לא בסדר. התובנה שלו: ב־ASCII עצם נראה טוב רק אם הוא בעובי של 3 עד 4 תווים לפחות.</p>\n<details><summary>להתקנה</summary><div class=\"deep\"><pre><code>brew install --cask a0s/ascii-reef/ascii-reef</code></pre></div></details>"
+    },
+    {
+      "key": "reddit:2026-12-04:4",
+      "section": "reddit",
+      "title": "\"הבוסים רוצים לדעת איך אני כל כך פרודוקטיבי\"",
+      "meta": "139 הצבעות, 94 תגובות",
+      "body": "<p>עובד חושש שאם יגלה כמה מהעבודה שלו נעשית עם AI, יפטרו אותו. הוויכוח בתגובות מעניין: רוב המגיבים ממליצים לא לגלות. בעל עסק מנגד מספר שהעובד הכי טוב שלו משתמש ב־Claude באופן כבד, וכמעט אוטומט את עצמו מחוץ לתפקיד, ושבזכותו הוא לא צריך לגייס אנשים לעבודה שחוזרת על עצמה.</p>"
+    },
+    {
+      "key": "hn:50756729",
+      "section": "hn",
+      "title": "P-256 בסכנה? Chrome נותן שלושה חודשים",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "meta": "שני דיונים, יותר מ־570 תגובות",
+      "body": "<p>Google הודיעה שמ־15 במרץ 2027 Chrome יפסיק לסמוך על רשויות תעודות שהמפתחות שלהן על עקום P-256. אתרים שהתעודה שלהם נשענת על רשות כזו יקבלו מסך אזהרה מלא. זה מגיע יומיים אחרי ההנחיה של ה־NSA. במקביל, כותב שאינו קריפטוגרף טוען בבלוג שה־NSA ידע כבר ב־2015 על התקפה על עקומים של 256 ביט, ושעכשיו מודלי AI גילו אותה מחדש. כראיה הוא מביא את דרישת ה־NSA מ־2015 לעבור ל־P-384.</p>\n<p><b>מהדיון:</b> מגיבים ציטטו את Bruce Schneier, שלדבריו מקור אמין אמר לו ש־P-256 \"נשבר\". מומחה צוטט כמי שאומר שייתכן שיש התקפה שמעשית רק למדינות, ושעקומים של 384 ביט עדיין בטוחים. מנגד, אחרים העירו שזו השערה של לא־מומחה על סמך פוסט אחד ב־LinkedIn, ושב־2015 ה־NSA פשוט ביטל את כל הרמה הנמוכה של התקנים, לא רק את P-256.</p>\n<p class=\"links\"><a href=\"https://blog.google/security/keeping-https-connections-safe-in-chrome/\">הודעת Chrome</a><a href=\"https://news.ycombinator.com/item?id=50756729\">לדיון</a><a href=\"https://an.dywa.ng/ecc.html\">ההשערה</a><a href=\"https://news.ycombinator.com/item?id=50762585\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50751970",
+      "section": "hn",
+      "title": "DeepSeek של 748B על RTX 4090 אחד",
+      "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+      "image": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090/share.jpg?v=3",
+      "meta": "393 נקודות, 101 תגובות",
+      "body": "<p>Axel Labs הריצה את המשקלים הרשמיים, 510GB, בלי שום כיווץ, על כרטיס RTX 4090 אחד ומעבד EPYC. המודל השתמש ב־468GB של RAM. לפי המעבדה, הפלט הגיע ל־78.8 טוקנים בשנייה, והטוקן הראשון הגיע אחרי 4.5 שניות. בהקשר של 128 אלף טוקנים, ההמתנה לטוקן הראשון הייתה כמעט 3.5 דקות. כל המספרים מגיעים מהמעבדה.</p>\n<p><b>מהדיון:</b> העקיצה המובילה: \"כרטיס RTX 4090 אחד, וזיכרון RAM בשווי 20 אלף דולר\". מגיבים הוסיפו שהעברת חלקים מהמודל ל־SSD מעשית יותר מבנייה עם 500GB של RAM.</p>\n<p class=\"links\"><a href=\"https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50751970\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50764475",
+      "section": "hn",
+      "title": "Claude עדיין נופל לפריצות ישנות",
+      "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+      "image": "https://spectrum.ieee.org/media-library/image.jpg?id=68770548&amp;width=1200&amp;height=600&amp;coordinates=0%2C250%2C0%2C250",
+      "meta": "IEEE Spectrum · 144 נקודות, 59 תגובות",
+      "body": "<p>חוקר עצמאי כותב שדיווח ל־Anthropic, יחד עם CERT, על שבע שיטות לעקוף את ההגנות של מודלים. שתיים מהן עבדו על Claude. לדבריו, Anthropic סימנה אותן כ\"טופלו\", אבל אחת מהן עבדה מילה במילה גם כמה ימים לפני ההנפקה. זה מאמר דעה, והטענות הן שלו.</p>\n<p><b>מהדיון:</b> התובנה החזקה: אימון המודל לסרב לעולם לא יתפוס הכול. לכן צריך להניח שהמודל יוטעה, ולבנות שכבות הגנה מבחוץ: אישורים, ארגז חול, ניהול הרשאות וניטור. מנגד נטען שמודלים פתוחים בלי צנזורה כבר נותנים את אותו מידע.</p>\n<p class=\"links\"><a href=\"https://spectrum.ieee.org/anthropic-ipo-security\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50764475\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50760520",
+      "section": "hn",
+      "title": "חשבון של 76 אלף דולר ב־Google Cloud",
+      "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_gcps_20min_ai_alert/",
+      "meta": "482 נקודות, 288 תגובות",
+      "body": "<p>התראת תקציב שהוגדרה ל־20 דקות הגיעה באיחור של כעשר שעות. בזמן הזה שימוש ב־Vertex AI צבר חשבון של 76 אלף דולר, והחשבון הועבר לגבייה. את הפוסט המקורי ב־Reddit לא הצלחתי לקרוא, כי הוא נחסם, אז הפרטים לקוחים מהכותרת ומהדיון.</p>\n<p><b>מהדיון:</b> מי שהציג את עצמו כמי שעבד על החיוב ב־Google Cloud הסביר שעיבוד החיובים לוקח שעות, ולכן קשה לחסום הוצאה בזמן אמת. מגיב אחר סיפר על חשבון Bedrock שקפץ מ־30 ל־6,000 דולר בגלל לולאת ניסיונות חוזרים. הלקח: התראת תקציב היא לא תקרת הוצאה.</p>\n<p class=\"links\"><a href=\"https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_gcps_20min_ai_alert/\">לפוסט</a><a href=\"https://news.ycombinator.com/item?id=50760520\">לדיון</a></p>"
+    }
+  ]
+}

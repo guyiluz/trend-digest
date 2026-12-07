@@ -1,0 +1,439 @@
+{
+  "id": "2026-12-06",
+  "createdAt": "2026-12-07T05:38:43.838Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-07T05:38:43.838Z",
+  "date": "2026-12-06",
+  "title": "מה שווה לדעת היום",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "נבדקו בקוד וב־README. לחיצה על “לעומק” פותחת איך זה עובד, למה זה טוב, ממה להיזהר ואיך לנסות."
+    },
+    {
+      "section": "mention",
+      "heading": "מדברים עליהם עכשיו",
+      "intro": "10 הפרויקטים הראשונים בעמוד האזכורים החיים של Trendshift, לפי הסדר, בלי מה שכבר הופיע כאן. app-store-compliance ו־unsloth הוזכרו באותו פוסט ב־X, יחד עם Strata שכבר הופיע."
+    },
+    {
+      "section": "news",
+      "heading": "חדשות מהקוד",
+      "intro": "שינוי קטן בקוד שאומר הרבה."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־Reddit",
+      "intro": "הפוסטים החמים בשישה פורומים, ומה שהתגובות מוסיפות. ההודעה של Anthropic ו־OpenAI על ההצפנה עלתה גם ב־r/ClaudeAI וב־r/AI_Agents, ומופיעה למטה ב־Hacker News."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "הכתבות הבולטות בעמוד הראשי, ומה הדיון באתר מוסיף להן."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-06:0",
+      "section": "brief",
+      "title": "Anthropic ו־OpenAI: מצאנו חולשות במתמטיקה של ההצפנה",
+      "body": "הודעה משותפת: מודלים שעוד לא שוחררו מצאו חולשות בהצפנה שמגינה על האינטרנט. הן לא נוגעות לתקני הפוסט־קוונטים, והפרטים נשארים סודיים. ב־Hacker News מעריכים שמדובר בעקומות אליפטיות."
+    },
+    {
+      "key": "brief:2026-12-06:1",
+      "section": "brief",
+      "title": "סקילים מזויפים ל־Claude Code עם נוזקה",
+      "body": "487 ריפואים ב־GitHub, חלקם הגיעו ל־Trending עם כוכבים קנויים. מי שהריץ אחד מהם על Windows צריך להתקין מחדש ולהחליף סיסמאות."
+    },
+    {
+      "key": "brief:2026-12-06:2",
+      "section": "brief",
+      "title": "הקשר של מיליון טוקנים על RTX 3090 אחד",
+      "body": "ב־Qwen4-35B-A3B אפשר להעביר את ה־KV cache ל־RAM של המחשב ולאבד רק 3 עד 5 אחוז מהמהירות."
+    },
+    {
+      "key": "gh:superdurable/dex",
+      "section": "card",
+      "title": "dex",
+      "url": "https://github.com/superdurable/dex",
+      "image": "https://raw.githubusercontent.com/superdurable/dex/HEAD/.github/images/readme-dex-vs-temporal-table.png",
+      "imageAlt": "טבלת השוואה בין Dex ל־Temporal",
+      "meta": "730 ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות, לסוכנים שרצים הרבה זמן",
+      "lede": "תחליף קל ל־Temporal: סוכן או תהליך ארוך שנופל ממשיך מהצעד האחרון, בלי replay, ובלי מסד נתונים חוץ מאחסון אובייקטים.",
+      "body": "<div><h4>איך זה עובד</h4><p>כותבים Flow של צעדים כקוד רגיל, ב־Go, Java, Python, Rust או TypeScript. השרת שומר את התוצאה של כל צעד וממשיך מהצעד הבא, ולכן הקוד לא חייב להיות דטרמיניסטי. כל כתיבה הולכת ל־S3 או לאחסון דומה, ומשם למטמון RocksDB מקומי. המנוע הוא קובץ Rust של כ־22MB. יש עטיפות ל־Claude Agent SDK, ל־OpenAI Agents SDK ול־LangGraph, וממשק שמראה קלט ופלט של כל צעד.</p></div>\n<div><h4>למה זה טוב</h4><p>מול Temporal: אין שגיאות של אי־דטרמיניזם, אין מגבלת גודל להיסטוריה (ב־Temporal היא 50 אלף אירועים), ואין צורך ב־Postgres או Cassandra. מספרי הביצועים, כמו 10 אלף צעדים בשנייה על שרת של 16 ליבות, מה־README. Temporal עדיין בדוק הרבה יותר בייצור.</p></div>\n<div><h4>ממה להיזהר</h4><p>הרישיון הוא Sustainable Use License, לא קוד פתוח מלא: אסור לארח אותו כשירות או לבנות עליו פלטפורמת אוטומציה. שימוש פנימי מותר. הוא פורק של iWF של Indeed, אבל השרת החדש בגרסה 0.1. יש 368 תקלות פתוחות, ורוב הקומיטים האחרונים של מפתח אחד.</p></div>\n<div><h4>לנסות</h4><pre><code>brew install superdurable/tap/dexcli\ndexcli dev</code></pre></div>",
+      "facts": [
+        "Sustainable Use License",
+        "Rust",
+        "32 תורמים",
+        "v0.1.39"
+      ]
+    },
+    {
+      "key": "gh:andrewyng/openworker",
+      "section": "card",
+      "title": "openworker",
+      "url": "https://github.com/andrewyng/openworker",
+      "image": "https://raw.githubusercontent.com/andrewyng/openworker/HEAD/docs/assets/how-it-works.png",
+      "imageAlt": "איך OpenWorker עובד",
+      "meta": "20.9k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות, כגרסת בטא",
+      "lede": "של Andrew Ng: עוזר AI שולחני בקוד פתוח, עם מודלים מקומיים, אישורים לכל פעולה ו־SDK לבניית סוכנים משלך.",
+      "body": "<div><h4>איך זה עובד</h4><p>שרת Python מקומי מריץ את הסוכן, מעל הספרייה aisuite של Ng: מודלים בענן או ב־Ollama, חיבורים לשירותים, MCP, זיכרון ומשימות מתוזמנות. אפליקציית Tauri עוטפת אותו. פעולות מסוכנות דורשות אישור, אישורים חוזרים הופכים לכללים, וכל קריאה לכלי נרשמת עם מי שאישר אותה. אפשר להריץ פקודות בתוך ארגז החול OpenShell של NVIDIA, ולתת לו משימות דרך Slack.</p></div>\n<div><h4>למה זה טוב</h4><p>מול Claude Cowork: קוד פתוח ב־MIT, עובד עם כל ספק ועם מודלים מקומיים, ויש תיעוד מלא של האישורים. מול OpenHands או Goose: אפליקציה גמורה עם תזמון ו־SDK. הוא לא סוכן קוד ולא מחליף את Claude Code. את האיכות בפועל לא בדקתי.</p></div>\n<div><h4>ממה להיזהר</h4><p>האפליקציה בבטא פתוחה, והגרסה ל־Windows לא חתומה. צריך מפתח API או Ollama. הקומיטים האחרונים של שני מפתחים בלבד, ותרומות מבחוץ לא תמיד מתקבלות. טענות כמו “25 חיבורים ויותר” מה־README.</p></div>\n<div><h4>לנסות</h4><pre><code>npm install @openworkerai/harness-sdk</code></pre><p>האפליקציה עצמה: <a href=\"https://download.openworker.com/mac\">הורדה ל־Mac</a>.</p></div>",
+      "facts": [
+        "MIT",
+        "Python ו־Rust",
+        "67 תורמים",
+        "v0.3.1"
+      ]
+    },
+    {
+      "key": "gh:canivel/dynolab",
+      "section": "card",
+      "title": "dynolab",
+      "url": "https://github.com/canivel/dynolab",
+      "image": "https://raw.githubusercontent.com/canivel/dynolab/HEAD/docs/tutorial/21-assistant-sets-up-test.png",
+      "imageAlt": "Dyno Lab מגדיר בדיקה לסוכן",
+      "meta": "453 ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות, על Mac",
+      "lede": "מריץ מודלים מקומיים על Apple Silicon, מחבר אליהם את Claude Code בפקודה אחת, ומראה מה קורה בתוך המודל.",
+      "body": "<div><h4>איך זה עובד</h4><p>אפליקציית Mac ו־CLI בשם <code>dyno</code>, עם MLX ו־llama.cpp בפנים. השרת מדבר את ה־API של Claude Code ושל Codex, כך שאפשר להריץ אותם על מודל מקומי. ה־Lab שומר הפעלות של שכבות, מריץ probes ו־SAE, ובונה ניסויים שבהם סוכן מפעיל סוכנים אחרים ו“צופה” נסתר רושם הפרות של כללים.</p></div>\n<div><h4>למה זה טוב</h4><p>Ollama ו־LM Studio רק מריצים מודלים. כאן יש גם כלים לפרשנות ולבדיקת התנהגות של סוכנים, עם ממשק גרפי. TransformerLens עושה דברים דומים, אבל כספרייה בלי ממשק ובלי תמיכה ב־MLX.</p></div>\n<div><h4>ממה להיזהר</h4><p>מפתח אחד, אבל היסטוריה יציבה של כ־120 קומיטים בשלושה חודשים. תוצאות הניסויים ב־README מהמחבר, על 3 או 4 הרצות בלבד. ההורדה כ־300MB. לפי התיעוד שלו, מצב auto של Claude Code לא עובד עם מודלים מקומיים. Windows ניסיוני.</p></div>\n<div><h4>לנסות</h4><p>מתקינים את קובץ ה־DMG מ<a href=\"https://github.com/canivel/dynolab/releases/latest\">עמוד הגרסאות</a>, ואז:</p><pre><code>dyno launch claude --model qwen3.8-27b</code></pre></div>",
+      "facts": [
+        "MIT",
+        "Python",
+        "מפתח אחד",
+        "v0.6.21"
+      ]
+    },
+    {
+      "key": "gh:dwisiswant0/git-coworktree",
+      "section": "card",
+      "title": "git-coworktree",
+      "url": "https://github.com/dwisiswant0/git-coworktree",
+      "image": "https://opengraph.githubassets.com/1/dwisiswant0/git-coworktree",
+      "imageAlt": "dwisiswant0/git-coworktree",
+      "meta": "139 ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות, למי שמריץ כמה סוכנים במקביל",
+      "lede": "כמו <code>git worktree</code>, אבל משכפל קבצים בלי להעתיק אותם, ומביא גם את <code>.env</code> ו־<code>node_modules</code>.",
+      "body": "<div><h4>איך זה עובד</h4><p>git יוצר worktree ריק, והכלי משכפל אליו כל קובץ שלא השתנה בעזרת copy-on-write של מערכת הקבצים (APFS, btrfs או XFS). אחר כך הוא כותב את הנתונים ישר לאינדקס של git, בודק אותם פעמיים, ומשלים את מה שחסר. קובץ <code>.worktreeinclude</code> קובע אילו קבצים מוסתרים, כמו סודות ותלויות, יועתקו גם הם. יש סקריפטים לחיבור לסוכני קוד.</p></div>\n<div><h4>למה זה טוב</h4><p>ה־worktree של סוכן מגיע מוכן להרצה, ולא מתחיל ב“תיקון” הגדרות שבעצם תקינות. לפי ה־README זה חוסך 93% עד 98% מהדיסק ב־APFS, למשל הקרנל של לינוקס יורד מ־1.6GB ל־39MB. ב־XFS הוא דווקא איטי יותר ברוב המדידות. המספרים מה־README.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן 10 ימים, מפתח אחד, גרסה 0.1. הוא כותב ישר לאינדקס של git, וזה סיכון לנכונות, אם כי יש בדיקה עצמית וחזרה לדרך הרגילה. במערכות קבצים אחרות וב־Windows הוא פשוט מריץ <code>git worktree add</code>.</p></div>\n<div><h4>לנסות</h4><pre><code>go install go.dw1.io/git-coworktree@latest</code></pre></div>",
+      "facts": [
+        "Apache-2.0",
+        "Go",
+        "מפתח אחד",
+        "v0.1.1"
+      ]
+    },
+    {
+      "key": "gh:xerj-org/xerj",
+      "section": "card",
+      "title": "xerj",
+      "url": "https://github.com/xerj-org/xerj",
+      "image": "https://raw.githubusercontent.com/xerj-org/xerj/HEAD/docs/media/cards/card-2-light.png",
+      "imageAlt": "xerj",
+      "meta": "24.6k ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "מנוע חיפוש ושרת MCP לסוכנים בקובץ Rust אחד: מאנדקס קוד, מסמכים, לוגים ו־PDF, ומדבר את ה־API של Elasticsearch.",
+      "body": "<div><h4>איך זה עובד</h4><p>מאנדקס תיקייה בלי הגדרות, ונותן חיפוש BM25, וקטורי או משולב ב־API אחד. ההטמעה הרגילה לקסיקלית ועובדת בלי רשת. מודל נוירוני של כ־90MB הוא אופציה. יש גם ממשק זיכרון לסוכנים ושרת MCP ל־Claude Code ול־Cursor. החדש: מודל קטן שהופך שאלה לתוכנית קטנה על עובדות שמורות, ועונה “לא ידוע” במקום לנחש.</p></div>\n<div><h4>למה זה טוב</h4><p>לפי ה־README, סוכן שמחפש קוד דרכו מוציא פי 2.7 פחות טוקנים מאשר עם grep, ופותר אותן משימות. מול Elasticsearch: בלי JVM, קובץ אחד, ו־1,448 מתוך 1,458 בדיקות תאימות עוברות. כל המספרים מה־README.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן 5 חודשים, 105 גרסאות טרום־שחרור ועדיין לא 1.0. גרסה rc.101 שינתה את פורמט הנתונים. חלק גדול מהקומיטים הם חתימות CLA ודוחות שטח, וזה נראה כמו איסוף תורמים. ההתקנה היא <code>curl | sh</code>.</p></div>\n<div><h4>לנסות</h4><pre><code>curl -fsSL https://xerj.org/get | sh</code></pre></div>",
+      "facts": [
+        "Apache-2.0",
+        "Rust",
+        "270 תורמים",
+        "v1.0.0-rc.105"
+      ]
+    },
+    {
+      "key": "gh:rindig/icm-architect",
+      "section": "card",
+      "title": "icm-architect",
+      "url": "https://github.com/RinDig/icm-architect",
+      "image": "https://opengraph.githubassets.com/1/RinDig/icm-architect",
+      "imageAlt": "RinDig/icm-architect",
+      "meta": "6.1k ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "סקיל שהופך תהליך עבודה למבנה תיקיות שהסוכן מתמצא בו לבד, או מסדר מחדש תיקייה קיימת.",
+      "body": "<div><h4>איך זה עובד</h4><p>קובץ <code>SKILL.md</code> עם תבניות. במצב בנייה הוא מפרק תיאור לשלבים ובדיקות, ויוצר תיקיות ממוספרות עם <code>AGENTS.md</code> בכניסה. במצב סידור מחדש הוא ממיין כל קובץ קיים, מציע מפת העברה ומבצע אותה. כל שלב נגמר בבדיקה של אדם, סקריפט או מודל קטן. המבחן: סוכן בלי זיכרון צריך להבין את התיקייה מהקבצים בלבד.</p></div>\n<div><h4>למה זה טוב</h4><p>נותן מבנה קבוע במקום <code>AGENTS.md</code> שכותבים בכל פעם מחדש, בלי קוד תזמור, ועובד עם Claude Code, Codex, Gemini CLI ו־Cursor. הרעיון בא ממאמר על ICM ב־arXiv. אין ראיות שזה טוב יותר מקובץ הוראות טוב שכתבת לבד.</p></div>\n<div><h4>ממה להיזהר</h4><p>6,100 כוכבים מול 13 קומיטים, מפתח אחד ובלי גרסאות. זה יחס חריג. אין בנצ'מרקים, והעדכון האחרון לפני שישה שבועות. ה־README מפנה לקהילה בתשלום.</p></div>\n<div><h4>לנסות</h4><p>אין פקודה: מעתיקים את התיקייה <code>icm-architect/</code> אל <code>~/.claude/skills/</code>, ומבקשים מהסוכן “ICM this”.</p></div>",
+      "facts": [
+        "MIT",
+        "Markdown",
+        "מפתח אחד",
+        "13 קומיטים"
+      ]
+    },
+    {
+      "key": "gh:ocean-industries-concept-lab/openbridge-webcomponents",
+      "section": "card",
+      "title": "openbridge-webcomponents",
+      "url": "https://github.com/Ocean-Industries-Concept-Lab/openbridge-webcomponents",
+      "image": "https://img.youtube.com/vi/5DiEA4voqzI/0.jpg",
+      "imageAlt": "סרטון ההיכרות של OpenBridge",
+      "meta": "173 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב, לממשקים תעשייתיים",
+      "lede": "מערכת העיצוב של גשר אונייה, כרכיבי ווב: מדי לחץ, מצפנים וסמלי אוטומציה, עם מצב יום, דמדומים ולילה.",
+      "body": "<div><h4>איך זה עובד</h4><p>רכיבי Lit ב־TypeScript, ועטיפות שנוצרות אוטומטית ל־React, Vue, Angular ו־Svelte. מאות רכיבים מתועדים ב־Storybook, עם בדיקות נגישות למקלדת ובדיקות ויזואליות. לאחרונה נוספו <code>llms.txt</code> ודפי Markdown כדי שסוכני קוד ישתמשו בה.</p></div>\n<div><h4>למה זה טוב</h4><p>Material Web או Shoelace לא כוללים מכשירי גשר וסמלי אוטומציה סטנדרטיים. לאפליקציה רגילה אין לו יתרון. התקן עצמו, OpenBridge, עלה היום ל־Hacker News עם 193 נקודות. <a href=\"https://news.ycombinator.com/item?id=50778049\">לדיון</a></p></div>\n<div><h4>ממה להיזהר</h4><p>רישיון חריג: כל גרסה היא AGPL במשך 180 יום, ורק אז עוברת ל־Apache-2.0. רישיון מסחרי עולה כסף. גרסאות <code>next</code> יכולות לשבור. רוב העבודה של מפתח או שניים.</p></div>\n<div><h4>לנסות</h4><pre><code>npm install\nnpm run build -w packages/openbridge-webcomponents</code></pre></div>",
+      "facts": [
+        "AGPL ואז Apache-2.0",
+        "TypeScript",
+        "19 תורמים",
+        "v2.2.0-next.28"
+      ]
+    },
+    {
+      "key": "gh:actionretro/nugget-linux",
+      "section": "card",
+      "title": "nugget-linux",
+      "url": "https://github.com/ActionRetro/nugget-linux",
+      "image": "https://raw.githubusercontent.com/ActionRetro/nugget-linux/HEAD/nugget-penguin.png",
+      "imageAlt": "הפינגווין של Nugget Linux",
+      "meta": "130 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב, בשביל הכיף",
+      "lede": "לינוקס 7.3 עדכני על Macintosh Plus מ־1986 עם 4MB זיכרון, מדיסקטים, עם רשת ושולחן עבודה קטן. נבנה בעזרת Claude.",
+      "body": "<div><h4>איך זה עובד</h4><p>מבוסס על פורט uClinux למעבד 68000 בלי MMU. נוספו דרייברים לכונן התקליטונים, ליציאה הטורית, לרשת דרך SCSI, למקלדת, לעכבר ולמסך. מעל BusyBox יש שולחן עבודה על Nano-X, עם מנהל קבצים בסגנון Finder שקורא דיסקטים של HFS. לרשת צריך שני דיסקטים, כי הקרנל לא נכנס באחד.</p></div>\n<div><h4>למה זה טוב</h4><p>זו הדגמה ולא כלי. NetBSD וגרסאות uClinux ישנות דרשו יותר זיכרון או MMU. כאן זה Mac Plus רגיל עם קרנל מהענף הראשי. ה־README מציין שהפרויקט פותח בעזרת Claude, בלי פירוט.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן שבוע, מפתח אחד, כ־30 קומיטים בשלושה ימים. צריך חומרה אמיתית או MAME. הבנייה דורשת Docker וכונן רגיש לאותיות. ב־Hacker News הדיון עדיין קטן. <a href=\"https://news.ycombinator.com/item?id=50779630\">לדיון</a></p></div>\n<div><h4>לנסות</h4><pre><code>./make-floppy.sh plus set</code></pre></div>",
+      "facts": [
+        "GPL-2.0",
+        "C",
+        "מפתח אחד",
+        "v0.5"
+      ]
+    },
+    {
+      "key": "gh:okimesem1983/blender-ai-mcp-addon",
+      "section": "card",
+      "title": "blender-ai-mcp-addon",
+      "url": "https://github.com/okimesem1983/blender-ai-mcp-addon",
+      "image": "https://raw.githubusercontent.com/okimesem1983/blender-ai-mcp-addon/HEAD/docs/images/studio.png",
+      "imageAlt": "חלון הצ'אט של התוסף ל־Blender",
+      "meta": "1k ★",
+      "verdict": "warn",
+      "verdictText": "בזהירות",
+      "lede": "תוסף ל־Blender עם צ'אט AI ושרת MCP, אבל בלי קוד מקור: רק קובץ zip סגור, עם סימנים לכוכבים קנויים.",
+      "body": "<div><h4>איך זה עובד</h4><p>לפי ה־README: חלון צ'אט בתוך Blender, שרת MCP מקומי עם 21 כלים לסצנה, ובהם <code>execute_code</code>, ותמיכה ב־OpenAI, Claude, Gemini ו־Ollama. בריפו עצמו יש רק README, רישיון ותמונות. התוסף הוא zip של 12.8MB בעמוד הגרסאות.</p></div>\n<div><h4>למה זה טוב</h4><p>יש לו ממשק צ'אט מובנה, ש־<a href=\"https://github.com/ahujasid/blender-mcp\">blender-mcp</a> הפתוח והמוכר לא נותן. בכל דבר אחר שאפשר לבדוק, blender-mcp עדיף.</p></div>\n<div><h4>ממה להיזהר</h4><p>אלף כוכבים ו־3 פורקים ביומיים. החשבון בן שלושה שבועות. 8 קומיטים בתוך שתי דקות, ואף אחד מהם לא קוד. התקלות בריפו נראות מועתקות מפרויקט אחר. קובץ בינארי שאי אפשר לבדוק, עם כלי שמריץ קוד, ש“אינו ארגז חול” לפי ה־README עצמו. אותו דפוס בדיוק מופיע באזהרת הנוזקה בהמשך.</p></div>\n<div><h4>לנסות</h4><p>לא הייתי מתקין. אם צריך Blender עם MCP, עדיף <a href=\"https://github.com/ahujasid/blender-mcp\">ahujasid/blender-mcp</a>.</p></div>",
+      "facts": [
+        "MIT רק למסמכים",
+        "Windows בלבד",
+        "מפתח אחד",
+        "v1.0.0"
+      ]
+    },
+    {
+      "key": "gh:swenor-consulting/glm-5.3-flash-dgx-sparks-1104",
+      "section": "mention",
+      "title": "swenor-consulting/GLM-5.3-Flash-DGX-Sparks-1104",
+      "url": "https://github.com/swenor-consulting/GLM-5.3-Flash-DGX-Sparks-1104",
+      "meta": "0 ★",
+      "body": "<p>מתכון להרצת GLM-5.3-Flash על שני מחשבי DGX Spark של NVIDIA, עם מנוע TensorFold.</p>\n<p><b>למה מדברים:</b> המחבר שיתף ב־X מה לא עזר למהירות: jumbo frames, העלאת שעון מעבר ל־2.4GHz וכיווץ חזק מדי.</p>\n<p><b>לשים לב:</b> בן יום, בלי כוכבים.</p>"
+    },
+    {
+      "key": "gh:superfang-119/minimax-h3-ugc-kit",
+      "section": "mention",
+      "title": "superfang-119/minimax-h3-ugc-kit",
+      "url": "https://github.com/superfang-119/minimax-h3-ugc-kit",
+      "meta": "0 ★",
+      "body": "<p>בונה הנחיות לסרטוני פרסומת “של משתמשים” שנוצרים מקומית ב־MiniMax H3 וב־ComfyUI.</p>\n<p><b>למה מדברים:</b> פוסט בסינית על שלוש טעויות שגורמות לצופים לגלול הלאה כבר בשתי השניות הראשונות.</p>\n<p><b>לשים לב:</b> נוצר היום, מחבר אחד, ונראה בעיקר כקידום.</p>"
+    },
+    {
+      "key": "gh:zen-browser/desktop",
+      "section": "mention",
+      "title": "zen-browser/desktop",
+      "url": "https://github.com/zen-browser/desktop",
+      "meta": "46.2k ★",
+      "body": "<p>Zen, דפדפן מבוסס Firefox שמתמקד בסדר: סביבות עבודה לפי פרויקט, מצב שמסתיר את הטאבים ומסך מפוצל.</p>\n<p><b>למה מדברים:</b> פוסט בסינית ממליץ עליו למי שתמיד פתוחים אצלו עשרות טאבים.</p>"
+    },
+    {
+      "key": "gh:buntatoes/h-lang",
+      "section": "mention",
+      "title": "buntatoes/h-lang",
+      "url": "https://github.com/buntatoes/h-lang",
+      "meta": "0 ★",
+      "body": "<p>H, שפה חדשה שמתקמפלת דרך LLVM, בתחביר בהשראת Ruby, עם בדיקת nil, ללינוקס ול־Windows.</p>\n<p><b>למה מדברים:</b> המחבר הסביר ב־X איך עובד איסוף הזבל, ושפונקציה שמסומנת <code>@[nogc]</code> נדחית אם היא מקצה זיכרון.</p>\n<p><b>לשים לב:</b> בן 5 ימים, מחבר אחד.</p>"
+    },
+    {
+      "key": "gh:google-deepmind/formal-papers",
+      "section": "mention",
+      "title": "google-deepmind/formal-papers",
+      "url": "https://github.com/google-deepmind/formal-papers",
+      "meta": "266 ★",
+      "body": "<p>של DeepMind: עשרות אלפי מאמרים במתמטיקה ובמדעי המחשב, ש־Gemini תרגם להוכחות שנבדקות ב־Lean 4.</p>\n<p><b>למה מדברים:</b> פוסט מזכיר ש־Lean בודק שההוכחה נכונה, אבל לא שהתרגום מהמאמר נכון. ה־README עצמו כותב “צפו לטעויות”, ולפי ספירה של צד שלישי, שלא בדקתי, 2,273 מאמרים כבר הוסרו.</p>\n<p><b>לשים לב:</b> בן יומיים.</p>"
+    },
+    {
+      "key": "gh:mjmirza/app-store-compliance",
+      "section": "mention",
+      "title": "mjmirza/app-store-compliance",
+      "url": "https://github.com/mjmirza/app-store-compliance",
+      "meta": "11.3k ★",
+      "body": "<p>מדריך וסריקה לפני הגשה ל־App Store ול־Google Play: 128 סיבות דחייה מתועדות ותיקונים, בדיקות פרטיות ומועדים רגולטוריים, וגם סקיל לסוכני קוד.</p>\n<p><b>למה מדברים:</b> הופיע ברשימה ב־X של “ריפואים שבאמת שווה לפתוח השבוע”.</p>\n<p><b>לשים לב:</b> GitHub לא מזהה את הרישיון, וה־README מלא בבקשות לכוכבים ולעוקבים.</p>"
+    },
+    {
+      "key": "gh:unslothai/unsloth",
+      "section": "mention",
+      "title": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "meta": "81.2k ★",
+      "body": "<p>Unsloth, ממשק מקומי להרצה ולאימון של מודלי שפה ותמונה, ומי שמפרסם גרסאות GGUF לרוב המודלים הפתוחים.</p>\n<p><b>למה מדברים:</b> אותה רשימה ב־X. ב־r/LocalLLaMA ממליצים היום על הגרסאות שלו ל־Qwen4 במקום אלה של Strata (פירוט ב־Reddit למטה).</p>"
+    },
+    {
+      "key": "gh:q512-dev/q512",
+      "section": "mention",
+      "title": "Q512-Dev/Q512",
+      "url": "https://github.com/Q512-Dev/Q512",
+      "meta": "0 ★",
+      "body": "<p>מטבע קריפטו חדש עם חתימות פוסט־קוונטיות, שכורים במעבד רגיל.</p>\n<p><b>למה מדברים:</b> פוסט בסינית מקדם “כרייה בלי עלות” של רשת שעלתה ב־4 בדצמבר.</p>\n<p><b>לשים לב:</b> פרויקט קריפטו בן שלושה ימים, מחבר אחד, בלי כוכבים.</p>"
+    },
+    {
+      "key": "gh:afterfault/openbase",
+      "section": "mention",
+      "title": "afterfault/openbase",
+      "url": "https://github.com/afterfault/openbase",
+      "meta": "כוכב אחד",
+      "body": "<p>תשתית דפדפנים לסוכנים: Chromium אמיתי לכל סוכן, על השרת שלך, עם אפשרות להשתלט ידנית ותיעוד של כל ריצה.</p>\n<p><b>למה מדברים:</b> הכרזת השקה ב־X, עם הבטחה למאות סשנים במקביל.</p>\n<p><b>לשים לב:</b> כוכב אחד, מחבר אחד, גרסת preview. לפי ה־README הרישיון AGPL.</p>"
+    },
+    {
+      "key": "gh:every-app/open-seo",
+      "section": "mention",
+      "title": "every-app/open-seo",
+      "url": "https://github.com/every-app/open-seo",
+      "meta": "29.8k ★",
+      "body": "<p>חלופה בקוד פתוח ל־Semrush ול־Ahrefs, עם שרת MCP וסקילים לסוכנים.</p>\n<p><b>למה מדברים:</b> המפתחים פרסמו ב־X שבעה סקילים ל־SEO, כמו מחקר מתחרים ופערי מילות מפתח.</p>\n<p><b>לשים לב:</b> צריך מפתח בתשלום של DataForSEO כדי לקבל נתונים.</p>"
+    },
+    {
+      "key": "hn:50772977",
+      "section": "news",
+      "title": "OpenSSH מחליף את סוג המפתח שנוצר כברירת מחדל",
+      "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+      "image": "https://opengraph.githubassets.com/d56e23d470abcdd8daf4f01d75a0b1e6abfb5b078bf445023dfdb45da1b868c7/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+      "meta": "Hacker News · 552 נקודות, 280 תגובות",
+      "body": "<p>קומיט של שלוש שורות מ־3 בדצמבר: <code>ssh-keygen</code> ייצור כברירת מחדל מפתח ECDSA על העקומה P-384, במקום ed25519. אין הסבר בהודעת הקומיט, אבל הוא מגיע בדיוק עם החשש מחולשה בעקומות אליפטיות (ההודעה המשותפת למטה). לפי מגיב, הקומיט שאחריו מוסיף מפתח משולב של ML-DSA-87 ו־P-384, כלומר צעד לכיוון פוסט־קוונטים.</p>\n<p><b>מהדיון:</b> שואלים למה לא Curve448 או P-521. עצה מעשית: לגבות מפתחות, לבדוק את החדש מול השרת הכי ישן שלך, ולהשאיר את הישן ב־<code>authorized_keys</code> עד שהחדש עובד.</p>\n<p class=\"links\"><a href=\"https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8\">לקומיט</a><a href=\"https://news.ycombinator.com/item?id=50772977\">לדיון</a></p>"
+    },
+    {
+      "key": "u:www.digitaltrends.com/computing/fake-ai-coding-plugins-malware-security-scans",
+      "section": "alert",
+      "title": "סקילים מזויפים ל־Claude Code מפיצים נוזקה",
+      "url": "https://www.digitaltrends.com/computing/fake-ai-coding-plugins-malware-security-scans/",
+      "body": "<p>לפי Digital Trends, חברת האבטחה AIR מצאה קמפיין בשם TrojanPony שפועל מאז יולי: עותקים “משופרים” של סקילים פופולריים, כמו andrej-karpathy-skills, שעובדים כמו המקור אבל מצרפים קובץ עדכון חתום של Notepad++ ו־DLL זדוני. ב־Windows הם מוסיפים החרגות ל־Defender ומתקינים את MopsStealer, שגונב מידע. עד 26 בנובמבר נמצאו 487 ריפואים. חמישה מהם הגיעו לרשימות Trending עם 2,482 כוכבים, וכנראה חלק גדול מהם קנויים. סקיל אחד עבר שלושה סורקי אבטחה. <b>מה לעשות:</b> מי שהריץ סקיל כזה צריך לנתק את המחשב, להתקין אותו מחדש ולהחליף סיסמאות ממחשב נקי. <b>מהתגובות:</b> לקרוא כל שורה בסקיל ובסקריפטים שלו לפני התקנה, או לכתוב סקיל משלך על בסיס הרעיון. את הפרטים לא בדקתי בעצמי. <a href=\"https://www.digitaltrends.com/computing/fake-ai-coding-plugins-malware-security-scans/\">לכתבה</a> · <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1ydxq98/beware_of_fake_claude_code_skills_as_researchers/\">לפוסט</a></p>"
+    },
+    {
+      "key": "rd:1ydhog9",
+      "section": "reddit",
+      "title": "משחק טקטיקה שלם, כל הסביבה נבנתה עם Claude",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1ydhog9/claude_is_helping_me_build_a_game_sharing_my/",
+      "meta": "r/ClaudeAI · 2,123 הצבעות, 354 תגובות",
+      "body": "<p>The Backwave: כל מה שבטריילר, חוץ ממכוניות, נשק ובני אדם, נבנה בידי Claude. השיטה: הכוונה אמנותית, Claude בונה ב־Blender, ואחרי אישור הוא משחזר את הרינדור במנוע משחק שהוא עצמו כתב, עם תאורה בזמן אמת. לדיבוג הוא בנה אפליקציית Mac שעוצרת את המשחק, שומרת את 30 השניות האחרונות ומאפשרת להשאיר הערה על נקודה בעולם. Claude מקבל את ההערה עם הפריים המדויק ומשחזר את הבאג. אפליקציה נוספת מנהלת זיכרון כדי להריץ כמה סשנים במקביל ב־worktrees. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1ydhog9/claude_is_helping_me_build_a_game_sharing_my/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הסכמה רחבה שזה “AI ככלי בידי אדם מיומן”, והשוואות ל־XCOM ול־Syndicate Wars. העצה הכי מעשית, עם 279 הצבעות: לא לקדם משחק בפורומים של מפתחים, כי Steam ימליץ עליו לאנשים דומים לעוקבים, כלומר עוד מפתחים ולא שחקנים.</p>"
+    },
+    {
+      "key": "rd:1yd3uu5",
+      "section": "reddit",
+      "title": "“אני כמעט לא כותב הנחיות. אני מבקש מהסוכן לכתוב סקיל”",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yd3uu5/i_barely_write_prompts_anymore_i_just_make_the_ai/",
+      "meta": "r/ClaudeAI · 199 הצבעות, 52 תגובות",
+      "body": "<p>במקום ספריית הנחיות, הכותב עובד עם הסוכן על משימה חדשה כמו עם עובד חדש, ורק כשהתוצאה נכונה מבקש ממנו להפוך את כל זה לסקיל, עם skill-creator של Anthropic. דוגמה: עריכת סרטון לקחה בפעם הראשונה כמעט יום, ואחרי הסקיל שעה. טיפים: לבדוק את הסקיל בסשן חדש על משימה קצת שונה, ולכתוב ב־CLAUDE.md שהסקיל קיים, אחרת הסוכן לפעמים מתעלם ממנו. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yd3uu5/i_barely_write_prompts_anymore_i_just_make_the_ai/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> לשמור לצד הסקיל פלט שגוי מהניסיון הראשון ולהריץ אותו שוב אחרי כל שינוי, כדי שתיקון חדש לא יחזיר טעות ישנה. ועל אבטחה: סקיל שמוריד קובץ הרצה לא מראה לך מה רץ בפועל, אז עדיף לבנות מהמקור או להריץ בסביבה מבודדת.</p>"
+    },
+    {
+      "key": "rd:1ydpymt",
+      "section": "reddit",
+      "title": "מיליון טוקנים של הקשר על RTX 3090 אחד",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ydpymt/offloading_kv_cache_to_host_ram_with_qsa_costs/",
+      "meta": "r/LocalLLaMA · 95 הצבעות, 15 תגובות",
+      "body": "<p>ב־Qwen4-35B-A3B יש attention דליל מאומן (QSA): אחרי 2,000 טוקנים כל שאילתה קוראת רק 512 בלוקים שנבחרו. לכן אפשר להחזיק את כל ה־KV cache ב־RAM של המחשב, ולשמור ב־GPU רק את הבלוקים האחרונים, ו־98% מהקריאות עדיין פוגעות ב־VRAM. התוצאה על 3090 עם 128GB RAM: הקשר מקסימלי עולה מ־192 אלף למיליון, במחיר של 3% עד 4% במהירות. פרומפט של 983 אלף טוקנים לקח 31.6 דקות לעיבוד, ואחריו 55 טוקנים בשנייה. הפלט זהה ביט לביט. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1ydpymt/offloading_kv_cache_to_host_ram_with_qsa_costs/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הערך האמיתי הוא לא מיליון טוקנים לסוכן אחד, אלא כמה סוכנים במקביל עם הקשר ארוך ו־prefix cache משותף. מגיב אחר כבר העביר כך את ה־cache ל־RAM ב־exllama3, בעזרת Claude.</p>"
+    },
+    {
+      "key": "u:blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth",
+      "section": "reddit",
+      "title": "Qwen4 “בלולאה”: שיפור גדול, או בחירה סלקטיבית של תוצאות?",
+      "url": "https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/",
+      "meta": "r/LocalLLaMA · 434 הצבעות, 122 תגובות",
+      "body": "<p>בפוסט בבלוג, Jason Titus עוטף 16 שכבות אמצעיות של Qwen4-35B-A3B בלולאה, כך שהן רצות שלוש פעמים, עם מתאם מאומן של 22.8MB. המשקלים המקוריים לא משתנים. לדבריו: LiveCodeBench עלה מ־48.3% ל־66.7%, ו־AIME 2024 מ־86.7% ל־93.3%, בלי ירידה באף מבחן. אבל המדגם קטן: 60 בעיות ו־30 בעיות. <a href=\"https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/\">לבלוג</a> · <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1ydln4h/qwen_4_is_looped_183_pts_on_livecodebench_67_pts/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> התגובה המובילה, עם 384 הצבעות, היא רשימת סימנים ל“AI slop”. הביקורת הטכנית: רוב השיפור הוא במבחנים עם תקציב טוקנים מוגבל, ומשלמים עליו ב־VRAM ובחישוב. מגיב שבדק בעצמו לא ראה הבדל באיכות, והמהירות ירדה מ־135 ל־90 טוקנים בשנייה.</p>"
+    },
+    {
+      "key": "rd:1ydib83",
+      "section": "reddit",
+      "title": "אזהרה על הגרסאות המכווצות של Strata ל־Qwen4",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ydib83/dont_use_strata_quants_for_qwen4_or_at_least_the/",
+      "meta": "r/LocalLLaMA · 150 הצבעות, 117 תגובות",
+      "body": "<p>הגרסה “Compact” של Strata ל־Qwen4-35B-A3B היא 2.13 ביט למשקל, ופלט שפורסם ממנה חוזר על “Hmm” בלי סוף. הטענה של Strata שהיא בוחרת אותה מילה כמו המקור ב־89% מהמקרים מבוססת על 36 הנחיות בלבד. הכותב ממליץ על גרסאות של Unsloth. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1ydib83/dont_use_strata_quants_for_qwen4_or_at_least_the/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> חשבון פשוט: 89% התאמה לכל טוקן נותנים פחות מ־10% סיכוי להישאר על אותו מסלול אחרי 20 טוקנים. ובכלל, היתרון של מודל עם 3B פעילים הוא שלא צריך כיווץ קיצוני: עדיף Q4 ומעלה.</p>"
+    },
+    {
+      "key": "rd:1ydjaim",
+      "section": "reddit",
+      "title": "ה“מפעל” של Matt Pocock הכפיל את החשבון, בלי לשפר את הבדיקות",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1ydjaim/my_claude_code_bill_doubled_when_i_ran_matt/",
+      "meta": "r/ClaudeCode · 115 הצבעות, 67 תגובות",
+      "body": "<p>הכותב נתן ל־Claude Code עם Opus 5.5 מפרט לבניית סוכן עמיד, ובדק עם 58 בדיקות נסתרות, 3 הרצות לכל הגדרה. ב־Inngest: בלי כלום 95.3% ב־12.65 דולר, עם הסקילים של Pocock 90.8% ב־30.92 דולר ופי 2.4 זמן. ב־LangChain התמונה דומה. גילוי נאות מהכותב: Inngest מימנה את העבודה. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1ydjaim/my_claude_code_bill_doubled_when_i_ran_matt/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הכפל בא בעיקר מכך שכל שלב הוא סשן חדש, והסקילים נטענים מחדש בלי cache. ומנגד: הבדיקות לא זזו, אבל הכיסוי והלינט כן. אם מתכוונים לתחזק את הקוד, אלה המספרים שחשובים.</p>"
+    },
+    {
+      "key": "gh:erkamyaman/unslop-anything",
+      "section": "reddit",
+      "title": "שלושה מתוך ארבעת הסקילים החדשים הגדולים נועדו להסתיר שזה AI",
+      "url": "https://github.com/erkamyaman/unslop-anything",
+      "meta": "r/ChatGPTCoding · 19 הצבעות, 4 תגובות",
+      "body": "<p>הכותב מיין ב־GitHub את הנושא claude-skills לפי כוכבים, מ־5 בנובמבר: <a href=\"https://github.com/erkamyaman/unslop-anything\">unslop-anything</a> (2,934, מתקן מראה “שנוצר ב־AI” בממשקים), <a href=\"https://github.com/Dodaios/ste80-humanizer\">ste80-humanizer</a> (1,236, מנקה סימני AI מטקסט) ו־<a href=\"https://github.com/mankidev/antialgorithm\">antialgorithm</a> (1,236, מכריח את המודל לזנוח את הרעיון הממוצע הראשון). הרביעי הוא גלריה. <a href=\"https://www.reddit.com/r/ChatGPTCoding/comments/1ydecj1/3_of_the_4_biggest_new_claude_skill_repos_this/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מגיב מזהיר ש־antialgorithm יעזור בעיקר לחוות תוכן שמייצרות ספרים וערוצים מזויפים. את הריפואים לא בדקתי.</p>"
+    },
+    {
+      "key": "rd:1ydgjif",
+      "section": "reddit",
+      "title": "הענן מתכנן, Qwen מקומי כותב: 91% פחות טוקנים בענן",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1ydgjif/the_cloud_model_plans_local_qwen_writes_91_fewer/",
+      "meta": "r/AI_Agents · 9 הצבעות, 13 תגובות",
+      "body": "<p>אותה משימה, אפליקציית משימות ב־Angular עם צד שרת ב־Rust, פעמיים. פעם GPT-6 Luna עשה הכול. פעם הוא רק תכנן ותיאם, ו־Qwen4-35B-A3B מקומי כתב את צד השרת ואת הממשק. התוצאה: 91% פחות טוקנים בענן, וקוד עם יותר בדיקות, אבל 39 דקות במקום 18. הכותב מדגיש שאלה שתי הרצות ולא בנצ'מרק. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1ydgjif/the_cloud_model_plans_local_qwen_writes_91_fewer/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> ביקורת הוגנת: בלי סכמה ובלי תוכנית בדיקות בהנחיה, מודל הענן בעצם כתב את המפרט לפני ש־Qwen התחיל. כדי להשוות נכון, צריך להריץ את מודל הענן לבד עם אותה תוכנית.</p>"
+    },
+    {
+      "key": "u:iko.run",
+      "section": "reddit",
+      "title": "אחסון אתרים בלי הרשמה, לסוכנים: מה הלוגים הראו",
+      "url": "https://iko.run",
+      "meta": "r/SideProject · 66 הצבעות, 25 תגובות",
+      "body": "<p>11 ימים אחרי ההשקה של <a href=\"https://iko.run\">iko.run</a>: 66,402 בקשות ו־65 דפים. מישהו מריץ שם אפליקציית הזמנות של מחסן, עם 27 פריסות בלי חשבון. 91 כתיבות הגיעו דרך HTTP API רגיל, 4 דרך הטופס ורק 1 דרך MCP. 29% מהקריאות של בוטים הלכו ישר ל־<code>/llms.txt</code>, ל־Markdown או ל־<code>/openapi.json</code>. המסקנה שלו: לבנות קודם API פשוט, ולהתייחס ל־llms.txt כערוץ הפצה. <a href=\"https://www.reddit.com/r/SideProject/comments/1ydgjjq/i_put_a_free_nosignup_website_host_online_for_ai/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> השאלה החשובה: איך מונעים פישינג באחסון אנונימי וחינמי, שבדרך כלל מושך גונבי סיסמאות. מגיב אחר שאל במה זה שונה מ־here.now.</p>"
+    },
+    {
+      "key": "hn:50775641",
+      "section": "hn",
+      "title": "Anthropic ו־OpenAI: חולשות בהצפנה שמגינה על האינטרנט",
+      "url": "https://www.johndcook.com/blog/2026/12/05/dlp-attack/",
+      "image": "https://assets.claude.com/6d4a0d28992ade92d6fa63646fd9c9d318245c6c.jpg",
+      "meta": "912 נקודות, 661 תגובות",
+      "body": "<p>הודעה משותפת מ־5 בדצמבר: חוקרים בשתי החברות מצאו, כל אחת לבד, חולשות “במתמטיקה עצמה” בחלק מההצפנה של האינטרנט, בזמן שבדקו מודלים שלא שוחררו. לדבריהן זה לא איום מיידי, זה לא נוגע לתקני הפוסט־קוונטים של NIST, והממצאים הועברו לממשלת ארה״ב. הן לא מפרסמות שיטה, ומעבירות את המערכות שלהן להצפנה פוסט־קוונטית עד המחצית הראשונה של 2027. ההודעה עלתה גם ב־r/ClaudeAI וב־r/AI_Agents.</p>\n<p><b>מהדיון:</b> השמועה, גם ב־<a href=\"https://www.johndcook.com/blog/2026/12/05/dlp-attack/\">בלוג של John D. Cook</a> וב־<a href=\"https://www.int08h.com/post/how-cooked-are-your-keys/\">“P-256 is probably cooked”</a>, היא שמדובר באלגוריתם שמוריד את הביטחון של מפתח עקום אליפטי מ־N/2 ל־N/3 ביטים. לפי זה P-256 יורד לכ־2^85 פעולות, וזה אפשרי. RSA ו־P-384 כנראה בסדר. זו שמועה, לא עובדה. הביקורת: אם שתי מעבדות מצאו את זה לבד, גם אחרים ימצאו, והמגינים צריכים פרטים. אחרים קוראים לזה דחיפות מלאכותית. העצה המעשית: לתכנן מעבר לפוסט־קוונטים ולהחליף סודות ותיקים.</p>\n<p class=\"links\"><a href=\"https://www.anthropic.com/news/joint-statement-cryptography\">להודעה</a><a href=\"https://news.ycombinator.com/item?id=50775641\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50779419",
+      "section": "hn",
+      "title": "הלקח המר של זיכרון לסוכנים",
+      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+      "image": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory/opengraph-image",
+      "meta": "101 נקודות, 27 תגובות",
+      "body": "<p>Arjun Kumar מ־Hatchery טוען שסוכן שמריץ SQL וחיפוש FTS5 על הלוג הגולמי של עצמו משתווה למערכות זיכרון ייעודיות כמו Mem0, או עוקף אותן. במבחן DolphinBench, לפי המספרים שלו: 85.7% ב־4.73 דולר, מול 70.7% ב־96.21 דולר ל־Mem0. ככל שהמודל חזק יותר, התוצאה עולה. שלב “חלימה” שכותב סיכומים לא הוסיף כלום במודלים חזקים.</p>\n<p><b>מהדיון:</b> מגיב חושב שה“חלימה” עוזרת בעיקר כי היא מזכירה למודל שיש לו זיכרון בכלל. מנגד: המחקר לא בדק חיפוש וקטורי מעל FTS. ו־kepano מזהיר שספקים ישמחו למכור לך את הנתונים שלך בחזרה, ועדיף לשמור אותם ב־sqlite או ב־Markdown.</p>\n<p class=\"links\"><a href=\"https://hatchery.build/blog/the-bitter-lesson-for-agent-memory\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50779419\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50774578",
+      "section": "hn",
+      "title": "Mistral Vibe: Le Chat וסוכן קוד במוצר אחד",
+      "url": "https://mistral.ai/products/vibe/",
+      "image": "https://mistral.ai/cms-media/api/media/file/cover-mistral-sovereign%20copie.webp",
+      "meta": "327 נקודות, 119 תגובות",
+      "body": "<p>Le Chat נקרא עכשיו Vibe, ומאחד עוזר לעבודה וסוכן קוד. הסוכן עובד ב־CLI, ב־VS Code, ב־JetBrains וב־Zed, וגם כסוכן מרוחק שפותח PR בלילה. יש תמיכה ב־MCP. המחירים: Pro ב־14.99 דולר לחודש, Team ב־24.99 דולר למשתמש, ואפשרות להתקנה אצלך לארגונים. הכול מעמוד המוצר.</p>\n<p><b>מהדיון:</b> מגיב שניסה שבוע מול Claude Code מצא שהמודלים מתחת ל־Opus ברוב המשימות, והסביבה די בסיסית. אחרים בוחרים בו בשביל עצמאות מספקים אמריקאים. ביקורת: הדף לא מסביר מה המוצר, ו־Mistral חסמה לאחרונה סביבות של צד שלישי.</p>\n<p class=\"links\"><a href=\"https://mistral.ai/products/vibe/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50774578\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50772169",
+      "section": "hn",
+      "title": "הבאזז הוויראלי על השקות AI עולה 100 אלף דולר",
+      "url": "https://tornikeo.com/your-attention-costs-100k/",
+      "image": "https://tornikeo.com/assets/media/your-attention-costs-100k/share-card.png",
+      "meta": "1,035 נקודות, 441 תגובות",
+      "body": "<p>Tornike Onoprishvili טוען שארבע השקות AI ויראליות ב־X אורגנו בידי סוכנות אחת, Doomers AI, שמציגה אותן כלקוחות. לפי מדריך המחירים שלה, השקה מתחילה עכשיו ב־200 אלף דולר. השיטה, לפי הכתבה: טענה אחת שאפשר לבדוק, סרטון של המייסד, ואז גלים של יוצרי תוכן בתשלום אחרי 15 דקות ואחרי שש שעות, כי הדירוג של X נותן משקל למעורבות בשעה הראשונה.</p>\n<p><b>מהדיון:</b> מנכ״ל של סטארט־אפ קטן, בחשבון אנונימי, מאשר שזה עובד. מגיב בדק ומצא שזה לא עבר ל־HN: השקה אחת קיבלה כאן 1,989 נקודות, ושלוש האחרות 15, 4 ו־5. מנגד: זה שיווק רגיל דרך משפיענים, והבעיה האמיתית היא רק כשלא מסמנים שזה ממומן.</p>\n<p class=\"links\"><a href=\"https://tornikeo.com/your-attention-costs-100k/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50772169\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50773224",
+      "section": "hn",
+      "title": "למה לא לכתוב את ESLint מחדש ב־Rust?",
+      "url": "https://github.com/eslint/eslint/discussions/21626",
+      "image": "https://opengraph.githubassets.com/cfb193bde6953fc738e0ec7891dabd2e6dd8385e2d0319d7bdc56c1124a681fa/eslint/eslint/discussions/21626",
+      "meta": "236 נקודות, 215 תגובות",
+      "body": "<p>Nicholas Zakas, המתחזק של ESLint, עונה: הצוות מתנדבים בלבד, עד כ־10 שעות בשבוע. הם יודעים JavaScript ולא Rust, וכל עולם התוספים והכללים כתוב ב־JavaScript. לדבריו JavaScript לא איטי מטבעו, והבעיה היא דה־אופטימיזציות ואיסוף זבל. מעבר חדש על עץ התחביר חסך לו 9% עד 10% בפרויקטים גדולים, ועוד שיפורים בדרך.</p>\n<p><b>מהדיון:</b> התובנה החזקה: גם ב־Rust, כל כלל מותאם שקורא בחזרה ל־JavaScript דרך IPC אוכל את הרווח במהירות, אלא אם גם ה־API של הכללים עובר ל־Rust. מי שצריך מהירות כבר עבר ל־Oxlint. מנגד: ESLint איטי וזולל זיכרון בפרויקטים גדולים, ו“מהיר מספיק” זה לא טיעון.</p>\n<p class=\"links\"><a href=\"https://github.com/eslint/eslint/discussions/21626\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50773224\">לדיון</a></p>"
+    }
+  ]
+}

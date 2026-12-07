@@ -1,0 +1,422 @@
+{
+  "id": "2026-12-05",
+  "createdAt": "2026-12-07T05:38:43.838Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-07T05:38:43.838Z",
+  "date": "2026-12-05",
+  "title": "מה שווה לדעת היום",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "נבדקו בקוד וב־README. לחיצה על \"לעומק\" פותחת איך זה עובד, למה זה טוב, ממה להיזהר ואיך לנסות."
+    },
+    {
+      "section": "mention",
+      "heading": "מדברים עליהם עכשיו",
+      "intro": "10 הפרויקטים הראשונים בעמוד האזכורים החיים של Trendshift, לפי הסדר. design.md ו־agent-skills הוזכרו באותו פוסט ב־X, ושני הפרויקטים של 0x00-Migration הם של אותו כותב."
+    },
+    {
+      "section": "news",
+      "heading": "חדשות מהקוד",
+      "intro": "מגמה שבולטת היום ב־GitHub."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־Reddit",
+      "intro": "הפוסטים החמים בשישה פורומים, ומה שהתגובות מוסיפות."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "הכתבות הבולטות בעמוד הראשי, ומה הדיון באתר מוסיף להן."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-05:0",
+      "section": "brief",
+      "title": "מודל של OpenAI הפריך את השערת פואנקרה החלקה בממד 4",
+      "body": "מאמר של 175 עמודים שכתב מודל פנימי של OpenAI. אם יחזיק מעמד, זו בעיה פתוחה מפורסמת שנפתרה. עדיין לא נבדק באופן עצמאי."
+    },
+    {
+      "key": "brief:2026-12-05:1",
+      "section": "brief",
+      "title": "Qwen4-35B-A3B יצא",
+      "body": "מודל MoE עם הקשר של מיליון טוקנים, שרץ גם על כרטיס של 16GB. ב־r/LocalLLaMA קוראים לו \"הראשון בגודל הזה שמרגיש כמו מודל חזית\"."
+    },
+    {
+      "key": "brief:2026-12-05:2",
+      "section": "brief",
+      "title": "ארגז החול של Claude Code לא חוסם קריאה של ~/.ssh",
+      "body": "הכתיבה מוגבלת לתיקיית העבודה, אבל הקריאה, כלי Read ושרתי MCP נשארים מחוץ לגבול. פירוט בהמשך."
+    },
+    {
+      "key": "gh:seearms/keystone",
+      "section": "card",
+      "title": "keystone",
+      "url": "https://github.com/seeARMS/keystone",
+      "image": "https://raw.githubusercontent.com/seeARMS/keystone/HEAD/docs/images/protect-devices.png",
+      "imageAlt": "Keystone מופיע כהתקן בתוך UniFi Protect",
+      "meta": "733 ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות, למי שיש UniFi Protect",
+      "lede": "מתחזה ל־AI Key של Ubiquiti ונותן למצלמות חיפוש בשפה חופשית, תיאורי אירועים וזיהוי פנים ולוחיות, עם מודלים מקומיים.",
+      "body": "<div><h4>איך זה עובד</h4><p>מערכת Protect מאמצת אותו ברשת המקומית כאילו הוא חומרה של Ubiquiti. החיפוש נשען על PostgreSQL עם pgvector ועל מודלים מקומיים: הטמעות בסגנון CLIP, YAMNet לשמע ותמלול. לתיאורי אירועים צריך מודל ראייה דרך Ollama או API. יש האצה ל־OpenVINO, CUDA, AMD ו־VA-API. מתקינים כאפליקציה ל־Home Assistant, ב־Docker Compose, בסקריפט ל־Proxmox או ב־Homebrew.</p></div>\n<div><h4>למה זה טוב</h4><p>לפי ה־README הוא מחליף את ה־AI Key של Ubiquiti, שעולה 799 דולר, ואת ה־AI Port, שעולה 199 דולר. המחירים מה־README. הוא תומך בעד 10 מצלמות ONVIF של יצרנים אחרים, בלי לקנות חומרה. לא מצאתי השוואת איכות עצמאית מול החומרה המקורית.</p></div>\n<div><h4>ממה להיזהר</h4><p>הפרויקט בן 4 ימים, ורוב הקומיטים של מפתח אחד. הוא לא רשמי, ונבדק רק על שלוש גרסאות של Protect, כך שעדכון של Ubiquiti יכול לשבור אותו. ההפעלה הראשונה מורידה כ־1.6GB של מודלים. הוא תופס את פורטים 443, 5432 ו־8080, וההתקנה רצה כ־root.</p></div>\n<div><h4>לנסות</h4><pre><code>bash -c \"$(curl -fsSL https://raw.githubusercontent.com/seeARMS/keystone/main/scripts/install.sh)\"</code></pre></div>",
+      "facts": [
+        "Apache-2.0",
+        "Python",
+        "8 תורמים",
+        "v0.1.7"
+      ]
+    },
+    {
+      "key": "gh:thesysdev/openui",
+      "section": "card",
+      "title": "openui",
+      "url": "https://github.com/thesysdev/openui",
+      "image": "https://raw.githubusercontent.com/thesysdev/openui/HEAD/assets/banner.png",
+      "imageAlt": "OpenUI",
+      "meta": "17.3k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "המודל מזרים שפה קומפקטית, והאפליקציה מציירת ממנה ממשק חי: גרפים, טפסים וטבלאות במקום טקסט.",
+      "body": "<div><h4>איך זה עובד</h4><p>מגדירים ספריית רכיבים, והספרייה מייצרת ממנה את הנחיית המערכת. המודל כותב \"OpenUI Lang\", ומפענח בצד הלקוח בונה ממנה ממשק תוך כדי הזרמה. יש תמיכה ב־React, Vue, Svelte ו־Angular, רכיבי צ'אט מוכנים ל־React, וחיבורים ל־LangChain ו־AG-UI.</p></div>\n<div><h4>למה זה טוב</h4><p>בשונה מ־Vercel AI SDK, שבו כלי מחזיר רכיב React, כאן זה לא תלוי בפריימוורק. לפי ה־README הפורמט חוסך עד 67% טוקנים לעומת JSON. את הנתון הזה לא בדקתי. הפרויקט פעיל מאוד, עם 62 תורמים.</p></div>\n<div><h4>ממה להיזהר</h4><p>מאחוריו חברה (Thesys), והתיעוד דוחף את השירותים שלה. אפשר לעבוד עם מודל משלך, אבל את זה לא בדקתי. החבילות בגרסאות 0.x ו־1.x, ומשתנות מהר.</p></div>\n<div><h4>לנסות</h4><pre><code>npx @openuidev/cli@latest create --name genui-chat-app</code></pre></div>",
+      "facts": [
+        "MIT",
+        "TypeScript",
+        "62 תורמים"
+      ]
+    },
+    {
+      "key": "gh:tarpetos/mimvox",
+      "section": "card",
+      "title": "mimvox",
+      "url": "https://github.com/tarpetos/mimvox",
+      "image": "https://raw.githubusercontent.com/tarpetos/mimvox/HEAD/docs/demo.gif",
+      "imageAlt": "הדגמה של mimvox",
+      "meta": "333 ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות, עם GPU טוב",
+      "lede": "משכפל את הקול שלך על המחשב, בלי ענן: מקריא טקסט ב־60 שפות ומדבב סרטונים לשפה אחרת בקול שלך.",
+      "body": "<div><h4>איך זה עובד</h4><p>אפליקציית Rust שמריצה ברקע סביבת PyTorch. שכפול הקול נעשה באחד משלושה מודלים: OmniVoice, VoxCPM2 או Chatterbox. בדיבוב: Whisper מתמלל, NLLB-200 מתרגם, המוזיקה מופרדת, והקול החדש נכנס. יש גם שרת HTTP תואם OpenAI ושרת MCP, כך שעוזר AI יכול לדבר בקול שלך.</p></div>\n<div><h4>למה זה טוב</h4><p>הכול בחבילה אחת ומקומית: שכפול, דיבוב, ספרי שמע ו־API, בלי חשבון ובלי טלמטריה. לפי ה־README, אימון אופציונלי של מודל RVC מעלה את הדמיון לדובר מ־0.81 ל־0.94. הנתון מה־README.</p></div>\n<div><h4>ממה להיזהר</h4><p>הרישיון לא מסחרי (PolyForm Noncommercial), וגם חלק מהמשקלים. ההתקנה מורידה כ־33GB, וצריך לפחות 8GB VRAM. הפרויקט בן שלושה שבועות, והמחבר מזהיר מבאגים. המתקינים לא חתומים. שכפול קול של אדם אחר בלי הסכמה הוא בעיה משפטית.</p></div>\n<div><h4>לנסות</h4><p>אין פקודת התקנה: מורידים את המתקין מ<a href=\"https://github.com/tarpetos/mimvox/releases/latest\">עמוד הגרסאות</a>, ומריצים את ההגדרה מתוך האפליקציה.</p></div>",
+      "facts": [
+        "PolyForm Noncommercial",
+        "Rust",
+        "v0.9.2"
+      ]
+    },
+    {
+      "key": "gh:openai/mcpfs",
+      "section": "card",
+      "title": "mcpfs",
+      "url": "https://github.com/openai/mcpfs",
+      "image": "https://opengraph.githubassets.com/1/openai/mcpfs",
+      "imageAlt": "openai/mcpfs",
+      "meta": "320 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "של OpenAI: מציג שרתי MCP כמערכת קבצים, כך שכל כלי הופך לקובץ שאפשר להריץ מהשורה.",
+      "body": "<div><h4>איך זה עובד</h4><p>שכבת VFS ב־Rust מחזיקה את החיבורים לשרתי ה־MCP. מעליה יש שני מתאמים: FUSE בלינוקס, ו־virtio-fs למכונות וירטואליות ב־QEMU. כל כלי מופיע כסקריפט Bash תחת <code>tools/</code>, ומקבל דגלים או JSON. הכלים, המשאבים והסקילים קריאים בלבד.</p></div>\n<div><h4>למה זה טוב</h4><p>הרעיון: סוכן שכבר יודע לעבוד עם קבצים ופקודות לא צריך קוד לקוח של MCP. ה־README לא משווה לחלופות, ולא ראיתי יתרון מוכח.</p></div>\n<div><h4>ממה להיזהר</h4><p>לפי ה־README זו הדגמה למפתחים, \"לא מוכנה לייצור\", ורק לשרתים מהימנים. לינוקס בלבד. קריאה לכלי מתבטלת אחרי 5 שניות, אבל ייתכן שהיא כבר שינתה משהו בצד השני. כל מי שיכול להריץ את הכלים פועל עם ההרשאות של ה־MCP. יש קומיט אחד בלבד, ואת הקוד לא קראתי לעומק.</p></div>\n<div><h4>לנסות</h4><pre><code>cargo build --workspace --locked --release\n./examples/fuse-single/run.sh</code></pre></div>",
+      "facts": [
+        "Apache-2.0",
+        "Rust",
+        "קומיט אחד"
+      ]
+    },
+    {
+      "key": "gh:alibaba/open-guardrail",
+      "section": "card",
+      "title": "open-guardrail",
+      "url": "https://github.com/alibaba/open-guardrail",
+      "image": "https://raw.githubusercontent.com/alibaba/open-guardrail/HEAD/docs/images/readme-hero.png",
+      "imageAlt": "open-guardrail",
+      "meta": "146 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "של Alibaba: שער שמאשר או חוסם פעולות של סוכן, כמו מחיקה במסד נתונים או פריסה לייצור, לפי ראיות ולא לפי הנחיות.",
+      "body": "<div><h4>איך זה עובד</h4><p>מפרט עם גרסאות מגדיר אילו בדיקות נדרשות לפני כל פעולה. הסוכן מריץ אותן ושולח ראיות לשירות Go, שרושם ALLOW או DENY לחלון זמן מוגדר, עם תיעוד מלא. הכלי שמבצע את הפעולה בודק את ההחלטה לפני שהוא פועל. יש פרוקסי שעוטף שרתי MCP ובדיקה ל־GitHub Actions.</p></div>\n<div><h4>למה זה טוב</h4><p>ההחלטה קשורה לפרמטרים המדויקים של הפעולה ונרשמת, במקום לסמוך על הנחיית מערכת. לפי ה־README, Alibaba משתמשת בו בייצור לבדיקות פריסה. הנתון מה־README.</p></div>\n<div><h4>ממה להיזהר</h4><p>זו גרסת אלפא. לפי ה־README, השרת לא מאמת בעצמו את הראיות, כי הבדיקות רצות אצל הסוכן. כלומר, השער אמין רק כמו הסוכן שמדווח לו. רוב הקוד של מפתח אחד.</p></div>\n<div><h4>לנסות</h4><pre><code>go install github.com/alibaba/open-guardrail/cmd/guardrailctl@main</code></pre></div>",
+      "facts": [
+        "Apache-2.0",
+        "Go",
+        "v0.1.0-alpha.1"
+      ]
+    },
+    {
+      "key": "gh:tinybrowser-dev/tinybrowser",
+      "section": "card",
+      "title": "tinybrowser",
+      "url": "https://github.com/tinybrowser-dev/tinybrowser",
+      "image": "https://opengraph.githubassets.com/1/tinybrowser-dev/tinybrowser",
+      "imageAlt": "tinybrowser",
+      "meta": "142 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "דפדפן headless לסוכנים בקובץ Rust אחד. Playwright מתחבר אליו כאילו היה Chrome, והוא רץ גם בתוך דפדפן.",
+      "body": "<div><h4>איך זה עובד</h4><p>מדבר CDP, כך ש־Playwright מתחבר עם <code>connectOverCDP</code>, וגם WebDriver ו־BiDi. ה־JavaScript רץ על QuickJS-ng בלי JIT, והפריסה נשענת על Blitz ו־html5ever. הוא מתקמפל גם ל־WASI, וכך רצה <a href=\"https://tinybrowser.ericc.ch/\">ההדגמה שעלתה היום ל־Hacker News</a>.</p></div>\n<div><h4>למה זה טוב</h4><p>קטן ונכנס לכל מקום, כולל WASM ו־Workers, במקום להריץ Chrome שלם. ה־README לא משווה לחלופות.</p></div>\n<div><h4>ממה להיזהר</h4><p>ה־README עצמו אומר שדפים כבדי JavaScript איטיים יותר מאשר ב־V8, שלא כל ממשקי הווב ממומשים, ושארגז החול של מערכת ההפעלה \"לא נבדק בקרב\". גרסה 0.0.16, כמעט הכול של מפתח אחד.</p></div>\n<div><h4>לנסות</h4><pre><code>npx tinybrowser --help</code></pre></div>",
+      "facts": [
+        "MIT",
+        "Rust",
+        "v0.0.16"
+      ]
+    },
+    {
+      "key": "gh:drums-labs/drumsd",
+      "section": "card",
+      "title": "drumsd",
+      "url": "https://github.com/Drums-Labs/drumsd",
+      "image": "https://raw.githubusercontent.com/Drums-Labs/drumsd/main/docs/assets/drums-logo.svg",
+      "imageAlt": "הלוגו של Drums",
+      "meta": "234 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "מריץ עשרות שולחנות עבודה מבודדים של לינוקס על שרת אחד, לאימון סוכנים ששולטים במחשב.",
+      "body": "<div><h4>איך זה עובד</h4><p>שולחן עבודה אחד של אובונטו מאותחל פעם אחת ונשמר כצילום מצב עם CRIU. כל סביבה חדשה משוחזרת מהצילום במקום לעלות מאפס, עם שכבת קבצים משלה, namespaces ו־cgroup. אפשר לפצל סביבה לכמה עותקים ולאפס אותה בלי אתחול. יש API ב־HTTP, ספריית Python ושרת MCP.</p></div>\n<div><h4>למה זה טוב</h4><p>במקום מכונה וירטואלית לכל שולחן עבודה, הסביבות חולקות זיכרון ועולות בשניות. לפי ה־README הריצו 128 ו־256 סביבות על שרת אחד. הנתון מה־README.</p></div>\n<div><h4>ממה להיזהר</h4><p>הפרויקט בן 5 שבועות. צריך שרת ייעודי: אובונטו 24.04, 16 ליבות, 32GB RAM ו־150GB דיסק. חלק מהרכיבים פרטיים. מצב <code>--trusted-unhardened</code> נותן לסביבה root על המארח.</p></div>\n<div><h4>לנסות</h4><pre><code>tar xzf drums-release-*.tar.gz\ncd drums-release-*/\nsudo ./install.sh</code></pre></div>",
+      "facts": [
+        "Apache-2.0",
+        "Rust",
+        "v0.2.2"
+      ]
+    },
+    {
+      "key": "gh:misazhu/ewokos",
+      "section": "card",
+      "title": "ewokos",
+      "url": "https://github.com/MisaZhu/ewokos",
+      "image": "https://opengraph.githubassets.com/1/MisaZhu/ewokos",
+      "imageAlt": "MisaZhu/ewokos",
+      "meta": "1.3k ★",
+      "verdict": "watch",
+      "verdictText": "מעניין ללמוד ממנו",
+      "lede": "מערכת הפעלה מבוססת מיקרו־קרנל שנכתבה מאפס ב־C, רצה על Raspberry Pi ועכשיו גם מריצה מודלי שפה על GPU.",
+      "body": "<div><h4>איך זה עובד</h4><p>הקרנל מינימלי, ומערכות הקבצים, התצוגה, הרשת והדרייברים רצים כשירותים במרחב המשתמש. יש פורט לכל לוח: QEMU, Raspberry Pi, x86, RISC-V, לוח Qualcomm ו־Jetson. יש גם שכבת GPU עם GLES2, Vulkan, OpenCL ושכבה שתואמת ל־CUDA.</p></div>\n<div><h4>למה זה טוב</h4><p>הקרנל קטן מספיק כדי לקרוא אותו מתחילה ועד סוף. זה פרויקט אמיתי שפעיל מאז 2018. הוא לא תחליף ללינוקס.</p></div>\n<div><h4>ממה להיזהר</h4><p>כ־95% מהקומיטים של אדם אחד. נתוני הביצועים, כמו כ־50 טוקנים בשנייה ל־Llama-3.2-1B על GPU של Qualcomm, מגיעים מהמחבר. חלק גדול מהקוד נמצא בתתי־מודולים. ב־4 בדצמבר הפרויקט \"מותג מחדש\" לעידן ה־AI, וזו כנראה הסיבה לקפיצה.</p></div>\n<div><h4>לנסות</h4><pre><code>cd porting.qemu/system\nmake x\nmake sd\ncd ../kernel\nmake\nmake run</code></pre></div>",
+      "facts": [
+        "Apache-2.0",
+        "C",
+        "מאז 2018"
+      ]
+    },
+    {
+      "key": "gh:voltagent/awesome-design-md",
+      "section": "card",
+      "title": "awesome-design-md",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "image": "https://opengraph.githubassets.com/1/VoltAgent/awesome-design-md",
+      "imageAlt": "VoltAgent/awesome-design-md",
+      "meta": "133.6k ★",
+      "verdict": "warn",
+      "verdictText": "בזהירות",
+      "lede": "134 קובצי DESIGN.md שמתארים את שפת העיצוב של מותגים מוכרים. שמים אחד בפרויקט, והסוכן בונה ממשק דומה.",
+      "body": "<div><h4>איך זה עובד</h4><p>רק Markdown, בלי כלים. בכל קובץ יש צבעים וטוקנים בכותרת YAML, ומתחתם כללים בטקסט. הסוכן קורא את הקובץ כהקשר. הפורמט עצמו הוא <a href=\"https://github.com/google-labs-code/design.md\">המפרט של Google</a>, שגם עלה היום באזכורים.</p></div>\n<div><h4>למה זה טוב</h4><p>נקודת התחלה נוחה וחינמית. אין לו יתרון טכני על קובץ טוקנים שכותבים לבד או על ייצוא מ־Figma.</p></div>\n<div><h4>ממה להיזהר</h4><p>133 אלף כוכבים ו־14 אלף פורקים בשמונה חודשים, מול מחבר אחד ושני קומיטים בחודש האחרון. זה סימן חזק לכוכבים מנופחים. הריפו משמש משפך לאתר מסחרי (getdesign.md), וחלק מהקבצים מפנים לרישיון של האתר, שאולי סותר את ה־MIT. כדאי לבדוק לפני שימוש מסחרי.</p></div>\n<div><h4>לנסות</h4><p>אין התקנה: מעתיקים קובץ, למשל <code>design-md/anthropic/DESIGN.md</code>, לשורש הפרויקט, ומבקשים מהסוכן לבנות דף שנראה כמוהו.</p></div>",
+      "facts": [
+        "MIT (לא לכל הקבצים)",
+        "Markdown"
+      ]
+    },
+    {
+      "key": "gh:stackedlol/capt",
+      "section": "mention",
+      "title": "stackedlol/capt",
+      "url": "https://github.com/stackedlol/capt",
+      "meta": "5 ★",
+      "body": "<p>מקליט מסך ועורך מקומי ל־macOS, פורק של Cap עם אפקטים וזום אוטומטי בעזרת AI.</p>\n<p><b>למה מדברים:</b> המחבר הציג ב־X את המיתוג החדש שלו.</p>\n<p><b>לשים לב:</b> כמעט בלי כוכבים, והרישיון לא ברור: AGPL ו־MIT לחלקים שונים.</p>"
+    },
+    {
+      "key": "gh:sentodaimon/coin-series",
+      "section": "mention",
+      "title": "sentodaimon/coin-series",
+      "url": "https://github.com/sentodaimon/coin-series",
+      "meta": "כוכב אחד",
+      "body": "<p>חמישה פורקים של Bitcoin Core שנכרים יחד במעבד, בהיצע כפול פי 2 עד פי 100.</p>\n<p><b>למה מדברים:</b> פוסט בסינית שמקדם \"כרייה של 5 שרשראות בלי עלות\".</p>\n<p><b>לשים לב:</b> פרויקט קריפטו של מחבר אחד, בלי רישיון. הטענות על רשת חיה לא נבדקו.</p>"
+    },
+    {
+      "key": "gh:ravindu644/droidspaces-oss",
+      "section": "mention",
+      "title": "ravindu644/Droidspaces-OSS",
+      "url": "https://github.com/ravindu644/Droidspaces-OSS",
+      "meta": "3.1k ★",
+      "body": "<p>מריץ הפצת לינוקס מלאה, עם systemd ואפילו Docker, על הקרנל של טלפון אנדרואיד, בלי אמולציה.</p>\n<p><b>למה מדברים:</b> פוסט ב־X שמסביר שזה דומה ל־LXC ושונה מ־chroot ו־PRoot, ושהמהירות מקומית.</p>\n<p><b>לשים לב:</b> צריך טלפון עם root, וחלק מהיכולות דורשות קרנל מותאם.</p>"
+    },
+    {
+      "key": "gh:maulidian14/gatekeep",
+      "section": "mention",
+      "title": "Maulidian14/gatekeep",
+      "url": "https://github.com/Maulidian14/gatekeep",
+      "meta": "0 ★",
+      "body": "<p>סוכן שממיין Pull Requests לבד: קורא את השינוי, מריץ בדיקות, מסמן שינויים מסוכנים ועוצר לפני פעולה שאי אפשר לבטל.</p>\n<p><b>למה מדברים:</b> נבנה בהאקתון, והמחבר הוסיף לו אימות זהות ב־ENS ותשלום בקריפטו על כל סקירה.</p>\n<p><b>לשים לב:</b> בן שבוע, מחבר אחד, ומצב ה־LLM עובר דרך שירות חיצוני.</p>"
+    },
+    {
+      "key": "gh:vex-15/git2tweet",
+      "section": "mention",
+      "title": "Vex-15/git2tweet",
+      "url": "https://github.com/Vex-15/git2tweet",
+      "meta": "7 ★",
+      "body": "<p>הופך את הקומיט האחרון לטיוטת ציוץ, שאתה מאשר לפני שהיא נפתחת ב־X.</p>\n<p><b>למה מדברים:</b> המחבר חוגג 1,000 התקנות ב־PyPI.</p>\n<p><b>לשים לב:</b> מחבר אחד, בלי עדכון כשלושה שבועות. צריך מפתח API או Ollama.</p>"
+    },
+    {
+      "key": "gh:google-labs-code/design.md",
+      "section": "mention",
+      "title": "google-labs-code/design.md",
+      "url": "https://github.com/google-labs-code/design.md",
+      "meta": "29.5k ★",
+      "body": "<p>מפרט של Google לתיאור שפת עיצוב לסוכני קוד, עם CLI שבודק הפניות שבורות וניגודיות.</p>\n<p><b>למה מדברים:</b> פוסט ויראלי מדגיש שלפי המפרט צריך להסביר את הכוונה מאחורי העיצוב, לא רק לרשום צבעים.</p>"
+    },
+    {
+      "key": "gh:addyosmani/agent-skills",
+      "section": "mention",
+      "title": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "meta": "122.7k ★",
+      "body": "<p>26 סקילים ופקודות לסוכני קוד, לכל שלבי העבודה: מפרט, תכנון, בנייה, בדיקות, סקירה ושחרור.</p>\n<p><b>למה מדברים:</b> הוזכר באותו פוסט על design.md.</p>"
+    },
+    {
+      "key": "gh:doductoanftu2-dotcom/ae-recreate",
+      "section": "mention",
+      "title": "doductoanftu2-dotcom/ae-recreate",
+      "url": "https://github.com/doductoanftu2-dotcom/ae-recreate",
+      "meta": "0 ★",
+      "body": "<p>סקיל ל־Claude שמודד סרטון פריים אחר פריים ובונה ממנו פרויקט After Effects שאפשר לערוך, כדי ללמוד.</p>\n<p><b>למה מדברים:</b> המחבר מספר שהוא מבקש מ־Claude ללמד אותו סצנה, ו־Claude נותן לו עותק בלי keyframes ובודק את התרגיל.</p>\n<p><b>לשים לב:</b> בן יום, מחבר אחד, ודורש After Effects בתשלום.</p>"
+    },
+    {
+      "key": "gh:0x00-migration/app-cryptpad-bykite",
+      "section": "mention",
+      "title": "0x00-Migration/app-cryptpad-ByKite",
+      "url": "https://github.com/0x00-Migration/app-cryptpad-ByKite",
+      "meta": "0 ★",
+      "body": "<p>הסבה של CryptPad, חבילת המסמכים המוצפנת, לפלטפורמה מקומית בשם Dopame OS.</p>\n<p><b>למה מדברים:</b> הכותב תיעד בסינית את הבאגים שפתר בדרך, כמו שגיאות בין iframes ומרוץ בכתיבה.</p>\n<p><b>לשים לב:</b> בלי כוכבים, ותלוי בפלטפורמה נישתית.</p>"
+    },
+    {
+      "key": "gh:0x00-migration/app-excalidraw-bykite",
+      "section": "mention",
+      "title": "0x00-Migration/app-excalidraw-ByKite",
+      "url": "https://github.com/0x00-Migration/app-excalidraw-ByKite",
+      "meta": "0 ★",
+      "body": "<p>הסבה של Excalidraw, הלוח הלבן השיתופי, לאותה פלטפורמה, עם שמירה מקומית מוצפנת.</p>\n<p><b>למה מדברים:</b> אותו כותב, עם תיעוד הבעיות: הצפנה שלא עובדת ב־HTTP מקומי, ושמירה בלי ענן.</p>\n<p><b>לשים לב:</b> בלי כוכבים, ותלוי בפלטפורמה נישתית.</p>"
+    },
+    {
+      "key": "gh:dickwu/apple-design-skill",
+      "section": "news",
+      "title": "קובצי עיצוב לסוכנים",
+      "url": "https://github.com/dickwu/apple-design-skill",
+      "meta": "מ־Trendshift ומ־Reddit",
+      "body": "<p>היום יש כמה פרויקטים חמים שמנסים לגרום לסוכני קוד לבנות ממשק עם טעם. design.md של Google הוא המפרט, awesome-design-md הוא אוסף קבצים לפיו, ו־<a href=\"https://github.com/dickwu/apple-design-skill\">apple-design-skill</a> הוא סקיל שסוקר ממשקים לפי ההנחיות של Apple. ב־r/ChatGPTCoding עלתה אותה בעיה מהצד השני: איך לעצור \"ממשק גנרי\" בלי לנפח את ההקשר.</p>\n<p><b>לשים לב:</b> המפרט של Google עצמו מדגיש שצריך להסביר לסוכן למה העיצוב כזה, לא רק לתת לו צבעים.</p>"
+    },
+    {
+      "key": "rd:1ycr18t",
+      "section": "alert",
+      "title": "ארגז החול של Claude Code ו־Codex לא חוסם קריאה",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1ycr18t/default_sandboxes_in_codex_and_claude_code_still/",
+      "body": "<p>בפוסט ב־r/AI_Agents מפורט: ב־Claude Code, ארגז החול של Bash מגביל רק כתיבה. הקריאה מכסה את רוב המחשב, כולל <code>~/.ssh</code> ו־<code>~/.aws/credentials</code>. חוץ מזה, הכלים המובנים Read, Edit, WebFetch ו־WebSearch, שרתי MCP מקומיים ו־hooks רצים מחוץ לארגז החול, וכלל <code>denyRead</code> לא עוצר את כלי ה־Read. בלינוקס וב־WSL2, אם ארגז החול לא עולה, הפקודות רצות בלעדיו, אלא אם מגדירים <code>sandbox.failIfUnavailable</code>. ב־Codex יש מלכודות דומות בהגדרות: בלי <code>network_proxy = true</code> רשימת הדומיינים המותרים פשוט לא נאכפת. <b>מהתגובות:</b> לחסום קריאה של קבצי סודות עם PreToolUse hooks, להריץ סוכנים על ריפו לא מוכר ממשתמש נפרד או ממכונה וירטואלית, ולקרוא את <code>.claude/settings.json</code> ו־<code>.mcp.json</code> של ריפו לפני שמאשרים אותו. את הטענות לא בדקתי בעצמי. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1ycr18t/default_sandboxes_in_codex_and_claude_code_still/\">לפוסט</a></p>"
+    },
+    {
+      "key": "u:claude.com/resources/articles/introducing-personal-finance-in-claude",
+      "section": "reddit",
+      "title": "Personal Finance ב־Claude",
+      "url": "https://claude.com/resources/articles/introducing-personal-finance-in-claude",
+      "meta": "r/ClaudeAI · 1,422 הצבעות, 321 תגובות",
+      "body": "<p>Anthropic הכריזה על חיבור של חשבונות פיננסיים ל־Claude, לניהול תקציב והוצאות. <a href=\"https://claude.com/resources/articles/introducing-personal-finance-in-claude\">להודעה</a></p>\n<p><b>מהתגובות:</b> התגובה המובילה, עם 778 הצבעות: \"אין סיכוי שאני מחבר את החשבונות שלי\". מנגד, מגיב הציע לשים לב לתמריצים: שירותים כמו Monarch חיים ממנוי, ואם ימכרו מידע ייסגרו. מי שרוצה שליטה הציע SimpleFIN, שנותן גישת קריאה בלבד, ולבנות כלי משלך.</p>"
+    },
+    {
+      "key": "reddit:2026-12-05:1",
+      "section": "reddit",
+      "title": "Anthropic סירבה למסור לממשלת בריטניה את דוח METR המלא",
+      "meta": "r/ClaudeAI · 279 הצבעות, 81 תגובות",
+      "body": "<p>חבר פרלמנט בריטי פרסם ב־X ש־Anthropic לא העבירה לוועדה את הגרסה הלא מושחרת של הדוח של METR.</p>\n<p><b>מהתגובות:</b> רוב המגיבים תומכים בסירוב. ההסבר הבולט: לחברה אין שום הגנה משפטית אם הוועדה תחליט לפרסם את הדוח, כמו שקרה ב־2018 עם 250 עמודים של מסמכים פנימיים של Facebook. כמה מגיבים הצביעו על תגובות שנראות כמו בוטים בדיון.</p>"
+    },
+    {
+      "key": "u:playvoltane.com",
+      "section": "reddit",
+      "title": "משחק מרוצי RC שלם בחודשיים, כולו ב־Opus 5.5",
+      "url": "https://playvoltane.com",
+      "meta": "r/ClaudeAI · 643 הצבעות, 122 תגובות",
+      "body": "<p>Voltane: three.js על WebGPU, פיזיקה ב־Rapier, 21 מכוניות, 11 מסלולים, שרת Node למרוצים אונליין, קמפיין של 89 שלבים ו־12 שפות. את הקוד כתב Claude, והמודלים נבנו ב־Blender דרך MCP. דוגמה לבאג: מכוניות \"קפצו\" כי קריאה ל־Web Audio זרקה שגיאה לפני הרינדור, ופריימים לא צוירו. התובנה של המחבר: Claude מצוין ב\"תגרום לזה לעבוד\", אבל צריך אותך ל\"האם זה כיף?\". <a href=\"https://playvoltane.com\">למשחק</a></p>\n<p><b>מהתגובות:</b> רוב המגיבים התרשמו ומזכירים את Re-Volt. ביקורת: השליטה במקלדת רגישה מדי, והטקסטים באתר נשמעים כמו \"Claudese\" שאף אחד לא ערך.</p>"
+    },
+    {
+      "key": "u:huggingface.co/Qwen/Qwen4-35B-A3B",
+      "section": "reddit",
+      "title": "עדכון: Qwen4-35B-A3B יצא",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "meta": "r/LocalLLaMA · 4,327 הצבעות, 872 תגובות",
+      "body": "<p>המשקלים עלו ל־<a href=\"https://huggingface.co/Qwen/Qwen4-35B-A3B\">Hugging Face</a>, עם הקשר של מיליון טוקנים. לפי Alibaba הוא עוקף את Qwen3.8-27B הצפוף, ומשתווה ל־Qwen3.8-Flash-Next בכשליש מהגודל. גרסאות GGUF של Unsloth יצאו מיד. זה הנושא שמשתלט על כל הפורום היום.</p>\n<p><b>מהתגובות:</b> שמחה גדולה של \"בעלי ה־VRAM הקטן\", אחרי תשעה חודשים בלי מודל חדש בגודל הזה. בדיון נפרד שואלים למה הוא עדיין נקרא 35B, אם הוא גדול יותר מ־Qwen3.6-35B.</p>"
+    },
+    {
+      "key": "u:github.com/ValerioDolci/capy-flash/blob/main/docs/reports/agentic-bench.md",
+      "section": "reddit",
+      "title": "Qwen4 כסוכן קוד: מתקן נכון, אבל מהסס",
+      "url": "https://github.com/ValerioDolci/capy-flash/blob/main/docs/reports/agentic-bench.md",
+      "meta": "r/LocalLLaMA · 155 הצבעות, 83 תגובות",
+      "body": "<p>בנצ'מרק פרטי של 9 באגים אמיתיים ממנוע C++/CUDA, 3 ניסיונות לכל באג. עם OpenCode הוא קיבל 0.41, קרוב ל־Qwen3.8-Flash-Next (0.50) ול־Claude Haiku 5.5 (0.47). אף תיקון לא היה שגוי, אבל ב־10 מתוך 27 ניסיונות הוא לא הגיע לתיקון בכלל: 88% מהטוקנים היו חשיבה, והעריכה הראשונה הגיעה בצעד 44. <a href=\"https://github.com/ValerioDolci/capy-flash/blob/main/docs/reports/agentic-bench.md\">לנתונים</a></p>\n<p><b>מהתגובות:</b> הביקורת החזקה: הכותב השתמש בכיווץ NVFP4 משלו, עם סטייה גבוהה מהמקור, וזה כנראה פוגע בתוצאה. מגיבים המליצו על רמת חשיבה high ולא xhigh, והזכירו ש־OpenCode מגביל את אורך הפלט שהמודל צריך. תשעה באגים זה מעט, ומרווחי הטעות גדולים.</p>"
+    },
+    {
+      "key": "reddit:2026-12-05:5",
+      "section": "reddit",
+      "title": "כמעט 300 טוקנים בשנייה על כרטיס של 16GB",
+      "meta": "r/LocalLLaMA · 152 הצבעות, 68 תגובות",
+      "body": "<p>על RTX 5070 Ti עם 32GB DDR4: llama.cpp נתן 48 עד 55 טוקנים בשנייה, עם כיוונון של מומחים למעבד 73, ומנוע Basalt עם חבילת NVFP4 הגיע לשיא של 298.6. לדבריו האיכות נשמרה בבעיית מתמטיקה קשה. טיפ: ברירות המחדל של Basalt אוכלות כמעט את כל ה־RAM, ושלוש הגדרות ב־<code>basalt_config.json</code> פותרות את זה.</p>\n<p><b>מהתגובות:</b> \"עכשיו הוא יכול לטעות בקוד עוד יותר מהר\". אחרים ביקשו פורום נפרד לפוסטים של מהירות, שתופסים חצי מהפיד.</p>"
+    },
+    {
+      "key": "reddit:2026-12-05:6",
+      "section": "reddit",
+      "title": "\"ניסיתי את Claude Desktop ולא חזרתי לטרמינל\"",
+      "meta": "r/ClaudeCode · 34 הצבעות, 92 תגובות",
+      "body": "<p>הכותב עבד עם 5 או 6 טרמינלים לכל פרויקט, ושכח סשנים. באפליקציה כל פרויקט יושב בסרגל צד, רואים כמה הקשר כל משאב תופס ומה כל סוכן משנה עושה, ויש דפדפן מובנה שאפשר לצייר עליו הערות.</p>\n<p><b>מהתגובות:</b> התגובה המובילה טוענת שזה חשבון בוט שמפרסם, אז כדאי לקרוא בזהירות. מי שנשאר בטרמינל המליץ על Orca או Herdr לניהול כמה סשנים.</p>"
+    },
+    {
+      "key": "reddit:2026-12-05:7",
+      "section": "reddit",
+      "title": "כמה עולה משימה שהושלמה, ולא כמה עולה טוקן",
+      "meta": "r/ChatGPTCoding · 12 הצבעות, 30 תגובות",
+      "body": "<p>4 משימות על אפליקציית Node, כל אחת נבדקת בבדיקות נסתרות. Sonnet בכל צעד עלה 0.469 דולר. מודל זול, שעובר למודל חזק רק אחרי 3 כישלונות, עלה 0.031 דולר. כל המשימות עברו בשני המסלולים. המודל הזול לקח עד 13 צעדים, לעומת 5 עד 8.</p>\n<p><b>מהתגובות:</b> מגיב חישב שההעברה למודל החזק לא קרתה אף פעם, אז הניסוי לא בודק את כלל ההעברה. אחר ביקש 5 הרצות לכל משימה, כי ריצה אחת של סוכן לא מספיקה.</p>"
+    },
+    {
+      "key": "reddit:2026-12-05:8",
+      "section": "reddit",
+      "title": "שלוש שנים, 1,111 נרשמים, 0 דולר",
+      "meta": "r/SideProject · 12 הצבעות, 17 תגובות",
+      "body": "<p>תוסף שממלא טפסים עם AI נסגר. 60% מהנרשמים לא מילאו אף טופס, ורק 19 חזרו ב־3 ימים שונים. כ־80 הגיעו למגבלה החינמית, ואף אחד לא שילם, אבל הודעת השדרוג בכלל לא קישרה לעמוד המחירים. ההרשמות ירדו מאז שהדפדפנים התחילו לעשות את זה בחינם.</p>\n<p><b>מהתגובות:</b> המספר החשוב הוא 60% שלא התחילו: המוצר ביקש פרופיל לפני שהראה ערך. לשימוש חד־פעמי, כמו ויזה או מלגה, מתאים תשלום לפי חבילה ולא מנוי.</p>"
+    },
+    {
+      "key": "hn:50769342",
+      "section": "hn",
+      "title": "OpenAI: השערת פואנקרה החלקה בממד 4 הופרכה",
+      "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+      "image": "https://opengraph.githubassets.com/1/openai/math",
+      "meta": "105 נקודות, 62 תגובות",
+      "body": "<p>מאמר של כ־175 עמודים בשם \"Exotic four-spheres detected by Khovanov homology\". הטענה: יש יריעה חלקה בממד 4 ששקולה הומוטופית לספירה אבל אינה ספירה רגילה, כלומר ההשערה שגויה. הכלי המרכזי הוא מודול שנגזר מהומולוגיית חובאנוב. לפי ה־README של הריפו, המאמרים נכתבו ב\"מודל פנימי ללא שם\" של OpenAI. בריפו יש 736 כתבי יד, ובערך 42% מהתוצאות העיקריות פורמלו ב־Lean. לא ברור אם גם המאמר הזה. OpenAI עצמה מזהירה שבתוצאות שלא פורמלו ייתכנו טעויות.</p>\n<p><b>מהדיון:</b> מגיב שעובד בתחום מספר שעמיתים בגיאומטריה דיפרנציאלית \"בטירוף\", כי AI הפך הוכחה של בעיות פתוחות גדולות לקלה בצורה מגוחכת, ושבהסתברות ובסטטיסטיקה ההשפעה קטנה בהרבה. לא מצאתי בדיון ביקורת טכנית רצינית על ההוכחה. באותו נושא: כתבה ב־New Scientist על כך שמאמר כפל המטריצות של OpenAI פתר, בלי לשים לב, בעיה קשה עוד יותר.</p>\n<p class=\"links\"><a href=\"https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf\">למאמר</a><a href=\"https://news.ycombinator.com/item?id=50769342\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50768834",
+      "section": "hn",
+      "title": "ה־Dot של OpenAI גילה משהו בלי שביקשו",
+      "url": "https://echo.ls/dots-cwc/",
+      "meta": "307 נקודות, 130 תגובות",
+      "body": "<p>הכותב הגדיר סוכן \"Dot\" שעוקב אחרי נושאים, ושכח ממנו. ב־4 בדצמבר הסוכן דיווח על קוד במשקל קבוע שמשפר את החסם התחתון A(32,12,15) ל־633, שלושה מעל הטבלה של Brouwer. הוא יצא מקוד של 630 מילים שפורסם יומיים קודם, הוריד 6 מילים, הוסיף 9, ובדק את כל 200,028 הזוגות. החיפוש לקח כ־12 שניות על מעבד. הכותב אימת את התוצאה בעצמו, וקורא לה \"פרי נמוך\".</p>\n<p><b>מהדיון:</b> מגיבים סיפרו על סוכנים יוזמים שעזרו להם באמת, למשל בוט שזיהה בעיה במס וחסך כ־750 ליש\"ט. המגבלה האמיתית, לדבריהם, היא שרוב האנשים לא מוכנים לתת לסוכן גישה למידע. מנגד: חשד שחלק מהתוכן הזה הוא שיווק.</p>\n<p class=\"links\"><a href=\"https://echo.ls/dots-cwc/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50768834\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50765700",
+      "section": "hn",
+      "title": "Anthropic: למה loss לא מתאים להגבלת קצב הפיתוח",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "image": "https://assets.claude.com/c8b5af0023e406e9fb7799cef1d0662606879353.png",
+      "meta": "154 נקודות, 72 תגובות",
+      "body": "<p>Jared Kaplan עונה להצעה של Jakub Pachocki מ־OpenAI, שהמעבדות יגבילו יחד את קצב הפיתוח לפי loss באימון המקדים. Anthropic פרסמה את עקומת ה־loss שלה לצד זו של OpenAI. שלוש טענות נגד: loss מפספס את מה ש־RL מוסיף, קל יותר לשחק בו, והגבלה שלו תדחוף ליותר RL, שכנראה מסוכן יותר. נתון בולט: ל־Claude 3.5, 3.6 ו־3.7 Sonnet היה כמעט אותו loss, אבל מדד יכולות של 130, 133 ו־140.</p>\n<p><b>מהדיון:</b> שאלה מעניינת: אולי loss מטעה כי יותר ויותר קוד שנכתב ב־AI נכנס לנתוני האימון. מנגד שואלים אם \"הגבלת קצב\" היא גם דרך לחסוך בעלויות אימון. ב־r/ClaudeCode נטען שבגרף מופיעים Sonnet-next ו־Opus-next. בדף עצמו יש מודלים פנימיים שלא שוחררו, אבל אין שמות כאלה.</p>\n<p class=\"links\"><a href=\"https://www.anthropic.com/research/measuring-capabilities-pacing-frontier\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50765700\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50763084",
+      "section": "hn",
+      "title": "הספקטרום שבין קוד ל־vibe coding",
+      "url": "https://dmitryfrank.com/articles/ai_for_coding_in_2026",
+      "meta": "162 נקודות, 101 תגובות",
+      "body": "<p>Dmitry Frank מציע חמש רמות: בלי LLM, LLM שרק סוקר, LLM שכותב ואתה קורא הכול, LLM שכותב ואתה אחראי רק על התכנון, ו\"vibe מלא\" שבו רק בודקים שזה עובד. העיקרון שלו: לבחור רמה לכל חלק בפרויקט, למשל יותר \"vibe\" בבדיקות ופחות בקוד הייצור.</p>\n<p><b>מהדיון:</b> טיפ טוב: לכתוב תכנון \"ידידותי ל־AI\", עם מודלים, קשרים וכללים מפורשים, ולא \"תשמור את זה במסד\". מנגד: ההנהלה דורשת מהירות, וזה דוחף ל־vibe מלא גם כשאי אפשר לעמוד מאחורי הקוד.</p>\n<p class=\"links\"><a href=\"https://dmitryfrank.com/articles/ai_for_coding_in_2026\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50763084\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50757517",
+      "section": "hn",
+      "title": "חוב אינטלקטואלי אחרי ה־AI",
+      "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+      "image": "https://noemamag.imgix.net/2026/12/card-2000x1000-1.jpg?fit=crop&amp;fm=pjpg&amp;h=628&amp;ixlib=php-3.3.1&amp;w=1200&amp;wpsize=noema-social-facebook&amp;s=062dd2bfd5a3a8968e718c52b1161ac0",
+      "meta": "Noema · 513 נקודות, 360 תגובות",
+      "body": "<p>מסה של James O'Sullivan: כמו חוב טכני בקוד, יש \"חוב אינטלקטואלי\", ידע שעובד אבל אף אחד לא מבין. הוא מביא מחקר של MIT, שבו 54 משתתפים כתבו חיבורים, ומי שהשתמש ב־ChatGPT זכר פחות והרגיש פחות בעלות. הטענה המרכזית: הכתיבה היא הדרך לגלות מה אתה יודע, אז חיבור או דוח כבר לא מוכיחים הבנה.</p>\n<p><b>מהדיון:</b> מפתחים מתארים את זה מבפנים: \"אני מרגיש את המוח מתנוון בזמן אמת\", ואחד משווה לכוח פיזי, שהיום מתחזקים רק בחדר כושר. מנגד: אולי את החוב בכלל לא יחזירו בני אדם, כי סוכנים יתחזקו את הקוד. עמדת ביניים: להאציל כתיבת קוד זה בסדר, להאציל החלטות טכניות לא.</p>\n<p class=\"links\"><a href=\"https://www.noemamag.com/intellectual-debt-after-generative-ai/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50757517\">לדיון</a></p>"
+    }
+  ]
+}

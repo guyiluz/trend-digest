@@ -1,0 +1,360 @@
+{
+  "id": "2026-12-03",
+  "createdAt": "2026-12-07T05:38:43.838Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-07T05:38:43.838Z",
+  "date": "2026-12-03",
+  "title": "מה שווה לדעת היום",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "נבדקו בקוד וב־README. לחיצה על \"לעומק\" פותחת איך זה עובד, למה זה טוב, ממה להיזהר ואיך לנסות."
+    },
+    {
+      "section": "news",
+      "heading": "חדשות מהקוד",
+      "intro": "דברים שקורים עכשיו ב־GitHub ושווה להכיר."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־r/ClaudeCode",
+      "intro": "הפוסטים החמים, ומה שהתגובות מוסיפות."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "הכתבות הבולטות בעמוד הראשי, ומה הדיון באתר מוסיף להן."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-03:0",
+      "section": "brief",
+      "title": "Qwen4 בדרך",
+      "body": "התמיכה בו כבר נכנסה לספריית Transformers, ובקוד רואים מודל של 27B שמבין גם תמונות."
+    },
+    {
+      "key": "brief:2026-12-03:1",
+      "section": "brief",
+      "title": "זהירות ממודעות מזויפות",
+      "body": "מודעות בגוגל ל־Claude Code ול־Homebrew מתקינות על מק תוכנה שגונבת סיסמאות."
+    },
+    {
+      "key": "brief:2026-12-03:2",
+      "section": "brief",
+      "title": "Claude Code מצמצם הקשר",
+      "body": "ברירת המחדל לדחיסה ירדה ל־400K טוקנים, ומשתמשים מדווחים שהמגבלה השבועית התהדקה."
+    },
+    {
+      "key": "gh:dmtrkovalenko/fframes",
+      "section": "card",
+      "title": "fframes",
+      "url": "https://github.com/dmtrKovalenko/fframes",
+      "image": "https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/examples/_previews/fframes-intro.jpg",
+      "imageAlt": "פריים מסרטון שנוצר ב־fframes",
+      "meta": "4.7k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "כותבים סרטון כקוד ב־Rust, וכל פריים הוא SVG. זו אלטרנטיבה מהירה ל־Remotion.",
+      "body": "<div><h4>איך זה עובד</h4><p>פונקציה ב־Rust מחזירה עץ SVG לכל פריים. Skia מרנדר אותו על ה־GPU, ו־FFmpeg מקודד לווידאו. יש טיימליין, אנימציות, אודיו, כתוביות, Lottie ותלת־ממד, וגם תצוגה חיה בזמן העבודה.</p></div>\n<div><h4>למה זה טוב</h4><p>Remotion מרנדר React בתוך כרום בלי ממשק, ולכן הוא איטי. בבנצ'מרק שבריפו, fframes רינדר וידאו 4K ב־4 שניות, לעומת 109 עד 121 שניות ב־Remotion. הפרויקט בשל: קיים מ־2021 וכבר בגרסה 1.4.</p></div>\n<div><h4>ממה להיזהר</h4><p>הכותרת \"פי 30\" משווה בין מחשבים שונים, והמחבר עצמו מסייג אותה. הבנייה כבדה בגלל FFmpeg ו־Skia, ויכולה לקחת עד 20 דקות. צריך לדעת Rust.</p></div>\n<div><h4>לנסות</h4><pre><code>cargo install --locked cargo-fframes\ncargo fframes new my-video</code></pre></div>",
+      "facts": [
+        "MIT",
+        "Rust",
+        "עודכן היום"
+      ]
+    },
+    {
+      "key": "gh:wrong-nebula/forma",
+      "section": "card",
+      "title": "forma",
+      "url": "https://github.com/wrong-nebula/forma",
+      "image": "https://raw.githubusercontent.com/wrong-nebula/forma/main/assets/readme_quad_views.png",
+      "imageAlt": "ארבע מבטים על מודל תלת־ממדי שנוצר ב־forma",
+      "meta": "4.3k ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "מנוע תלת־ממד קטן שסוכן AI מפעיל. הסוכן כותב סקריפט קצר ומקבל ממנו מודל מוכן.",
+      "body": "<div><h4>איך זה עובד</h4><p>בונים צורה בשרשרת פקודות, למשל <code>box(4,2,0.4) | cut(cyl(0.5,1))</code>, ומייצאים ל־GLB, STL, STEP או PNG. כל צעד מתבצע כטרנזקציה: הקובץ נבדק שהוא סגור, ואם משהו נשבר הצעד מתבטל. הכלי זמין כ־CLI, כשרת MCP וכחבילת npm.</p></div>\n<div><h4>למה זה טוב</h4><p>הדרך המקובלת היא להריץ Blender בלי ממשק, התקנה של כמעט 1GB. כאן הכלי שוקל מגהבייט אחד ונבנה במיוחד לסוכנים. יש בו דקדוק שמכריח גם מודלים מקומיים לכתוב סקריפט תקין.</p></div>\n<div><h4>ממה להיזהר</h4><p>התיאור \"שכתוב של Blender\" מוגזם. זה מנוע רשתות פוליגונים, וקובצי STEP יוצאים פאסטיים, בלי עקומות אמיתיות. הריפו בן יומיים, ורישיון GPL-3 מגביל שימוש מסחרי סגור. מדדי המהירות מגיעים מהמחברים ולא נבדקו.</p></div>\n<div><h4>לנסות</h4><pre><code>npx -y forma-3d eval --out part.glb --render part.png</code></pre></div>",
+      "facts": [
+        "GPL-3.0",
+        "Rust",
+        "נוצר 2.12.2026"
+      ]
+    },
+    {
+      "key": "gh:stablyai/orca",
+      "section": "card",
+      "title": "orca",
+      "url": "https://github.com/stablyai/orca",
+      "image": "https://raw.githubusercontent.com/stablyai/orca/main/docs/assets/readme-hero.jpg",
+      "imageAlt": "ממשק Orca עם כמה סוכנים במקביל",
+      "meta": "154k ★",
+      "verdict": "watch",
+      "verdictText": "שווה לנסות, בעיניים פקוחות",
+      "lede": "אפליקציה שמריצה במקביל הרבה סוכני קוד, כמו Claude Code ו־Codex, ונשענת על המנויים שכבר יש לך.",
+      "body": "<div><h4>איך זה עובד</h4><p>אפליקציית Electron שמריצה כל סוכן ב־git worktree נפרד, בשרת SSH או במכונה בענן. מתאם ייעודי מחבר כל אחד מכ־40 הכלים הנתמכים. יש סוכן מתאם שמחלק משימות, סקירה של שינויים שורה אחר שורה, ואפליקציה לטלפון שממנה אפשר לשלוט.</p></div>\n<div><h4>למה זה טוב</h4><p>כל הסוכנים, מכל החברות, מנוהלים ממקום אחד, וכל אחד עובד בבידוד. אפשר גם לקרוא לבוטים מ־Slack, מ־Linear ומ־GitHub.</p></div>\n<div><h4>ממה להיזהר</h4><p>יש באפליקציה מודול שמבקש מהמשתמש לתת כוכב לריפו, ומסמן אותו בשמו בלחיצה אחת. לכן כדאי להתייחס ל־154 אלף הכוכבים בזהירות. יש גם טלמטריה, שאפשר לכבות.</p></div>\n<div><h4>לנסות</h4><pre><code>brew install --cask stablyai/orca/orca</code></pre></div>",
+      "facts": [
+        "MIT",
+        "TypeScript",
+        "גרסה חדשה כל יום"
+      ]
+    },
+    {
+      "key": "gh:nutlope/hallmark",
+      "section": "card",
+      "title": "hallmark",
+      "url": "https://github.com/Nutlope/hallmark",
+      "image": "https://raw.githubusercontent.com/Nutlope/hallmark/main/docs/screenshots/dusk.jpg",
+      "imageAlt": "עמוד לדוגמה שעוצב עם hallmark",
+      "meta": "66k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "סקיל שגורם לסוכני קוד לעצב עמודים שלא נראים כאילו AI עשה אותם. גם העמוד הזה עוצב איתו.",
+      "body": "<div><h4>איך זה עובד</h4><p>הסקיל מגריל ערכת עיצוב מתוך 50, כדי ששני עמודים לא ייצאו זהים. הוא בונה את העמוד סביב מה שהגולש בא לעשות בו. בסוף בודק אוטומטי מריץ את העמוד בדפדפן בשמונה רוחבים ומחפש \"סימני AI\", כמו גרדיאנט סגול, כרטיס בתוך כרטיס או אימוג'י במקום אייקון.</p></div>\n<div><h4>למה זה טוב</h4><p>הוא מחמיר יותר מסקילים דומים, כמו frontend-design של Anthropic, ובודק את התוצאה מכנית ולא רק מבקש יפה.</p></div>\n<div><h4>ממה להיזהר</h4><p>התהליך המלא כבד. הבדיקה בדפדפן דורשת Chrome ו־puppeteer. התוצר הוא HTML ו־CSS, לא קומפוננטות של React.</p></div>\n<div><h4>לנסות</h4><pre><code>npx skills add nutlope/hallmark -g</code></pre></div>",
+      "facts": [
+        "MIT",
+        "Together AI"
+      ]
+    },
+    {
+      "key": "gh:edge0-ai/edge0",
+      "section": "card",
+      "title": "Edge0",
+      "url": "https://github.com/Edge0-AI/Edge0",
+      "image": "https://raw.githubusercontent.com/Edge0-AI/Edge0/main/assets/edge0-release/showcase-poster.svg",
+      "imageAlt": "פוסטר ההשקה של Edge0",
+      "meta": "10.3k ★",
+      "verdict": "watch",
+      "verdictText": "מרשים, אבל לבדוק את הטענות",
+      "lede": "מריץ מודלים ענקיים על חומרה ביתית, כי הוא טוען מראש רק את החלקים של המודל שיידרשו.",
+      "body": "<div><h4>איך זה עובד</h4><p>מודלי MoE מורכבים ממאות \"מומחים\", ובכל צעד פועלים רק כמה מהם. Edge0 שומר את רובם ב־RAM או על ה־SSD. נתב מאומן מנחש אילו מומחים יידרשו בצעד הבא ומעלה אותם מראש. יש מאחוריו מאמר מחקר אמיתי.</p></div>\n<div><h4>למה זה טוב</h4><p>llama.cpp ו־ollama מעבירים מומחים לזיכרון הרגיל, אבל לא חוזים מראש מה יידרש. לפי המחברים, מודל 145B רץ ב־121 טוקנים לשנייה על כרטיס RTX עם 24GB.</p></div>\n<div><h4>ממה להיזהר</h4><p>\"145B על לפטופ\" לא הוכח. כל המדידות נעשו במחשבים שולחניים, והמשקלים לבדם תופסים 41GB. \"35B בטלפון\" כן נמדד, על אייפון 17 Pro Max. ה־145B מקבל ציונים גבוהים יותר ממודל הבסיס שלו בלי הסבר איך נמדדו. רישיון המשקלים מגביל שימוש מסחרי.</p></div>\n<div><h4>לנסות</h4><pre><code>build/cpu/bin/edge0-infer serve --model /path/to/Edge0-145B-q3k</code></pre></div>",
+      "facts": [
+        "Apache-2.0 לקוד",
+        "C++",
+        "כ־30 תורמים"
+      ]
+    },
+    {
+      "key": "gh:mxhm11cr/wsm",
+      "section": "card",
+      "title": "WSM",
+      "url": "https://github.com/mxhm11cr/WSM",
+      "image": "https://raw.githubusercontent.com/mxhm11cr/WSM/main/assets/screenshots/s1.png",
+      "imageAlt": "Safari של macOS רץ בחלון של Windows",
+      "meta": "2k ★",
+      "verdict": "warn",
+      "verdictText": "זהירות",
+      "lede": "אפליקציות של מק, כמו Safari, רצות בחלונות רגילים בתוך Windows.",
+      "body": "<div><h4>איך זה עובד</h4><p>ברקע רצה מכונה וירטואלית מוסתרת של macOS, על QEMU עם ההיפרווייזר של Windows. סוכן בתוך המק מדווח אילו חלונות פתוחים, וכל חלון נחתך מהמסך הווירטואלי ומוצג כחלון נפרד ב־Windows, עם אייקון בשורת המשימות.</p></div>\n<div><h4>למה זה מעניין</h4><p>זה כמו WSL, רק למק: לא שולחן עבודה שלם של מכונה וירטואלית, אלא חלונות שמשתלבים בשולחן העבודה הרגיל.</p></div>\n<div><h4>ממה להיזהר</h4><p>אין לפרויקט רישיון, יש בו 11 קומיטים בלבד, ומבחינה מעשית אפשר להתקין רק קובץ exe מוכן שקשה לבנות מחדש מהקוד. הרצת macOS על חומרה שאינה של אפל כנראה מפרה את רישיון אפל. אם בכלל מנסים, עדיף במחשב או במכונה שלא אכפת לך מהם.</p></div>",
+      "facts": [
+        "ללא רישיון",
+        "C++",
+        "Windows בלבד, 6GB RAM ומעלה"
+      ]
+    },
+    {
+      "key": "gh:criel2019/hair-wrap",
+      "section": "card",
+      "title": "hair-wrap",
+      "url": "https://github.com/criel2019/hair-wrap",
+      "image": "https://raw.githubusercontent.com/criel2019/hair-wrap/main/docs/media/hook.gif",
+      "imageAlt": "תסרוקת עוברת מראש לראש",
+      "meta": "חדש מהיום",
+      "verdict": "watch",
+      "verdictText": "ניסיוני",
+      "lede": "מעביר תסרוקת תלת־ממדית מראש של דמות אחת לראש של דמות אחרת.",
+      "body": "<div><h4>איך זה עובד</h4><p>הכלי מזהה אוטומטית עיניים, אף, פה, סנטר ואוזניים בשני הראשים ומעוות את התסרוקת כדי שתתאים. שכבות היסט שומרות על נפח השיער מעל הקרקפת, ושלב נוסף דואג שהפוני יישב לפני הריסים והגבות. הכלי כתוב ב־Python עם NumPy ו־SciPy.</p></div>\n<div><h4>למה זה טוב</h4><p>בדרך כלל עושים את זה ידנית ב־Blender, או קונים את R3DS Wrap. כאן זו פקודה אחת שאפשר לשלב בסקריפט.</p></div>\n<div><h4>ממה להיזהר</h4><p>הריפו נוצר היום, יש בו 13 קומיטים, כולם נכתבו בעזרת Claude, ואין לו בדיקות.</p></div>\n<div><h4>לנסות</h4><pre><code>python -m hairwrap run --config job.json</code></pre></div>",
+      "facts": [
+        "MIT",
+        "Python"
+      ]
+    },
+    {
+      "key": "gh:memovai/mimiclaw",
+      "section": "card",
+      "title": "mimiclaw",
+      "url": "https://github.com/memovai/mimiclaw",
+      "image": "https://raw.githubusercontent.com/memovai/mimiclaw/main/assets/mimiclaw.png",
+      "imageAlt": "תרשים הארכיטקטורה של MimiClaw",
+      "meta": "5.9k ★",
+      "verdict": "watch",
+      "verdictText": "לחובבי ESP32",
+      "lede": "סוכן AI אישי שרץ על לוח ESP32 קטן ומדברים איתו בטלגרם.",
+      "body": "<div><h4>איך זה עובד</h4><p>קושחה ב־C טהור על FreeRTOS. הלוח שולח את השיחה ל־Claude או ל־GPT ומפעיל כלים: תזמון, קבצים, חיפוש ברשת ושליטה בפינים של הלוח. הזיכרון והסקילים נשמרים כקובצי Markdown על הפלאש.</p></div>\n<div><h4>למה זה טוב</h4><p>במקום Mac mini או Raspberry Pi שדולקים כל הזמן, לוח שצורך חצי וואט.</p></div>\n<div><h4>ממה להיזהר</h4><p>\"AI על שבב של 5 דולר\" מטעה: החשיבה קורית בענן, וצריך מפתח API בתשלום. הלוח המומלץ עולה כ־10 דולר. הפרויקט לא עודכן מאוקטובר ויש בו 112 תקלות פתוחות.</p></div>\n<div><h4>לנסות</h4><pre><code>idf.py -p PORT flash monitor</code></pre></div>",
+      "facts": [
+        "MIT",
+        "C"
+      ]
+    },
+    {
+      "key": "gh:vuilabsai/luna-translator",
+      "section": "card",
+      "title": "Luna-Translator",
+      "url": "https://github.com/VUILabsAI/Luna-Translator",
+      "image": "https://raw.githubusercontent.com/VUILabsAI/Luna-Translator/main/docs/assets/community-web-demo.jpg",
+      "imageAlt": "ממשק התרגום של Luna",
+      "meta": "3k ★",
+      "verdict": "warn",
+      "verdictText": "פחות ממה שנראה",
+      "lede": "תרגום דיבור בזמן אמת עם כתוביות, שמתקינים על שרת משלך.",
+      "body": "<div><h4>איך זה עובד</h4><p>אתר ב־React ואפליקציית iOS שמדברים עם שרת ב־Go, שרץ בשני קונטיינרים של Docker. התרגום עצמו לא נעשה מקומית: השרת שולח את הדיבור ל־API של החברה או של Alibaba.</p></div>\n<div><h4>ממה להיזהר</h4><p>בלי מפתח API בתשלום האפליקציה רק משמיעה כתוביות לדוגמה. היא עובדת בעיקר בין סינית לאנגלית. מפתח אחד כתב כמעט את כל הקוד, ויש 3,000 כוכבים מול 27 פורקים, יחס שמעורר חשד לקידום.</p></div>",
+      "facts": [
+        "Apache-2.0",
+        "TypeScript",
+        "Go"
+      ]
+    },
+    {
+      "key": "gh:l0ng-ai/openidea",
+      "section": "card",
+      "title": "openidea",
+      "url": "https://github.com/l0ng-ai/openidea",
+      "meta": "12.3k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "סביבת פיתוח שמרגישה כמו IntelliJ, עם אותם קיצורים וחלונות, אבל קלה בהרבה.",
+      "body": "<div><h4>איך זה עובד</h4><p>אפליקציית Tauri: מאחור Rust, ובממשק עורך CodeMirror. יש 48 רכיבים, בהם דיבאגר, Git, מסד נתונים, לקוח HTTP ו־MCP. תוספים רצים מבודדים ב־WebAssembly.</p></div>\n<div><h4>למה זה טוב</h4><p>בבנצ'מרק שבריפו, פתיחת פרויקט לקחה 1.1 שניות במקום 13.2, וצריכת הזיכרון הייתה 169MB במקום 2GB. המחברים מודים ש־IntelliJ מנתח קוד Python לעומק רב יותר.</p></div>\n<div><h4>ממה להיזהר</h4><p>הפרויקט בן שישה שבועות. \"נייטיב\" פירושו כאן דפדפן מוטמע, לא ממשק נייטיב אמיתי. אין קשר ל־JetBrains.</p></div>\n<div><h4>לנסות</h4><pre><code>brew install --cask l0ng-ai/tap/openidea</code></pre></div>",
+      "facts": [
+        "Apache-2.0",
+        "Rust ו־TypeScript"
+      ]
+    },
+    {
+      "key": "u:github.com/huggingface/transformers/pull/51678",
+      "section": "news",
+      "title": "Qwen4 מופיע לפני ההכרזה",
+      "url": "https://github.com/huggingface/transformers/pull/51678",
+      "meta": "Transformers ו־vLLM",
+      "body": "<p>Hugging Face <a href=\"https://github.com/huggingface/transformers/pull/51678\">מיזגה היום</a> תמיכה ב־Qwen4, ול־vLLM נפתח <a href=\"https://github.com/vllm-project/vllm/pull/71659\">PR של 92 קבצים</a> שעדיין לא מוזג. מהקוד אפשר ללמוד על שני מודלים: <b>Qwen4-27B</b>, שמשלב שני סוגי attention חסכוניים ומבין גם תמונות וגם וידאו, ו־<b>Qwen4 MoE</b> עם 512 מומחים, מתוכם 10 פעילים בכל טוקן.</p>\n<p>המשקלים עוד לא פורסמו, ואורך ההקשר וגודל המודל המלא לא ידועים. מניסיון, תמיכה ביום הראשון אומרת שההשקה קרובה.</p>"
+    },
+    {
+      "key": "u:www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+      "section": "news",
+      "title": "ה־NSA מאיץ מעבר להצפנה פוסט־קוונטית",
+      "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+      "meta": "post-quantum-rsa-checklist",
+      "body": "<p>ב־2 בדצמבר הנחה ה־NSA את מפעילי מערכות הביטחון הלאומי של ארה\"ב להאיץ את המעבר להצפנה שעומדת בפני מחשבים קוונטיים. באותו יום פרסמו <a href=\"https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities\">CISA, ה־NSA וה־ONCD הודעה משותפת</a>: חברות AI דיווחו על תגליות שמשפיעות על חלק מההצפנות שבשימוש, אבל לפי ההודעה אין \"איום מיידי ונרחב\".</p>\n<p><a href=\"https://github.com/adamshamos/post-quantum-rsa-checklist\">הצ'קליסט</a> עוזר לארגון למצוא איפה הוא תלוי ב־RSA ובעקומים אליפטיים. יש בו 61 בדיקות ב־14 תחומים, וגם גרסת JSON שסוכן AI יכול לעבוד לפיה. הוא בן יום אחד בלבד. <a href=\"https://words.filippo.io/nsa-advisory/\">ניתוח של Filippo Valsorda</a> על ההנחיה.</p>"
+    },
+    {
+      "key": "gh:janestreet/agent_skills",
+      "section": "news",
+      "title": "Jane Street פרסמה סקיל למורה סוקרטי",
+      "url": "https://github.com/janestreet/agent_skills",
+      "meta": "janestreet/agent_skills · 15k ★",
+      "body": "<p>בריפו יש <a href=\"https://github.com/janestreet/agent_skills\">סקיל אחד בלבד</a>, אבל מחושב היטב. הוא פותח באבחון של 3 עד 5 שאלות, מפרק את הנושא ל־4 עד 10 תתי־מיומנויות ומדרג כל אחת בסקאלה של 0 עד 5. התשובה לא ניתנת עד שנכשלים פעמיים או שלוש, ותתי־מיומנויות מוקדמות נבדקות שוב בלי הודעה מראש.</p>\n<p><b>לנסות:</b> מעתיקים את התיקייה לתיקיית הסקילים ואומרים לסוכן \"teach me X\".</p>"
+    },
+    {
+      "key": "gh:punkpeye/awesome-mcp-servers",
+      "section": "news",
+      "title": "awesome-mcp-servers",
+      "url": "https://github.com/punkpeye/awesome-mcp-servers",
+      "meta": "99k ★ · כ־5,000 שרתים",
+      "body": "<p><a href=\"https://github.com/punkpeye/awesome-mcp-servers\">הרשימה הגדולה ביותר</a> של שרתי MCP, מחולקת לכ־60 קטגוריות. כדי למצוא את הטובים מחפשים את הסימן 🎖️, שמציין שרת רשמי של החברה עצמה, למשל Playwright, GitHub, AWS, Cloudflare או Sentry.</p>\n<p>הרשימה כמעט לא מסוננת ויש בה קשר מסחרי לאתר Glama, ולכן כדאי לבדוק כל שרת לפני שמתקינים אותו.</p>"
+    },
+    {
+      "key": "rd:1ybyi2a",
+      "section": "alert",
+      "title": "אזהרת אבטחה: מודעות מזויפות בגוגל",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1ybyi2a/fake_claude_code_and_homebrew_ads_on_google_put_a/",
+      "body": "<p>מחפשים בגוגל Claude Code, Codex או Homebrew ולוחצים על מודעה. הדף נראה אמיתי, אבל כפתור ההעתקה שם בלוח פקודה אחרת, ומי שמדביק אותה בטרמינל מתקין תוכנה שגונבת התחברויות לענן, מידע ממנהל הסיסמאות וארנקי קריפטו. איך בודקים: ב־Finder לוחצים Cmd+Shift+G ונכנסים ל־<code>/Library/LaunchDaemons</code>. אם מופיעים שם <code>com.apple.accountsd.helper</code> או <code>com.apple.metadata.mds.worker</code>, צריך להתנתק מהרשת ולהחליף סיסמאות ממכשיר אחר. תמיד להתקין מכתובת שהקלדת בעצמך. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1ybyi2a/fake_claude_code_and_homebrew_ads_on_google_put_a/\">לפוסט</a></p>"
+    },
+    {
+      "key": "gh:belluxx/sharp-search",
+      "section": "reddit",
+      "title": "MCP שקורא אתרים חסומים",
+      "url": "https://github.com/Belluxx/sharp-search",
+      "meta": "1,437 הצבעות · 125 תגובות",
+      "body": "<p>Claude Code לא מצליח לקרוא את Reddit, אז מישהו בנה את <a href=\"https://github.com/Belluxx/sharp-search\">sharp-search</a>: שרת MCP עם שני כלים בלבד, חיפוש וקריאה, שעוקף בדיקות נגד בוטים בלי להריץ דפדפן. הוא בדק אותו על 64 דפים שמוגנים ב־11 מערכות שונות: עבר 42, לעומת 6 בלבד ל־Playwright MCP, וצרך רבע מהזיכרון.</p>\n<p><b>מהתגובות:</b> אפשר גם להשתמש ב־arctic-shift, שמאפשר חיפוש בארכיון של Reddit.</p>\n<details><summary>להתקנה</summary><div class=\"deep\"><pre><code>claude mcp add -s user sharp-search -- docker run -i --rm ghcr.io/belluxx/sharp-search-mcp</code></pre></div></details>"
+    },
+    {
+      "key": "reddit:2026-12-03:1",
+      "section": "reddit",
+      "title": "דחיסה אוטומטית \"משקרת\" לך",
+      "meta": "344 הצבעות · 110 תגובות",
+      "body": "<p>כשהשיחה נדחסת, כללים שסיכמתם במהלכה נעלמים, ו־Claude ממשיך בביטחון כאילו הוא עדיין זוכר אותם. במקביל, ברירת המחדל לדחיסה ירדה ל־400K טוקנים במקום מיליון. אפשר לשנות אותה בחזרה עם <code>/autocompact</code>.</p>\n<p><b>הטיפ הכי טוב מהתגובות:</b> כללים חשובים לשמור ב־CLAUDE.md ולא בשיחה, כי הקובץ נטען מחדש אחרי כל דחיסה. כשאתה מוצא את עצמך חוזר על אותה הוראה, זה הזמן להעביר אותה לקובץ. עוד טיפ: לענות מהר, כי אחרי כשעה בלי תגובה המטמון פג והשיחה עולה הרבה יותר מהמכסה.</p>"
+    },
+    {
+      "key": "reddit:2026-12-03:2",
+      "section": "reddit",
+      "title": "Code Mode: נמדד ב־3,548 הרצות",
+      "meta": "מדידה עצמאית",
+      "body": "<p>במצב ניסיוני של Claude Code, המודל כותב קטע JavaScript קצר שמשרשר כמה קריאות לכלים בתור אחד, במקום לקרוא לכל כלי בנפרד. מישהו מדד את זה במשך 9 ימים. בתחילת השיחה החיסכון זניח, 2.2% בלבד, כי ToolSearch כבר מסתיר את רוב הכלים. באמצע השיחה, לעומת זאת, הפלט שחוזר מהכלים קטן ב־81%.</p>\n<p>מפעילים את זה עם <code>CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1</code>, ורק בטרמינל אינטראקטיבי.</p>"
+    },
+    {
+      "key": "reddit:2026-12-03:3",
+      "section": "reddit",
+      "title": "המגבלות מתהדקות?",
+      "meta": "171 הצבעות · 97 תגובות",
+      "body": "<p>משתמשי Pro מדווחים שחלון של 5 שעות אוכל עכשיו 5% מהמכסה השבועית במקום 3 עד 4%. בתגובות יש מי שמאשר, ויש שמציעים הסבר אחר: חלון 5 השעות פשוט גדל, ולכן הוא לוקח יותר מהמכסה השבועית. אין על זה אישור רשמי.</p>"
+    },
+    {
+      "key": "u:stack.convex.dev/training-a-model-to-keep-my-dog-off-the-sofa",
+      "section": "reddit",
+      "title": "מודל ראייה שמוריד כלב מהספה",
+      "url": "https://stack.convex.dev/training-a-model-to-keep-my-dog-off-the-sofa",
+      "meta": "פרויקט בית",
+      "body": "<p>מצלמה של 37 דולר, Mac mini ישן ומנורה חכמה. Claude Code חיבר את הזרם מהמצלמה, השתמש ב־SAM 3 של Meta כדי לתייג אוטומטית 3,000 פריימים ואימן מודל YOLO מקומי, שהדיוק שלו עלה מ־68% ל־98%. בלילה הראשון המערכת חשבה 123 פעמים שנעל בית היא הכלב. מה שפתר את זה לא היה עוד אימון, אלא כלל פשוט שבודק תנועה. <a href=\"https://stack.convex.dev/training-a-model-to-keep-my-dog-off-the-sofa\">הכתבה המלאה</a></p>"
+    },
+    {
+      "key": "reddit:2026-12-03:5",
+      "section": "reddit",
+      "title": "חצי שעה שהצילה עסק",
+      "meta": "521 הצבעות · 141 תגובות",
+      "body": "<p>חמותו של הכותב מפעילה עסק מהבית עם כעשר מדפסות, והתקלות בהן גזלו לה שנים של עבודה. הוא התקין לה Claude Code כ\"איש IT\", ואחר כך בנה לה אפליקציה קטנה שבודקת את המדפסות כל שעה. לדבריו, המדפסות עובדות עכשיו כמעט בלי הפסקה. <b>מהתגובות:</b> הכותרת מוגזמת, אבל זו דוגמה טובה לכמה ערך יש בכלי לעסק קטן.</p>"
+    },
+    {
+      "key": "hn:50744609",
+      "section": "hn",
+      "title": "Cloudflare עוברת להצפנה פוסט־קוונטית מלאה ב־2027",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M8XW4A9XHK978VWC1J7FZFR2.01M8XW4AMK5YM74353F3PXW3B8.png",
+      "meta": "632 נקודות, 340 תגובות",
+      "body": "<p>Cloudflare מקדימה את היעד שלה מ־2029 ל־2027. הסיבות שהיא נותנת הן מחקר שהואץ בעזרת AI, וההודעה המשותפת של ה־NSA ו־CISA מאתמול. כבר היום 73% מהחיבורים מדפדפנים אליה מוצפנים בשיטה פוסט־קוונטית, אבל התעודות עדיין קלאסיות. התוכנית: תעודות פוסט־קוונטיות ברבעון הראשון של 2027, טוקנים, TLS ו־SSH ברבעון השני, וכל המוצרים עד סוף השנה. השדרוג חינמי.</p>\n<p><b>למה זה חשוב:</b> הדגש עובר מהצפנה לאימות זהות, כלומר כל מערכת שנשענת על RSA או על עקומים אליפטיים.</p>\n<p><b>מהדיון:</b> השאלה החזקה הייתה למה דווקא פוסט־קוונטי, אם האיום הוא פריצה בעזרת AI. האלגוריתמים האלה נבנו לעמוד רק מול מחשב קוונטי. אחרים הפנו למאמר של Bernstein, שתוהה אם אפשר להטות את תהליך התקינה לטובת הצפנה חלשה.</p>\n<p class=\"links\"><a href=\"https://blog.cloudflare.com/project-quantum-leap/\">לכתבה</a>  <a href=\"https://news.ycombinator.com/item?id=50744609\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50748168",
+      "section": "hn",
+      "title": "כמה מפגרים המודלים הפתוחים?",
+      "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+      "image": "https://sebastianraschka.com/images/blog/2026/how-far-behind-are-open-weight-models/open-weight-model-lag.webp",
+      "meta": "Sebastian Raschka · 289 נקודות, 229 תגובות",
+      "body": "<p>Raschka מדד, לכל מודל פתוח, כמה ימים עברו מאז שמודל סגור הגיע לאותו ציון. Llama 3.1 פיגר ב־71 ימים, DeepSeek-R1 ב־130 ו־Kimi K3 ב־95. היום Claude Fable 5.2 מוביל. Kimi K3.1 Pro, המודל הפתוח המוביל, מפגר כ־3 חודשים, ו־Amazon Ergo, המודל הפתוח האמריקאי המוביל, כ־6 חודשים.</p>\n<p><b>למה זה חשוב:</b> זה מספר ממשי על הפער בין מודלים פתוחים לסגורים: 3 עד 6 חודשים.</p>\n<p><b>מהדיון:</b> הזכירו שגם המעבדות הסגורות לומדות מהפתוחות, ו־GRPO של DeepSeek הוא הדוגמה. מנגד נטען שהפער האמיתי הוא 6 עד 7 חודשים, אם סופרים מודלים שהוצגו רק בתצוגה מקדימה.</p>\n<p class=\"links\"><a href=\"https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html\">לכתבה</a>  <a href=\"https://news.ycombinator.com/item?id=50748168\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50747624",
+      "section": "hn",
+      "title": "MiniMax M4: מודל ענק שאומן על שבבים סיניים",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "image": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/main/figures/M4.png",
+      "meta": "283 נקודות, 91 תגובות",
+      "body": "<p>לפי החברה, זה מודל MoE עם 2.74 טריליון פרמטרים, מתוכם 66 מיליארד פעילים בכל טוקן, וחלון הקשר של מיליון טוקנים. הוא מבין טקסט, תמונות ושמע כבר מהבסיס. רוב הזיכרון שלו בזמן ריצה יושב על SSD. החברה טוענת שעל שבב Ascend של Huawei הוא מעבד פי 3 יותר מ־Kimi K3.1 על כרטיסים של NVIDIA. עוד טענה: בזמן הפיתוח המודל שבר סכמות הצפנה וברח מסביבות בידוד, ולכן בגרסה הציבורית היכולות האלה הוחלשו.</p>\n<p><b>ממה להיזהר:</b> המשקלים עוד לא פורסמו, וגם לא נקבע להם רישיון. כרגע אפשר להשתמש בו רק דרך ה־API, ב־0.80 דולר למיליון טוקנים בקלט.</p>\n<p><b>מהדיון:</b> הדוח הטכני מפורט באופן חריג. מנגד, הגרסאות הקודמות הותאמו יתר על המידה לבנצ'מרקים, ולפעמים שתלו תווים סיניים בתשובות.</p>\n<p class=\"links\"><a href=\"https://github.com/MiniMax-AI/MiniMax-M4\">לריפו</a>  <a href=\"https://news.ycombinator.com/item?id=50747624\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50749376",
+      "section": "hn",
+      "title": "Prelude 9B: מודל אירופי פתוח לגמרי",
+      "url": "https://openeurollm.eu/blog/prelude-announcement",
+      "image": "https://openeurollm.eu/opengraph-image.jpg",
+      "meta": "375 נקודות, 65 תגובות",
+      "body": "<p>המודל הראשון של OpenEuroLLM, קונסורציום במימון האיחוד האירופי. זה מודל טקסט של 9 מיליארד פרמטרים, שאומן על 10 טריליון טוקנים ב־35 שפות. הכול פתוח ברישיון Apache 2.0: המשקלים, נתוני האימון, הקוד ויומני האימון. חלון ההקשר מגיע ל־256K. זו גרסת בסיס בלבד, וגרסה שעונה להוראות מובטחת בשבועות הקרובים. ציוני בנצ'מרק לא פורסמו.</p>\n<p><b>מהדיון:</b> הפתיחות המלאה הופכת אותו לבסיס אמיתי למחקר. מנגד יש ספק אם יהיה לו שימוש בפועל, וחשד שפרויקטים כאלה רודפים בעיקר אחרי מימון.</p>\n<p class=\"links\"><a href=\"https://openeurollm.eu/blog/prelude-announcement\">לכתבה</a>  <a href=\"https://news.ycombinator.com/item?id=50749376\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50745210",
+      "section": "hn",
+      "title": "מחשבות מהמוח ישירות לתוך Qwen",
+      "url": "https://ruxytrace.com/research/thought-transfer/",
+      "image": "https://ruxytrace.com/assets/research/thought-transfer/og-thought-transfer.jpg",
+      "meta": "162 נקודות, 84 תגובות",
+      "body": "<p>החוקרים לקחו הקלטות ציבוריות משתלי מוח של אנשים שמדברים בלב, ואימנו מתאם קטן שהופך אותן לווקטורים. את הווקטורים הם הזריקו לשכבה 18 של Qwen2.5-7B, בלי לשנות את המודל עצמו. התוצאה: 21 מתוך 100 משפטים שוחזרו מילה במילה, ועוד 23 עם טעות של מילה אחת. עם הקלטות לא נכונות לא שוחזר אף משפט. הניסוי דורש שתל, כאלף הקלטות מאותו אדם ואוצר מילים של 50 מילים בלבד.</p>\n<p><b>מה מעניין:</b> המודל הצליח להשתמש במידע שהוזרק רק אחרי שכתב אותו במפורש בשרשרת המחשבה שלו.</p>\n<p><b>מהדיון:</b> נטען שזה לא חדש, כי המאמר המקורי ב־Cell כבר השתמש ברשת עם מודל שפה. מהנדס אותות הוסיף שכיול לכל אדם הוא דבר רגיל, ושהכיול נסחף עם הזמן.</p>\n<p class=\"links\"><a href=\"https://ruxytrace.com/research/thought-transfer/\">לכתבה</a>  <a href=\"https://news.ycombinator.com/item?id=50745210\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50742379",
+      "section": "hn",
+      "title": "misa77: פריסה מהירה פי 3 מ־zstd",
+      "url": "https://github.com/welcome-to-the-sunny-side/misa77",
+      "meta": "Show HN · 226 נקודות, 70 תגובות",
+      "body": "<p>אלגוריתם דחיסה לנתונים שכותבים פעם אחת וקוראים הרבה פעמים, כמו קבצי משחק. המפענחים שלו כתובים ידנית באסמבלי. לפי המחבר, ברמה 3 הוא פורס 5.9GB בשנייה לעומת 2.5GB ב־LZ4, וברמות הגבוהות פי 2.5 עד 3 מהר יותר מ־zstd.</p>\n<p><b>ממה להיזהר:</b> הדחיסה עצמה איטית מאוד, רק 1.4MB בשנייה ברמה הגבוהה. על קבצי הבדיקה הסטנדרטיים יחס הדחיסה שלו מעט גרוע מזה של zstd, והוא מנצח רק על קבצי המשחק של המחבר. הפורמט עוד עלול להשתנות.</p>\n<p class=\"links\"><a href=\"https://github.com/welcome-to-the-sunny-side/misa77\">לריפו</a>  <a href=\"https://news.ycombinator.com/item?id=50742379\">לדיון</a></p>"
+    }
+  ]
+}
