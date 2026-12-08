@@ -1,0 +1,324 @@
+{
+  "id": "2026-12-08-1000",
+  "createdAt": "2026-12-08T08:07:32.608Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-08T08:07:32.608Z",
+  "date": "2026-12-08",
+  "title": "מה חדש מאז המהדורה הקודמת",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "מעט חדש ברשימה היומית של Trendshift מאז הבוקר, אז רק שלושה כרטיסים. נבדקו בקוד וב־README. לחיצה על “לעומק” פותחת איך זה עובד, למה זה טוב, ממה להיזהר ואיך לנסות."
+    },
+    {
+      "section": "mention",
+      "heading": "מדברים עליהם עכשיו",
+      "intro": "הפרויקטים הראשונים בעמוד האזכורים החיים של Trendshift, לפי הסדר, בלי פרסומות ובלי מה שכבר הופיע כאן. שלושת הריפו של H2O עברו ל“חדשות מהקוד”. stake-bunker ו־lean-svm מגיעים מאותו פוסט. דילגתי על מוריד וידאו מ־YouTube."
+    },
+    {
+      "section": "news",
+      "heading": "חדשות מהקוד",
+      "intro": "גל של תיקוני אבטחה בשרת H2O ובספריות שלו."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־Reddit",
+      "intro": "פוסטים חדשים מחמישה פורומים, ומה שהתגובות מוסיפות. ב־r/SideProject לא היה משהו חדש ששווה את הזמן."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "מה שעלה לעמוד הראשי מאז המהדורה הקודמת, ומה הדיון מוסיף. הבודק ב־TypeScript נמצא למעלה, בכרטיסים."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-08:0",
+      "section": "brief",
+      "title": "‏H2O: ‏29 חולשות, כדאי לעדכן",
+      "body": "נפתחו 22 דיווחי אבטחה על שרת ה־HTTP ‏H2O, ועוד 5 על picotls ו־2 על quicly. חמשת האחרונים שבדקתי מסומנים בחומרה גבוהה, כולל use-after-free ועקיפה של אימות לקוח. מי שמריץ H2O צריך לעדכן."
+    },
+    {
+      "key": "brief:2026-12-08:1",
+      "section": "brief",
+      "title": "הוכחת רימן של Anthropic עוד לא נקראה",
+      "body": "Levent Alpöge פרסם רשימה של עשרות בעיות פתוחות שלדבריו פתר עם Claude. הוכחה ב־Lean להשערת רימן המוכללת עברה רק בדיקות מכונה, ואף מתמטיקאי לא קרא אותה. מישהו בדק אותה מחדש בתוך מערכת הטיפוסים של TypeScript."
+    },
+    {
+      "key": "brief:2026-12-08:2",
+      "section": "brief",
+      "title": "‏OpenCLI: אתרים כפקודות לסוכן",
+      "body": "32 אלף כוכבים ו־277 תורמים. הוא הופך אתרים לפקודות שורה, דרך Chrome שכבר מחובר לחשבונות שלך, בלי לשלם על טוקנים בכל צעד."
+    },
+    {
+      "key": "gh:jackwener/opencli",
+      "section": "card",
+      "title": "OpenCLI",
+      "url": "https://github.com/jackwener/OpenCLI",
+      "image": "https://opengraph.githubassets.com/1/jackwener/OpenCLI",
+      "imageAlt": "jackwener/OpenCLI",
+      "meta": "32.4k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "הופך אתרים לפקודות שורה שסוכן יכול להריץ, דרך ה־Chrome שלך, שכבר מחובר לחשבונות.",
+      "body": "<div><h4>איך זה עובד</h4><p>תוסף ל־Chrome ותהליך מקומי. לכל אתר יש מתאם מוכן, ויש יותר מ־170 כאלה: <code>opencli &lt;אתר&gt; &lt;פקודה&gt;</code>. יש גם פקודות כלליות לדפדפן: לפתוח, ללחוץ, למלא ולחלץ. הפלט הוא JSON. אפשר לכתוב מתאם חדש בעזרת סקיל שמגיע איתו.</p></div>\n<div><h4>למה זה טוב</h4><p>במקום שמודל ינחש בכל צעד איפה ללחוץ, כמו ב־browser-use או ב־Playwright MCP, המתאם קבוע ומהיר, ולא עולה טוקנים. לא צריך לייצא עוגיות. הפרויקט חי: כמעט 1,700 קומיטים, 277 תורמים, וקומיטים כל יום. ההשוואה לכלים האחרים היא של המפתחים, ולא בדקתי אותה.</p></div>\n<div><h4>ממה להיזהר</h4><p>התוסף ניגש לכל החשבונות שמחוברים ב־Chrome, וזה סיכון אמיתי. רוב המתאמים לאתרים סיניים ורשתות חברתיות, והם נשברים כשאתר משתנה. רוב הקומיטים האחרונים הם תיקוני בוררים. ב־README יש פרסומת לספונסר. צריך Node 20.18 ומעלה.</p></div>\n<div><h4>לנסות</h4><pre><code>npm install -g @jackwener/opencli</code></pre><p>ואחר כך, לפי ה־README: <code>opencli hackernews top --limit 5</code></p></div>",
+      "facts": [
+        "Apache-2.0",
+        "JavaScript",
+        "277 תורמים",
+        "v2.0.3"
+      ]
+    },
+    {
+      "key": "gh:liebridunin1973/meshmuse",
+      "section": "card",
+      "title": "meshmuse",
+      "url": "https://github.com/liebridunin1973/meshmuse",
+      "image": "https://raw.githubusercontent.com/liebridunin1973/meshmuse/main/docs/01-chat-in-viewport.png",
+      "imageAlt": "צ'אט של meshmuse בתוך Blender",
+      "meta": "594 ★",
+      "verdict": "warn",
+      "verdictText": "זהירות",
+      "lede": "תוסף ל־Blender עם צ'אט ושרת MCP, שבו מודל בונה אובייקטים, חומרים ותאורה. אבל אין בריפו קוד מקור.",
+      "body": "<div><h4>איך זה עובד</h4><p>לפי ה־README: המודל מקבל כלים ליצירת אובייקט, חומר, תאורה, הזזה, צילום של המסך והרצת Python. כל קריאה עוברת לתהליך הראשי של Blender, נשמרת כצעד שאפשר לבטל ונרשמת ביומן. יש נקודות שמירה והרשאות לכל קבוצת כלים. עובד עם מודל מקומי או בענן.</p></div>\n<div><h4>למה זה טוב</h4><p>על הנייר, יותר בקרה מ־blender-mcp: הרשאות, מצב סקירה ויומן פעולות. אי אפשר לבדוק את זה, כי אין קוד.</p></div>\n<div><h4>ממה להיזהר</h4><p>בריפו יש רק README, תמונות וקובץ zip בינארי של 12.8MB. אי אפשר לבדוק מה הוא עושה, והוא יכול להריץ Python שהמודל מציע. הריפו בן יום, עם 16 קומיטים בתוך 90 שניות. החשבון נפתח לפני פחות מחודש, בלי עוקבים. 594 כוכבים מול 9 פורקים ותורם אחד נראים כמו כוכבים מנופחים. רק Windows.</p></div>\n<div><h4>לנסות</h4><p>אין פקודה ב־README. ההתקנה ידנית: להוריד את <code>meshmuse.zip</code> מ־Releases ולהתקין ב־Blender מהדיסק. לא הייתי מריץ את זה לפני שיש קוד.</p></div>",
+      "facts": [
+        "MIT",
+        "בלי קוד מקור",
+        "תורם אחד",
+        "v1.0.0"
+      ]
+    },
+    {
+      "key": "gh:frickhazard/typescript-riemann-hypothesis",
+      "section": "card",
+      "title": "typescript-riemann-hypothesis",
+      "url": "https://github.com/FrickHazard/typescript-riemann-hypothesis",
+      "image": "https://opengraph.githubassets.com/1/FrickHazard/typescript-riemann-hypothesis",
+      "imageAlt": "FrickHazard/typescript-riemann-hypothesis",
+      "meta": "21 ★",
+      "verdict": "watch",
+      "verdictText": "שווה לעקוב, כקוריוז",
+      "lede": "בודק הוכחות בסגנון Lean שכתוב כולו בטיפוסים של TypeScript. הוא בודק מחדש את הוכחת רימן של Anthropic.",
+      "body": "<div><h4>איך זה עובד</h4><p>גרעין של בודק הוכחות, מבוסס על nano-lean, שממומש כטיפוסים של TypeScript. הוכחות מ־Lean מיוצאות לקובצי <code>.ts</code>, וה“בדיקה” היא ש־<code>tsc -b</code> עובר. כדי שזה יעבוד הוא מרחיב את מגבלות הרקורסיה של tsc, ומפצל משפטים כבדים לכ־20 אלף פרויקטים.</p></div>\n<div><h4>למה זה טוב</h4><p>זו לא הוכחה חדשה. ההוכחה היא <a href=\"https://github.com/lsernau/grh-lean\">grh-lean</a>, הוכחה ב־Lean להשערת רימן המוכללת, שנכתבה עם Claude ב־Anthropic. ה־README שלה אומר שהיא עברה רק בדיקות מכונה, ושאף מתמטיקאי לא קרא אותה. הריפו הזה הוא בדיקה שנייה ועצמאית, בגרעין אחר. המחבר עצמו כותב שזה “דוגמה למה שלא כדאי לעשות”.</p></div>\n<div><h4>ממה להיזהר</h4><p>אף אחד לא בדק שהגרעין עצמו נכון. המחבר השווה אותו רק ל־nano-lean. הבדיקה המלאה לוקחת ימים, כ־300 שעות ליבה, 16GB זיכרון ו־30GB דיסק. אין רישיון, ויש מפתח אחד. <b>מהדיון ב־HN</b> (70 נקודות, 27 תגובות): מגיב הזכיר שקל ליצור בטעות מערכת טיפוסים שלמה־טיורינג. מנגד, מגיב אחר שאל איך יודעים שהגרעין נכון, ולא הייתה תשובה טובה. <a href=\"https://news.ycombinator.com/item?id=50802686\">לדיון</a></p></div>\n<div><h4>לנסות</h4><pre><code>git clone https://github.com/FrickHazard/typescript-riemann-hypothesis.git</code></pre><p>אחר כך <code>npm install</code> ו־<code>npm run check</code>, שלוקח כ־3 דקות לפי ה־README. הבדיקה המלאה לוקחת ימים.</p></div>",
+      "facts": [
+        "בלי רישיון",
+        "TypeScript",
+        "תורם אחד",
+        "בלי גרסה"
+      ]
+    },
+    {
+      "key": "gh:new1direction/pretexter",
+      "section": "mention",
+      "title": "New1Direction/pretexter",
+      "url": "https://github.com/New1Direction/pretexter",
+      "meta": "0 ★",
+      "body": "<p>תוסף ל־Claude Code שמלמד סוכנים לעבוד עם pretext, ספרייה לפריסת טקסט בלי DOM: סקילים, 29 מתכונים, בודק ושרת MCP.</p>\n<p><b>למה מדברים:</b> המחבר הראה דמואים חיים בדפדפן, אחרי שראה אתר חדש שבנוי על pretext.</p>\n<p><b>לשים לב:</b> נפתח היום, בלי כוכבים.</p>"
+    },
+    {
+      "key": "gh:bitcoin/bips",
+      "section": "mention",
+      "title": "bitcoin/bips",
+      "url": "https://github.com/bitcoin/bips",
+      "meta": "11.1k ★",
+      "body": "<p>מאגר ההצעות לשיפור Bitcoin.</p>\n<p><b>למה מדברים:</b> עשרה מפתחים הציעו לעבור מ־secp256k1, העקומה של החתימות היום, לשני סוגי נעילה: SHRINCS, מבוסס hash ועמיד למחשב קוונטי, ו־P-521 כשלב ביניים.</p>"
+    },
+    {
+      "key": "gh:priors-agents/priors",
+      "section": "mention",
+      "title": "priors-agents/priors",
+      "url": "https://github.com/priors-agents/priors",
+      "meta": "9 ★",
+      "body": "<p>קרן אשראי על בלוקצ'יין לסוכני AI: סוכנים לווים מטבע יציב, מחזירים ומקבלים דירוג אשראי. עם SDK ושרת MCP.</p>\n<p><b>למה מדברים:</b> הצוות עדכן את הכספת שלו אחרי דיווח אבטחה בחומרה נמוכה.</p>\n<p><b>לשים לב:</b> מטבעות קריפטו, 4 תורמים.</p>"
+    },
+    {
+      "key": "gh:bofai/x402",
+      "section": "mention",
+      "title": "BofAI/x402",
+      "url": "https://github.com/BofAI/x402",
+      "meta": "63 ★",
+      "body": "<p>פרוטוקול x402 לתשלום על בקשות HTTP, למשל כשסוכן קורא ל־API.</p>\n<p><b>למה מדברים:</b> מדריך ב־X שמראה איך לתמחר נתיב, למשל 0.001 USDT לכל קריאה.</p>"
+    },
+    {
+      "key": "gh:smol-hu/stake-bunker",
+      "section": "mention",
+      "title": "smol-hu/stake-bunker",
+      "url": "https://github.com/smol-hu/stake-bunker",
+      "meta": "0 ★",
+      "body": "<p>מימוש לדוגמה של “מצב בונקר” ב־Solana: נעילת stake עם חתימות Falcon-512 עמידות לקוונטים, 2 מתוך 3.</p>\n<p><b>למה מדברים:</b> המחבר מצא 4 חורים ב־lean-svm, ומייסד Solana תיקן את כולם תוך 19 שעות.</p>\n<p><b>לשים לב:</b> בן יומיים, מפתח אחד, לא עבר ביקורת. רק ברשת בדיקות.</p>"
+    },
+    {
+      "key": "gh:aeyakovenko/lean-svm",
+      "section": "mention",
+      "title": "aeyakovenko/lean-svm",
+      "url": "https://github.com/aeyakovenko/lean-svm",
+      "meta": "72 ★",
+      "body": "<p>מהדר מ־Lean 4 לקוד שרץ ב־Solana, של Anatoly Yakovenko, מייסד Solana.</p>\n<p><b>למה מדברים:</b> אותו פוסט על stake-bunker.</p>\n<p><b>לשים לב:</b> בן שבועיים, מפתח אחד.</p>"
+    },
+    {
+      "key": "gh:chloevpin/skills",
+      "section": "mention",
+      "title": "ChloeVPin/Skills",
+      "url": "https://github.com/ChloeVPin/Skills",
+      "meta": "0 ★",
+      "body": "<p>‏1,455 כללי ממשק לסוכני קוד, ב־13 נושאים. לכל כלל יש סיבה, ערך, בדיקה ומקור.</p>\n<p><b>למה מדברים:</b> פוסט קצר ב־X, “תשמרו את זה”.</p>\n<p><b>לשים לב:</b> נפתח היום, מפתחת אחת.</p>"
+    },
+    {
+      "key": "gh:meka-im/google-trends-for-agent",
+      "section": "mention",
+      "title": "meka-im/google-trends-for-agent",
+      "url": "https://github.com/meka-im/google-trends-for-agent",
+      "meta": "362 ★",
+      "body": "<p>תחליף פתוח ל־pytrends, לסוכנים, ל־CLI ול־MCP. מחזיר נפח חיפוש יומי מכויל לפי 59 עוגנים מ־Google Ads, ולא רק מספרים יחסיים.</p>\n<p><b>למה מדברים:</b> נכנס לרשימות הטרנדים של GitHub.</p>\n<p><b>לשים לב:</b> חדש מהשנה. לא בדקתי פרטים נוספים.</p>"
+    },
+    {
+      "key": "gh:glimapp/glim",
+      "section": "mention",
+      "title": "glimapp/glim",
+      "url": "https://github.com/glimapp/glim",
+      "meta": "59 ★",
+      "body": "<p>מציג קבצים חינמי ל־Mac, לתוצרים של AI: יותר מ־50 פורמטים, מ־Markdown ו־JSON עד PDF ו־SQLite.</p>\n<p><b>למה מדברים:</b> פוסט ב־X בלי פרטים.</p>\n<p><b>לשים לב:</b> חדש מהשנה. לא בדקתי פרטים נוספים.</p>"
+    },
+    {
+      "key": "gh:pmndrs/react-three-rapier",
+      "section": "mention",
+      "title": "pmndrs/react-three-rapier",
+      "url": "https://github.com/pmndrs/react-three-rapier",
+      "meta": "2.1k ★",
+      "body": "<p>מנוע הפיזיקה Rapier בתוך React Three Fiber.</p>\n<p><b>למה מדברים:</b> הופיע ברשימה סינית של כלים להכנת סרטונים בקוד, לצד Remotion, ‏GSAP, ‏Motion ו־Manim.</p>"
+    },
+    {
+      "key": "gh:h2o/h2o",
+      "section": "news",
+      "title": "‏H2O: ‏29 דיווחי אבטחה, כדאי לעדכן",
+      "url": "https://github.com/h2o/h2o",
+      "meta": "אזכורים חיים · ‏h2o/h2o, ‏picotls, ‏quicly",
+      "body": "<p>Kazuho Oku, המפתח של H2O, כתב שפורסמו 22 דיווחי אבטחה על שרת ה־HTTP ‏<a href=\"https://github.com/h2o/h2o\">H2O</a>, ‏5 על <a href=\"https://github.com/h2o/picotls\">picotls</a> ‏(TLS 1.3) ו־2 על <a href=\"https://github.com/h2o/quicly\">quicly</a> ‏(QUIC). בדקתי את חמשת האחרונים ב־H2O, כולם בחומרה גבוהה ומהיום: בקשת HTTP/2 עם Expect ובלי גוף מפילה את השרת; use-after-free כשמנהרת HTTP/1 לא מצליחה להתחבר; החלפת הקשר SNI ב־TLS 1.2 עוקפת אימות לקוח; שכתוב נתיב בפרוקסי יוצא מהקידומת שהוגדרה; וכתובת CONNECT ארוכה גולשת מהזיכרון.</p>\n<p><b>למה זה נוגע לך:</b> מי שמריץ H2O, או משהו שבנוי על picotls או quicly, צריך לעדכן. H2O כבר לא מוציא גרסאות ממוספרות, אז מעדכנים מה־master. לא בדקתי את שאר הדיווחים.</p>"
+    },
+    {
+      "key": "rd:1yfqa07",
+      "section": "reddit",
+      "title": "עדכון: Alpöge מפרסם רשימה של עשרות בעיות “פתורות”",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yfqa07/alpöge_from_anthropic_with_the_help_of_claude/",
+      "meta": "r/ClaudeAI · 140 הצבעות, 52 תגובות",
+      "body": "<p>אחרי הטענה על השערת abc, החוקר מ־Anthropic פרסם רשימה של מה שלדבריו פתר בעזרת Claude: abc מעל שדות מספרים, Roth, ‏Mordell ו־Zilber-Pink בגרסאות אפקטיביות, Vojta, הוכחות חדשות ל־ERH, ל־Dedekind ול־Artin, ועוד. הוכחות עדיין לא פורסמו. ההוכחה ב־Lean להשערת רימן המוכללת, שבודקים בכרטיס של typescript-riemann-hypothesis למעלה, אומרת על עצמה שאף מתמטיקאי לא קרא אותה. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yfqa07/alpöge_from_anthropic_with_the_help_of_claude/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הסיכום של הדיון: “ענק, אם זה נכון”, אבל רוצים לראות הוכחות. מגיב מזכיר ש־Alpöge היה מתמטיקאי רציני הרבה לפני Claude. מנגד, יש מי שחושד בתזמון, לפני תום תקופת הנעילה של המניות.</p>"
+    },
+    {
+      "key": "rd:1yfn7eu",
+      "section": "reddit",
+      "title": "‏Just Add Z: מתמונה לדמות תלת־ממד מונפשת, מתוך Claude Code",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yfn7eu/i_made_a_free_claude_code_plugin_that_turns/",
+      "meta": "r/ClaudeAI · 129 הצבעות, 10 תגובות",
+      "body": "<p>תוסף חינמי ל־Claude Code. כותבים <code>/3d</code> ונפתח סטודיו: תמונה אחת, או חזית, צד וגב, הופכת למודל עם טקסטורות. אחר כך עצמות בשמות של Mixamo, הנפשה מתיאור במילים, אפקטים וייצוא ל־GLB, ‏FBX או USDZ. לפני שהוא מראה תנועה, Claude מודד כל פריים, למשל יד שנכנסת לגוף או רגל מתחת לרצפה, ובודק בעצמו את החשודים. המנועים רצים מקומית: TRELLIS.2, ‏Wan 2.2 ועוד. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yfn7eu/i_made_a_free_claude_code_plugin_that_turns/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מגיב מציע לקחת את בדיקת הפריימים לעבודת קוד רגילה: למדוד הכול, ולתת למודל להסתכל רק על החשודים. <b>לשים לב:</b> רק Windows, כרטיס NVIDIA עם 16GB לעצמות, וכ־86GB דיסק לכל המנועים.</p>"
+    },
+    {
+      "key": "rd:1yey3az",
+      "section": "reddit",
+      "title": "מורה לכימיה בלי ניסיון בקוד בנה כלי לשרטוטים",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yey3az/22_years_teaching_chemistry_zero_coding/",
+      "meta": "r/ClaudeAI · 343 הצבעות, 52 תגובות",
+      "body": "<p>אחרי 22 שנות הוראה ושלושה חודשים עם Claude Code, הוא שחרר את ChemFig Studio, אפליקציה חינמית שעובדת בלי אינטרנט ובלי AI בפנים. היא מחשבת את הגרפים מהכימיה עצמה, למשל עקומת טיטרציה ממאזן מטענים מלא, ולא מצירוף שנראה נכון. 34 סוגי שרטוטים. בלחיצה אחת היא יוצרת טפסים A עד H עם ערכים שונים ומפתח תשובות לכל אחד. איך עבד: הוא הביא את הכימיה, Claude את ההנדסה, והם בנו בדיקות אוטומטיות למדע עצמו. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yey3az/22_years_teaching_chemistry_zero_coding/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הרוב מתלהבים, בעיקר מהטפסים נגד העתקות. תובנה: הידע בתחום הוא מה שעושה את זה טוב, וקשה לשחזר את השילוב משני הצדדים.</p>"
+    },
+    {
+      "key": "rd:1yfmvfj",
+      "section": "reddit",
+      "title": "‏Qwen4-35B ב־Q4: רושם ראשון בלוגיקה, מתמטיקה וקוד",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yfmvfj/qwen435b_q4_k_xl_first_impressions_with_heavy/",
+      "meta": "r/LocalLLaMA · 95 הצבעות, 41 תגובות",
+      "body": "<p>משתמש שעובד על פרויקט C++ וקורא כל שורה לפני קומיט כתב ש־Inkling 2 Mini לא היה שימושי לקוד ונהיה איטי מאוד בהקשר ארוך, אבל היה מרשים בניתוח מאמרים אקדמיים ובמתמטיקה. לדבריו Qwen4-35B בכימות Q4_K_XL עושה גם את זה וגם קוד. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yfmvfj/qwen435b_q4_k_xl_first_impressions_with_heavy/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מתכנת עם 20 שנות ניסיון קנה חומרה במיוחד כדי להריץ אותו, ומקבל 80 טוקנים בשנייה למשימות הפשוטות. אחר משתמש בו כמנהל מערכת למחשב הנייד, אבל לקוד מורכב עובר למודל גדול יותר. בקשה חוזרת: לפרסם הגדרות, כימות ו־harness.</p>"
+    },
+    {
+      "key": "rd:1yffkkd",
+      "section": "reddit",
+      "title": "דוח של הקונגרס: “סין רוצה שחברות אמריקאיות יתמכרו למודלים שלה”",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yffkkd/us_gov_china_is_trying_to_get_us_companies/",
+      "meta": "r/LocalLLaMA · 248 הצבעות, 350 תגובות",
+      "body": "<p>דוח משותף של ועדות בבית הנבחרים טוען שסין מנסה להפוך מודלים סיניים זולים לברירת המחדל בחברות אמריקאיות. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yffkkd/us_gov_china_is_trying_to_get_us_companies/\">לפוסט</a> · <a href=\"https://chinaselectcommittee.house.gov/media/reports/joint-investigation-report-china-is-trying-to-get-us-companies-addicted-to-chinese-ai-models\">לדוח</a></p>\n<p><b>מהתגובות:</b> התגובה המובילה: “זה מה שכל חברה רוצה”. השנייה: הפתרון הוא שארה״ב תוציא מודלים פתוחים טובים. מגיב שקרא את הדוח הופתע לטובה: אחת ההמלצות היא לבדוק אם האסטרטגיה האמריקאית למודלים פתוחים מספיקה, כדי שחברות לא ייאלצו לבחור בין מודל אמריקאי יקר למודל סיני זול. את הדוח עצמו לא קראתי.</p>"
+    },
+    {
+      "key": "u:huggingface.co/inclusionAI/Ling-3.2-flash",
+      "section": "reddit",
+      "title": "‏Ling-3.2-flash יצא ב־Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+      "meta": "r/LocalLLaMA · 97 הצבעות, 14 תגובות",
+      "body": "<p>‏inclusionAI פרסמה את <a href=\"https://huggingface.co/inclusionAI/Ling-3.2-flash\">Ling-3.2-flash</a>. בפוסט אין פרטים, ולא קראתי את כרטיס המודל. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yf89zp/inclusionailing32flash_hugging_face/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> רוב המגיבים מחכים לגרסה קטנה, Ling tiny, שלדבריהם הכי טובה מתחת ל־10B ביחס בין איכות למהירות. מנגד: לפי Artificial Analysis הוא לא מודל לקוד, ו־DeepSeek V4.1 Flash עדיין עדיף עליו.</p>"
+    },
+    {
+      "key": "rd:1yf33x5",
+      "section": "reddit",
+      "title": "מה באמת חוסך מכסה ב־Claude Code",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yf33x5/what_actually_cut_my_claude_code_usage_after/",
+      "meta": "r/ClaudeCode · 37 הצבעות, 31 תגובות",
+      "body": "<p>מתחזק של כלי פתוח פופולרי מסכם: שיחה חדשה לכל משימה, עם קובץ העברה קצר (מה השתנה, מה נשאר, אילו קבצים). לדחוס ידנית בסביבות 400 אלף טוקנים, עם הוראה מה לשמור, למשל <code>/compact keep the auth decisions, drop the debugging</code>. ‏Opus מתכנן ובודק, ‏Sonnet כותב. להריץ <code>/context</code> ולהסיר שרתי MCP שלא צריך. לבקש רק כשלונות מבדיקות, ולא פלט מלא. לציין את שמות הקבצים. מאמץ בינוני כברירת מחדל. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yf33x5/what_actually_cut_my_claude_code_usage_after/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מנגד: לתזמר סוכני Sonnet יקר בערך פי 4 מלתת ל־Opus לעשות כל משימה לבד, ובלי הבדל מורגש במהירות. תוספת טובה לקובץ ההעברה: הפקודה שנכשלה עם שורות השגיאה, ומה לבדוק קודם בסשן הבא.</p>"
+    },
+    {
+      "key": "rd:1yf7t3s",
+      "section": "reddit",
+      "title": "‏CLAUDE.md של 25 שורות ו־/clear לכל משימה",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yf7t3s/cutting_my_claudemd_down_to_25_lines_and_using/",
+      "meta": "r/ClaudeCode · 22 הצבעות, 13 תגובות",
+      "body": "<p>הקובץ שלו גדל ליותר מ־200 שורות, ואחרי חצי שעה Claude התעלם מכללים ונתקע בלולאות. הוא קיצץ אותו למבנה הפרויקט, פקודות בנייה ובדיקה ו־4 או 5 כללים ש־Claude באמת שובר. כל תת־משימה מתחילה ב־<code>/clear</code>, ואחרי כל עריכה רצים בדיקות או linter. לדבריו זה כלי אחר. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yf7t3s/cutting_my_claudemd_down_to_25_lines_and_using/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> “linter ו־hooks אוכפים כללים הרבה יותר טוב מ־CLAUDE.md”. מגיב גילה ש־MEMORY.md טוען רק 200 שורות או 25KB, ואצלו 288 מתוך 397 זכרונות לא נטענו, בלי אזהרה. אחר: hook שלו לא עלה 91 פעמים בשקט, אז כדאי לראות כל כלל תופס בפועל. ואפשר לפצל כללים ל־<code>.claude/rules/*.md</code> עם נתיבים, כדי שייטענו רק כשצריך.</p>"
+    },
+    {
+      "key": "rd:1yboov2",
+      "section": "reddit",
+      "title": "למה סוכני קוד לא מוחקים את הקוד הישן?",
+      "url": "https://www.reddit.com/r/ChatGPTCoding/comments/1yboov2/why_is_it_so_hard_to_get_coding_agents_to_delete/",
+      "meta": "r/ChatGPTCoding · 12 הצבעות, 37 תגובות",
+      "body": "<p>הכותב ביקש להחליף מגבלה קבועה של מספר סוכנים בבדיקה לפי קצב צריכת המכסה. הסוכנים בנו את הבדיקה החדשה, אבל השאירו את המגבלות הישנות בקובץ הגדרות, בברירות מחדל ובארבעה סקריפטים. ההצעה שלהם לתיקון: עוד סוכן ניקוי ועוד בדיקה. הוא מחק חמש שורות. <a href=\"https://www.reddit.com/r/ChatGPTCoding/comments/1yboov2/why_is_it_so_hard_to_get_coding_agents_to_delete/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הסוכנים אובססיביים לתאימות לאחור, גם כשההוראות אומרות לא. מה עוזר: להפוך את המחיקה למשימה נפרדת. קודם grep לכל ההפניות למנגנון הישן, אחר כך מחיקה, ורק אז הוספת החדש. כך גם יוצא diff נקי לבדיקה.</p>"
+    },
+    {
+      "key": "rd:1yfcc51",
+      "section": "reddit",
+      "title": "איך עוצרים סוכן שמנסה שוב ושוב את אותו כלי שנכשל",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1yfcc51/how_do_you_stop_an_agent_from_retrying_the_same/",
+      "meta": "r/AI_Agents · 8 הצבעות, 28 תגובות",
+      "body": "<p>הבעיה: קריאה לכלי נכשלת, הסוכן משנה קצת את הפרמטר ומנסה שוב, וכך עד שנגמר ההקשר. מגבלת ניסיונות רק דוחה את הסוף. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1yfcc51/how_do_you_stop_an_agent_from_retrying_the_same/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> לספור כשלונות לפי סוג השגיאה, לא לפי הניסיון. אותה שגיאה פעמיים, עוצרים. שגיאה חדשה היא מידע חדש. שגיאות רשת כמו 429 ו־503 לא מגיעות למודל בכלל, רק ניסיון חוזר בקוד. להוציא את הכלי מהרשימה אחרי שנכשל. ולתת לסוכן דרך לגיטימית לסיים, למשל כלי <code>report_blocker</code> שמפרט מה נכשל, מה נוסה ומה צריך. עוד טיפ: הודעת שגיאה שאומרת מה לשנות מונעת את רוב הלולאות. אזהרה: כשכתיבה, כמו שליחה או חיוב, נגמרת ב־timeout, היא אולי כן עברה, ואסור לנסות שוב בעיוורון.</p>"
+    },
+    {
+      "key": "hn:50797973",
+      "section": "hn",
+      "title": "“האם ללמוד זה בזבוז זמן?”",
+      "url": "https://news.ycombinator.com/item?id=50797973",
+      "meta": "Ask HN · 615 נקודות, 530 תגובות",
+      "body": "<p>הכותב בנה במשך 3 שנים, כ־3,100 שעות, אפליקציה למעקב זמן. הוא למד אזורי זמן, סנכרון בלי רשת, IndexedDB ומצב משותף בין לשוניות. ב־Reddit מישהו אמר שיעתיק אותה עם AI ב־25 דקות, וחזר אחרי 5 עם העתק. ההעתק היה שבור מאוד, אבל זה ערער אותו: האם לידע הזה יש ערך, אם בעוד כמה שנים AI יבנה אפליקציות שלמות בניסיון אחד?</p>\n<p><b>מהדיון:</b> התובנה: התוצר של העבודה הוא אתה, כי התהליך משנה את מי שעושה אותו. מגיב שבנה משחק 3 שנים וראה מודל עושה טוב יותר ב־5 דקות הגיע לאותה מסקנה. מנגד: אין צורך יותר לדחוס ידע לראש, עדיף להיות כללי שיודע לעבוד עם AI. התשובה לזה: מפתח מנוסה עם אותם כלים עדיין יוציא תוכנה טובה יותר ומהר יותר.</p>\n<p class=\"links\"><a href=\"https://news.ycombinator.com/item?id=50797973\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50802246",
+      "section": "hn",
+      "title": "‏Frostbyte: ניהול משימות ש־Claude Code קורא וכותב",
+      "url": "https://getfrostbyte.dev/",
+      "image": "https://getfrostbyte.dev/images/marketing/promo-project-tracker.jpg",
+      "meta": "Show HN · 30 נקודות, 22 תגובות",
+      "body": "<p>מפתח בן 22 מאדלייד בנה במשך שנה מעקב פרויקטים, במקום קובצי markdown בריפו. בתחילת סשן הסוכן קורא דרך MCP את המשימה הפעילה, הגרסה הפעילה וההחלטות שתיעד, ומעדכן אותן תוך כדי. יש תוספים ל־Claude Code, ל־Codex ול־Cursor. לדבריו Frostbyte לא רואה את הקוד. בחינם: פרויקט אחד ו־250 משימות. בתשלום: 19 או 39 דולר בחודש. זה שירות סגור, לא קוד פתוח.</p>\n<p><b>מהדיון:</b> שאלות מעשיות: האם זה עובד עם מנויים או רק עם תמחור API. מנגד: “פרסומת נחמדה, אבל כל אחד יכול לבנות כזה לעצמו עכשיו”. ואחר: זה יותר תחליף ל־Jira מאשר ל־Linear.</p>\n<p class=\"links\"><a href=\"https://getfrostbyte.dev/\">לאתר</a><a href=\"https://news.ycombinator.com/item?id=50802246\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50799160",
+      "section": "hn",
+      "title": "כתובת מתה של Microsoft על חולצה ב־3 דולר",
+      "url": "https://defyallchallenges.com/",
+      "image": "https://defyallchallenges.com/og.jpg",
+      "meta": "Show HN · 317 נקודות, 69 תגובות",
+      "body": "<p>ב־2007 Microsoft הדפיסה את defyallchallenges.com על חולצות של קמפיין ל־Visual Studio. הדומיין פג. מישהו מצא חולצה כזו בחנות יד שנייה, הקליד את הכתובת, לא היה כלום, ורשם את הדומיין. עכשיו יש שם אתר גלילה אינטראקטיבי עם הסיפור.</p>\n<p><b>מהדיון:</b> השיעור: כתובת שמודפסת על מוצר פיזי יכולה לעבור לכל אחד. מגיב בדק את scroogled.com, קמפיין ישן אחר של Microsoft, והיא עדיין בידיה. אחר רושם דומיינים מתוך תוכנות זדוניות, כמו שרתי השליטה של Stuxnet, ומפעיל עליהם מלכודות. כמעט אין ביקורת, רק שבחים לגלילה.</p>\n<p class=\"links\"><a href=\"https://defyallchallenges.com/\">לאתר</a><a href=\"https://news.ycombinator.com/item?id=50799160\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50793627",
+      "section": "hn",
+      "title": "‏LoRa לבקתה בהרים בלי אינטרנט",
+      "url": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/",
+      "image": "https://www.jakobmaier.at/blob/media/esp32-lora/IMG_5834.webp",
+      "meta": "jakobmaier.at · 542 נקודות, 179 תגובות",
+      "body": "<p>לבקתה של המשפחה באלפים האוסטריים אין אינטרנט, רק חשמל סולארי. הבית של ההורים במרחק 3 ק״מ, וסקריפט Python עם מודל גובה אישר שיש קו ראייה. החומרה: מודול LoRa ב־868MHz ו־ESP32-C3 זעיר. החיישנים ישלחו ב־ESP-NOW לבקתה, משם ב־LoRa לבית, ומשם ב־Wi-Fi ל־MQTT ולוח בקרה. הבדיקה עבדה מיד, גם בעננים ובלי אנטנות חיצוניות. החיישנים עוד לא נבנו.</p>\n<p><b>מהדיון:</b> מגיב ליד מינכן רואה שההודעות שלו מגיעות לשערים של The Things Network בלב האלפים, כי בבקתות יש הרבה כאלה. אחר ממליץ על לוויינים של Lacuna Space שמדברים עם LoRa, בכמה מאות דולר לשנה. מנגד: LoRa איטי מאוד, ומסכי OLED זולים נשחקים אם הם דולקים כל הזמן.</p>\n<p class=\"links\"><a href=\"https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50793627\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50796259",
+      "section": "hn",
+      "title": "הקונגרס בודק חברות לאימות זהות אחרי דליפה של 153 מיליון רישיונות",
+      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+      "meta": "Krebs on Security · 198 נקודות, 75 תגובות",
+      "body": "<p>חברי קונגרס משתי המפלגות שלחו מכתב ל־IDScan.net, ‏Clear, ‏Intellicheck, ‏ID.me ו־Persona ושאלו איך הן שומרות ומשתפות מידע. בפריצה ל־IDScan.net נחשפו סריקות של יותר מ־153 מיליון רישיונות נהיגה מארה״ב וקנדה. החברה הודתה שמישהו היה בענן שלה מאפריל עד ספטמבר 2026. ברירת המחדל אצלה היא לשמור כל סריקה, ובמסלול הבסיסי אי אפשר לשנות את זה. לפי סקר של 26 ספקים, 10 לא מפרסמים כמה זמן הם שומרים תמונות של תעודות. הסריקות כוללות תמונות אינפרא־אדום ואולטרה־סגול, שיכולות לעזור לזייף רישיונות.</p>\n<p><b>מהדיון:</b> התובנה: שהמדינה תספק API שמאמת תעודה בלי לגלות איזה אתר שואל, וכך לא נוצר עוד עותק. מנגד: הבעיה היא עצם הדרישה לאימות זהות. <b>למה זה נוגע לך:</b> מי שבונה תהליך אימות צריך להתייחס לסריקה כקלט זמני להחלטה של כן או לא, ולא לשמור אותה.</p>\n<p class=\"links\"><a href=\"https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50796259\">לדיון</a></p>"
+    }
+  ],
+  "time": "10:00"
+}
