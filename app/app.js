@@ -11,6 +11,7 @@ const SAVED_KINDS = [
 ]
 const FIT_SCORE = 3
 const READ_KEY = 'trend-digest:read'
+const editionLabel = (row) => (row.time ? `${hebrewDate(row.date)}, מהדורת ${row.time}` : hebrewDate(row.date))
 
 const describe = (error) => {
   if (error instanceof ValidationError) return error.issues.map((issue) => issue.message).join(', ')
@@ -152,7 +153,7 @@ export function start(page, client) {
       className: 'btn',
       text: 'קישור',
       onclick: async () => {
-        const url = `${location.origin}${location.pathname}#/day/${item.day}/${encodeURIComponent(item.key)}`
+        const url = `${location.origin}${location.pathname}#/day/${item.edition ?? item.day}/${encodeURIComponent(item.key)}`
         try {
           await navigator.clipboard.writeText(url)
           show('הקישור הועתק')
@@ -288,16 +289,16 @@ export function start(page, client) {
     const day = current
     if (!day) return
     const w = weights()
-    $('#day-date').textContent = hebrewDate(day.date)
+    $('#day-date').textContent = editionLabel(day)
     $('#day-date').setAttribute('datetime', day.date)
     $('#day-title').textContent = day.title
     const items = day.items.map((item, index) => {
-      const full = { ...item, day: day.date, index }
+      const full = { ...item, day: day.date, edition: day.id, index }
       return full
     })
     $('#brief').replaceChildren(...items.filter((item) => item.section === 'brief').map((item) => h('li', {}, h('b', { text: item.title }), safeHtml(page, item.body ?? ''))))
 
-    const at = editions.findIndex((edition) => edition.date === day.date)
+    const at = editions.findIndex((edition) => edition.id === day.id)
     $('#prev-day').disabled = at <= 0
     $('#next-day').disabled = at === -1 || at >= editions.length - 1
 
@@ -325,7 +326,7 @@ export function start(page, client) {
     $('#foryou-wrap').hidden = fits.length === 0
     $('#foryou').replaceChildren(
       ...fits.map(([item]) =>
-        h('a', { href: `#/day/${day.date}/${encodeURIComponent(item.key)}` }, h('b', { text: item.title }), h('small', { text: `${SECTION_NAMES[item.section]}. ${topicsOf(item).slice(0, 3).join(', ')}` })),
+        h('a', { href: `#/day/${day.id}/${encodeURIComponent(item.key)}` }, h('b', { text: item.title }), h('small', { text: `${SECTION_NAMES[item.section]}. ${topicsOf(item).slice(0, 3).join(', ')}` })),
       ),
     )
 
@@ -364,14 +365,17 @@ export function start(page, client) {
     return node
   }
 
-  const openDay = async (date) => {
+  // A plain date opens that day's latest edition.
+  const resolveEdition = (ref) => editions.find((edition) => edition.id === ref)?.id ?? editions.filter((edition) => edition.date === ref).at(-1)?.id ?? ref
+  const openDay = async (ref) => {
+    const date = resolveEdition(ref)
     if (!days.has(date)) {
       show('טוען…', true)
       const row = await db.days.get(date)
       show('')
       if (!row) {
         $('#day-title').textContent = 'אין סיכום ליום הזה'
-        $('#day-date').textContent = hebrewDate(date)
+        $('#day-date').textContent = hebrewDate(date.slice(0, 10))
         $('#brief').replaceChildren()
         $('#day-sections').replaceChildren()
         $('#foryou-wrap').hidden = true
@@ -419,7 +423,7 @@ export function start(page, client) {
     const list = [...editions].reverse().filter((edition) => !query || edition.headline.toLowerCase().includes(query))
     $('#archive-list').replaceChildren(
       ...(list.length
-        ? list.map((edition) => h('li', {}, h('div', { className: 'line' }, h('h3', {}, h('a', { href: `#/day/${edition.date}`, text: hebrewDate(edition.date) })), h('span', { className: 'meta', text: `${edition.count} פריטים` })), h('p', { className: 'meta', text: edition.headline })))
+        ? list.map((edition) => h('li', {}, h('div', { className: 'line' }, h('h3', {}, h('a', { href: `#/day/${edition.id}`, text: editionLabel(edition) })), h('span', { className: 'meta', text: `${edition.count} פריטים` })), h('p', { className: 'meta', text: edition.headline })))
         : [h('li', { className: 'empty', text: 'לא נמצא.' })]),
     )
   }
@@ -507,7 +511,7 @@ export function start(page, client) {
     for (const tab of page.querySelectorAll('#tabs a')) if (tab.dataset.tab === name) tab.setAttribute('aria-current', 'page')
     try {
       if (name === 'day') {
-        const target = /^\d{4}-\d{2}-\d{2}$/.test(date ?? '') ? date : editions.at(-1)?.date
+        const target = /^\d{4}-\d{2}-\d{2}(-\d{4})?$/.test(date ?? '') ? date : editions.at(-1)?.id
         focusKey = key ? decodeURIComponent(key) : null
         if (target) await openDay(target)
         else {
@@ -519,7 +523,7 @@ export function start(page, client) {
       if (name === 'saved') renderSaved()
       if (name === 'archive') renderArchive()
       if (name === 'topics') {
-        if (editions.length && days.size === 0) await openDay(editions.at(-1).date)
+        if (editions.length && days.size === 0) await openDay(editions.at(-1).id)
         renderTopics()
       }
     } catch (error) {
@@ -530,9 +534,9 @@ export function start(page, client) {
 
   // Day tools
   const step = (by) => {
-    const at = editions.findIndex((edition) => edition.date === current?.date)
+    const at = editions.findIndex((edition) => edition.id === current?.id)
     const next = editions[at + by]
-    if (next) location.hash = `#/day/${next.date}`
+    if (next) location.hash = `#/day/${next.id}`
   }
   $('#prev-day').addEventListener('click', () => step(-1))
   $('#next-day').addEventListener('click', () => step(1))
@@ -551,7 +555,7 @@ export function start(page, client) {
     try {
       const fresh = await safeList(db.editions)
       if (fresh.length !== editions.length) {
-        editions = fresh.sort((a, b) => a.date.localeCompare(b.date))
+        editions = fresh.sort((a, b) => a.id.localeCompare(b.id))
         show('יש סיכום חדש')
         if (!$('#view-archive').hidden) renderArchive()
       }
@@ -583,7 +587,7 @@ export function start(page, client) {
     show('טוען…', true)
     try {
       const [editionRows, , topicRows, requestRows] = await Promise.all([safeList(db.editions), loadMarks(), safeList(db.topics), safeList(db.requests)])
-      editions = editionRows.sort((a, b) => a.date.localeCompare(b.date))
+      editions = editionRows.sort((a, b) => a.id.localeCompare(b.id))
       topics = topicRows
       requests = requestRows
       show('')

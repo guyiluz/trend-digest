@@ -62,12 +62,16 @@ let message = []
 try {
   for (const page of pages) {
     const day = htmlToDay(readFileSync(page, 'utf8'))
-    writeRow('days', day.date, day)
+    // A file named YYYY-MM-DD-HHMM.html is one edition of several that day.
+    const stamp = page.match(/(\d{4}-\d{2}-\d{2})-(\d{2})(\d{2})\.html$/)
+    const id = stamp && stamp[1] === day.date ? `${day.date}-${stamp[2]}${stamp[3]}` : day.date
+    if (stamp && stamp[1] === day.date) day.time = `${stamp[2]}:${stamp[3]}`
+    writeRow('days', id, day)
     const briefs = day.items.filter((item) => item.section === 'brief').map((item) => item.title)
     const headline = (briefs.join('. ') || day.title).slice(0, 300)
-    writeRow('editions', day.date, { date: day.date, headline, count: day.items.filter((item) => item.section !== 'brief').length })
-    message.push(day.date)
-    console.log(`${day.date}: ${day.items.length} items`)
+    writeRow('editions', id, { date: day.date, ...(day.time ? { time: day.time } : {}), headline, count: day.items.filter((item) => item.section !== 'brief').length })
+    message.push(id)
+    console.log(`${id}: ${day.items.length} items`)
   }
   for (const id of close) {
     const path = join(tree, 'data', 'requests', `${id}.json`)

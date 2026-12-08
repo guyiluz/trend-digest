@@ -2,6 +2,7 @@ import { collection, defineConfig, z } from './repostack.js'
 
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'must be a date like 2026-12-07')
 const key = z.string().min(1).max(200)
+const time = z.string().regex(/^\d{2}:\d{2}$/, 'must be a time like 10:00')
 const section = z.enum(['brief', 'card', 'mention', 'news', 'reddit', 'hn', 'alert'])
 
 const item = z.object({
@@ -21,17 +22,18 @@ const item = z.object({
 
 export default defineConfig({
   collections: {
-    // One row per morning digest. The row id is the date.
+    // One row per digest run. The row id is the date, or date-HHMM when a day has several editions.
     days: collection(
       z.object({
         date,
+        time: time.optional(),
         title: z.string().max(200),
         sections: z.array(z.object({ section, heading: z.string().max(200), intro: z.string().max(2000) })).max(12),
         items: z.array(item).max(150),
       }),
     ),
     // A small row per day, so the archive loads without every day's items.
-    editions: collection(z.object({ date, headline: z.string().max(300), count: z.number().int().min(0) })),
+    editions: collection(z.object({ date, time: time.optional(), headline: z.string().max(300), count: z.number().int().min(0) })),
     // The reader's marks on one item: liked, to try, tried with a note, hidden.
     marks: collection(
       z.object({
