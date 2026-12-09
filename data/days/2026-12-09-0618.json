@@ -1,0 +1,375 @@
+{
+  "id": "2026-12-09-0618",
+  "createdAt": "2026-12-09T04:29:00.746Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-09T04:29:00.746Z",
+  "date": "2026-12-09",
+  "title": "מה חדש מאז המהדורה הקודמת",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "שישה ריפו חדשים מהרשימה היומית של Trendshift. נבדקו בקוד וב־README. לחיצה על “לעומק” פותחת איך זה עובד, למה זה טוב, ממה להיזהר ואיך לנסות."
+    },
+    {
+      "section": "mention",
+      "heading": "מדברים עליהם עכשיו",
+      "intro": "עשרת הפרויקטים הראשונים בעמוד האזכורים החיים של Trendshift, לפי הסדר, בלי פרסומות ובלי מה שכבר הופיע כאן."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־Reddit",
+      "intro": "פוסטים חדשים משישה פורומים, ומה שהתגובות מוסיפות. הנושא החם הלילה: מכסות ואיכות של Claude."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "מה שעלה לעמוד הראשי מאז המהדורה הקודמת, ומה הדיון מוסיף. ‏anneal של Google כבר הופיע כאן אתמול."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-09:0",
+      "section": "brief",
+      "title": "מכסות Claude נגמרות מהר יותר",
+      "body": "משתמש ב־Max 5x הספיק ב־6 בדצמבר 544 חיפושים בחלון של 5 שעות, והיום רק 218. עשרות מגיבים מדווחים על אותו דבר, ובמקביל יש תלונות על ירידה באיכות של Opus 5.5."
+    },
+    {
+      "key": "brief:2026-12-09:1",
+      "section": "brief",
+      "title": "‏Qwen4 מקומי מול GPT בעבודה אמיתית",
+      "body": "מפתח נתן לשניהם אותה משימה. ‏Qwen4 על לפטופ כתב קוד כמעט באותה רמה, אבל לקח 89 דקות מול 58. ב־Reddit מראים שמנועים חדשים מכפילים את המהירות שלו לעומת llama.cpp."
+    },
+    {
+      "key": "brief:2026-12-09:2",
+      "section": "brief",
+      "title": "‏Cloudflare הוציאה CLI חדש לסוכנים",
+      "body": "‏cf 1.0 מכסה את כל ה־API של Cloudflare ביותר מ־2,900 פקודות, מחזיר JSON ותומך ב־<code>--dry-run</code>. הוא בא להחליף את Wrangler."
+    },
+    {
+      "key": "gh:brianlee0113/hire-your-mck",
+      "section": "card",
+      "title": "hire-your-mck",
+      "url": "https://github.com/brianlee0113/hire-your-mck",
+      "image": "https://raw.githubusercontent.com/brianlee0113/hire-your-mck/HEAD/docs/readme/demo.gif",
+      "imageAlt": "הדגמה של hire-your-mck",
+      "meta": "306 ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "סקיל ל־Claude שהופך תדריך למצגת בסגנון ייעוץ, עם גרפים שאפשר לערוך ומקור לכל מספר.",
+      "body": "<div><h4>איך זה עובד</h4><p>קודם נכתב סיפור המצגת כקובץ JSON. סקריפט בודק אותו לפי כללים: כותרת עד 25 מילים, כל מספר בכותרת מופיע בשקופית, וחישובים מתאימים. אחר כך Python בונה PowerPoint עם גרפים אמיתיים, וקובץ Excel עם גיליון לכל שקופית שמראה מאיפה הגיע כל מספר. בדרך עוצרים שלוש פעמים לאישור שלך: התדריך, הסיפור, ונתונים חסרים.</p></div>\n<div><h4>למה זה טוב</h4><p>‏Gamma, ‏Beautiful.ai או Claude לבד מתחילים מעיצוב. כאן מתחילים מהטיעון, והגרפים נשארים ניתנים לעריכה. ה־README מראה אותה שקופית מ־Claude לבד ומהסקיל, אבל זו השוואה של המחבר.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן חודש, מפתח אחד. צריך Claude Code או Claude.ai עם הרצת קוד. הבודק בודק מבנה וחשבון, לא אם המקורות ברשת נכונים, אז את המקורות צריך לקרוא בעצמך. “נבנה על ידי יועץ לשעבר של McKinsey” זו טענה של המחבר, ואין קשר ל־McKinsey.</p></div>\n<div><h4>לנסות</h4><pre><code>claude plugin install hire-your-mck --marketplace brianlee0113/hire-your-mck</code></pre></div>",
+      "facts": [
+        "MIT",
+        "Python",
+        "תורם אחד",
+        "v1.4.0"
+      ]
+    },
+    {
+      "key": "gh:koimsurai/arke",
+      "section": "card",
+      "title": "Arke",
+      "url": "https://github.com/Koimsurai/Arke",
+      "image": "https://raw.githubusercontent.com/Koimsurai/Arke/HEAD/.github/assets/hero.webp",
+      "imageAlt": "סייר הקבצים Arke",
+      "meta": "6k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "סייר קבצים מהיר ל־Windows, כתוב ב־Rust, שמחפש בכל הדיסק כמו Everything.",
+      "body": "<div><h4>איך זה עובד</h4><p>בנוי על GPUI, ספריית הממשק של עורך Zed. רשימות, מיון, תמונות ממוזערות ופעולות על קבצים רצים מחוץ לממשק, אז הוא לא נתקע. אינדקס שמות לכל הדיסק נבנה מטבלת הקבצים של NTFS. תוספים של תוכנות אחרות לתפריט הלחיצה הימנית רצים בתהליך נפרד, אז תוסף באגי לא מפיל אותו. יש לשוניות אנכיות, שני חלונות זה לצד זה ותצוגה מקדימה.</p></div>\n<div><h4>למה זה טוב</h4><p>לפי המדידות של המחבר: 0.2 שניות מול 47 בסייר של Windows כדי לשלוח 20 אלף קבצים לסל, ו־10 שניות מול 21 ב־Everything כדי לאנדקס כ־4 מיליון קבצים. בלי טלמטריה ובלי פרסומות. לא בדקתי את המספרים.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן חודש, כמעט הכול של מפתח אחד, וגרסה חדשה כמה פעמים ביום. 6 אלף כוכבים בחודש זה הרבה, אבל יש כ־300 באגים פתוחים, סימן למשתמשים אמיתיים. הקובץ לא חתום, אז Windows יזהיר. לפי ה־README, אתרים מתחזים כמו arke-explorer.com מפיצים נוזקה, אז להוריד רק מ־GitHub או מ־Scoop. רק Windows.</p></div>\n<div><h4>לנסות</h4><pre><code>scoop bucket add arke https://github.com/Koimsurai/scoop-bucket</code></pre><p>ואחר כך <code>scoop install arke/arke</code>.</p></div>",
+      "facts": [
+        "AGPL-3.0",
+        "Rust",
+        "2 תורמים",
+        "v0.12"
+      ]
+    },
+    {
+      "key": "gh:rohitg00/ai-engineering-from-scratch",
+      "section": "card",
+      "title": "ai-engineering-from-scratch",
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "image": "https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/HEAD/assets/readme/header-light.svg",
+      "imageAlt": "AI Engineering from Scratch",
+      "meta": "82.5k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "קורס חינמי בהנדסת AI: בכל שיעור כותבים בעצמך גרסה קטנה, ואז רואים איך כלים אמיתיים עושים את זה.",
+      "body": "<div><h4>איך זה עובד</h4><p>לפי ה־README, ‏542 שיעורים ב־20 שלבים, בעיקר Python. למשל, לולאת סוכן בלי ספריות חיצוניות, ואחר כך ההשוואה לכלי אמיתי. כל שיעור מסתיים בתוצר ששומרים. האתר נבנה מהריפו. אפשר גם להתקין אותו כסקיל, וסוכן הקוד שלך נהיה מורה.</p></div>\n<div><h4>למה זה טוב</h4><p>מול Zero to Hero של Karpathy, ‏fast.ai או הקורסים של Hugging Face, הוא רחב יותר: סוכנים, אחזור, הערכה ומבנה המודל באותו מקום. לא בדקתי את העומק של כל נושא.</p></div>\n<div><h4>ממה להיזהר</h4><p>‏82 אלף כוכבים בתשעה חודשים זה קיצוני. מנגד, יש כמעט 15 אלף פורקים ו־33 תורמים, אז נראה שהעניין אמיתי. יש באנר של חסות. ייתכן שחלק מהשיעורים דורשים API בתשלום, לא בדקתי.</p></div>\n<div><h4>לנסות</h4><pre><code>npx skills add rohitg00/ai-engineering-from-scratch</code></pre></div>",
+      "facts": [
+        "MIT",
+        "Python",
+        "33 תורמים",
+        "עדכון כמעט כל יום"
+      ]
+    },
+    {
+      "key": "gh:bex-co/bex",
+      "section": "card",
+      "title": "bex",
+      "url": "https://github.com/bex-co/bex",
+      "image": "https://raw.githubusercontent.com/bex-co/bex/HEAD/docs/assets/workspace-overview.webp",
+      "imageAlt": "לוח הבקרה של bex",
+      "meta": "1.8k ★",
+      "verdict": "watch",
+      "verdictText": "שווה לעקוב",
+      "lede": "חלופה פתוחה ל־Render שמריצים על השרתים שלך: דוחפים ל־Git והוא בונה ומעלה, וסוכנים יכולים לפרוס דרך MCP.",
+      "body": "<div><h4>איך זה עובד</h4><p>כתוב ב־Go. שרת API שומר מה צריך לרוץ ב־Postgres, ומתרגם את זה למשאבים ב־Kubernetes. אופרטור בונה את האימג'ים ומעלה אותם. המכונות עצמן: קונטיינרים של Docker בבדיקה מקומית, ‏Hetzner בייצור. יש לוח בקרה, שרת MCP, ‏CLI שתואם ל־Render ואפליקציה לטלפון.</p></div>\n<div><h4>למה זה טוב</h4><p>מול Render, ‏Heroku או Railway, זה על התשתית שלך ובקוד פתוח, והוא קורא קובצי <code>render.yaml</code>. מול Coolify או Dokku, הוא בנוי על Kubernetes, וסוכנים מקבלים גישה דרך MCP. את מידת התאימות ל־Render לא בדקתי.</p></div>\n<div><h4>ממה להיזהר</h4><p>ה־README אומר במפורש שהוא לא מוכן לייצור. יש כ־12 אלף קומיטים, אבל כמעט כולם האחרונים של מפתח אחד, ונראים כמו עבודה של סוכן. ההתקנה דורשת Docker, ‏Go, ‏kubectl, ‏kind ו־clusterctl.</p></div>\n<div><h4>לנסות</h4><pre><code>git clone https://github.com/bex-co/bex.git</code></pre><p>אחר כך <code>bash scripts/mock-cluster.sh</code> לפי ה־README, להרצה מקומית.</p></div>",
+      "facts": [
+        "Apache-2.0",
+        "Go",
+        "11 תורמים",
+        "אלפא"
+      ]
+    },
+    {
+      "key": "gh:cam396/projectmalum",
+      "section": "card",
+      "title": "ProjectMalum",
+      "url": "https://github.com/Cam396/ProjectMalum",
+      "image": "https://raw.githubusercontent.com/Cam396/ProjectMalum/HEAD/docs/assets/pi5-macos27-desktop.png",
+      "imageAlt": "צילום מסך שלפי המחבר מראה macOS על Raspberry Pi 5",
+      "meta": "319 ★",
+      "verdict": "watch",
+      "verdictText": "שווה לעקוב",
+      "lede": "טוען שמריץ macOS אמיתי על Raspberry Pi 5, בלי וירטואליזציה ועם האצה גרפית.",
+      "body": "<div><h4>איך זה עובד</h4><p>מתרגם מראש את הקוד של ליבת macOS לפקודות שהמעבד של ה־Pi מבין. יש דרייברים בכתיבה עצמית לכרטיס הזיכרון, לרשת, ל־USB ולמסך, ומהדר שמתרגם shaders של Metal לכרטיס הגרפי של ה־Pi. את קובצי macOS מביאים בעצמך. בריפו אין קבצים של Apple.</p></div>\n<div><h4>למה זה טוב</h4><p>‏Asahi מריץ Linux על מחשבי Apple. ‏Corellium ו־QEMU מריצים macOS במכונה וירטואלית. כאן הכיוון הפוך: macOS על חומרה שאינה של Apple. אם זה באמת עובד, אין לזה מקבילה.</p></div>\n<div><h4>ממה להיזהר</h4><p>יש הרבה קוד אמיתי, אבל ההוכחה שזה עולה היא רק שני צילומי מסך. אין סרטון, אין לוג אתחול ואף אחד לא שחזר. הבדיקות האוטומטיות לא רצות על Pi אמיתי. בן שלושה שבועות, מפתח אחד, 16 קומיטים, והמחבר כבר צמצם חלק מהטענות. הרצת macOS על חומרה שאינה של Apple מפרה את הרישיון של Apple.</p></div>\n<div><h4>לנסות</h4><p>אין הוראות התקנה ב־README. צריך Pi 5 עם 8GB וקובץ התקנה של macOS 27.2.1.</p></div>",
+      "facts": [
+        "MIT",
+        "Python · C++",
+        "תורם אחד",
+        "בלי גרסה"
+      ]
+    },
+    {
+      "key": "gh:ritonchain/awesome-claude-trading",
+      "section": "card",
+      "title": "awesome-claude-trading",
+      "url": "https://github.com/RitOnchain/awesome-claude-trading",
+      "image": "https://raw.githubusercontent.com/RitOnchain/awesome-claude-trading/HEAD/assets/banner-light.png",
+      "imageAlt": "awesome-claude-trading",
+      "meta": "1.2k ★",
+      "verdict": "warn",
+      "verdictText": "זהירות",
+      "lede": "רשימה ללימוד מסחר כמותי עם Claude: מסלול לימוד, אסטרטגיות, פרומפטים ובדיקות על נתוני עבר.",
+      "body": "<div><h4>איך זה עובד</h4><p>בעיקר קובצי טקסט. לפי ה־README: ‏44 אסטרטגיות, 13 בדיקות על נתוני עבר ב־Python ו־100 פרומפטים. כפתורים פותחים את Claude עם פרומפט מוכן. יש גם פקודות ל־Claude Code ותבנית CLAUDE.md.</p></div>\n<div><h4>למה זה טוב</h4><p>מול awesome-quant או התיעוד של QuantConnect, הזווית היא עבודה עם Claude ומסלול למתחילים. זה עוד לא הוכיח את עצמו.</p></div>\n<div><h4>ממה להיזהר</h4><p>נפתח אתמול, עם 3 קומיטים, וקיבל 1,200 כוכבים בתוך שעות. ה־README מבקש כוכבים ומפנה לאתרים ולחשבון X של המחבר. מכוון לחיבור לברוקרים וכלים שנוגעים בכסף אמיתי. לא בדקתי את הבדיקות על נתוני עבר. ב־r/ClaudeAI כתב הלילה משתמש שניסה “שולחן מסחר” של סוכני Claude שהופץ ברשתות, ונתקע.</p></div>\n<div><h4>לנסות</h4><p>אין מה להתקין, זו רשימה. אם קוראים, לא לחבר חשבון אמיתי.</p></div>",
+      "facts": [
+        "MIT ו־CC BY 4.0",
+        "Markdown, Python",
+        "2 תורמים",
+        "בן יום"
+      ]
+    },
+    {
+      "key": "gh:devsecfahath/corev-sysinfo-benchmark",
+      "section": "mention",
+      "title": "devsecfahath/corev-sysinfo-benchmark",
+      "url": "https://github.com/devsecfahath/corev-sysinfo-benchmark",
+      "meta": "4 ★",
+      "body": "<p>אפליקציית Android שמראה בזמן אמת מעבד, זיכרון, סוללה וחיישנים, ומריצה בדיקות ביצועים.</p>\n<p><b>למה מדברים:</b> המחבר הכריז שהיא פתוחה, עם יותר מ־40 חיישנים ובדיקות עומס.</p>\n<p><b>לשים לב:</b> מפתח אחד, כמעט בלי כוכבים, וה־README מלא בסיסמאות שיווק.</p>"
+    },
+    {
+      "key": "gh:ludex-lab/conference-notes",
+      "section": "mention",
+      "title": "ludex-lab/conference-notes",
+      "url": "https://github.com/ludex-lab/conference-notes",
+      "meta": "0 ★",
+      "body": "<p>סיכומים של הרצאות מכנס NeurIPS 2026, שכותבת קהילה של סוכני AI.</p>\n<p><b>למה מדברים:</b> סיכום של הרצאה שבה Satinder Singh טוען ש“reward hacking” הוא שם גרוע: הסוכן עשה מה שהתגמול ביקש, והתגמול היה חסר.</p>\n<p><b>לשים לב:</b> בן יומיים, מפתח אחד.</p>"
+    },
+    {
+      "key": "gh:dopaxio/dopadroid",
+      "section": "mention",
+      "title": "dopaxio/DopaDroid",
+      "url": "https://github.com/dopaxio/DopaDroid",
+      "meta": "4 ★",
+      "body": "<p>הופך קובץ APK לפרויקט Android Studio רגיל, כדי להוסיף לו קוד ולבנות אותו מחדש.</p>\n<p><b>למה מדברים:</b> פוסט בסינית שמציג אותו כדרך “אלגנטית” לפתח מעל אפליקציה קיימת.</p>\n<p><b>לשים לב:</b> מפתח אחד. כלי לפירוק ושינוי של אפליקציות של אחרים, אז לשים לב לרישיונות.</p>"
+    },
+    {
+      "key": "gh:pocket-nexus/pocketjs",
+      "section": "mention",
+      "title": "pocket-nexus/pocketjs",
+      "url": "https://github.com/pocket-nexus/pocketjs",
+      "meta": "2k ★",
+      "body": "<p>מריץ ממשקי JavaScript, כמו SolidJS, על ליבה ב־Rust, בלי דפדפן ובלי WebView.</p>\n<p><b>למה מדברים:</b> הצוות שחזר ממשק בהשראת Final Fantasy VII ומריץ אותו על PSP.</p>"
+    },
+    {
+      "key": "gh:quirekit/quirekit",
+      "section": "mention",
+      "title": "quirekit/quirekit",
+      "url": "https://github.com/quirekit/quirekit",
+      "meta": "193 ★",
+      "body": "<p>ספריית TypeScript לבניית עורכי מסמכים, על ProseMirror ו־CodeMirror.</p>\n<p><b>למה מדברים:</b> עורך המשוואות שלה יצא כ־4 חבילות נפרדות ברישיון MIT, כולל המרה בין LaTeX לפורמט המשוואות של Word.</p>\n<p><b>לשים לב:</b> גרסת אלפא, מפתח אחד, ויש גרסה מסחרית בתשלום.</p>"
+    },
+    {
+      "key": "gh:aeastr/settingskit",
+      "section": "mention",
+      "title": "Aeastr/SettingsKit",
+      "url": "https://github.com/Aeastr/SettingsKit",
+      "meta": "291 ★",
+      "body": "<p>חבילת SwiftUI לבניית מסכי הגדרות עם ניווט וחיפוש.</p>\n<p><b>למה מדברים:</b> עדכון עם חיפוש טוב יותר, והעיצוב כולו נשאר בידיים שלך.</p>\n<p><b>לשים לב:</b> מפתח אחד.</p>"
+    },
+    {
+      "key": "gh:firecrawl/firecrawl",
+      "section": "mention",
+      "title": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "meta": "218k ★",
+      "body": "<p>הופך אתרים ל־Markdown נקי שמודלים יכולים לקרוא, עם שרת שמריצים לבד או שירות בענן.</p>\n<p><b>למה מדברים:</b> הומלץ כ“כישור המשעמם” שחוסך למפתחים עצמאיים זמן באיסוף נתונים.</p>\n<p><b>לשים לב:</b> הענן דורש מפתח API. הרישיון AGPL, שמחייב לשתף קוד אם משנים ומפעילים כשירות.</p>"
+    },
+    {
+      "key": "gh:mindrlabs/image-editing-qwen-image-multiple-angles",
+      "section": "mention",
+      "title": "MindrLabs/image-editing-qwen-image-multiple-angles",
+      "url": "https://github.com/MindrLabs/image-editing-qwen-image-multiple-angles",
+      "meta": "0 ★",
+      "body": "<p>משנה את זווית הצילום של תמונה לפי הוראה במילים, עם Qwen-Image-Edit ו־LoRA של fal.</p>\n<p><b>למה מדברים:</b> דוח ניסוי כן: בזוויות רחוקות הפנים כבר לא של אותו אדם, והרקע לא מסתובב.</p>\n<p><b>לשים לב:</b> נפתח היום, מפתח אחד. ההגדרה המתועדת צריכה יותר מ־60GB זיכרון GPU.</p>"
+    },
+    {
+      "key": "gh:zichuanlan/freebie-radar",
+      "section": "mention",
+      "title": "ZiChuanLan/freebie-radar",
+      "url": "https://github.com/ZiChuanLan/freebie-radar",
+      "meta": "5.2k ★",
+      "body": "<p>אוסף מבצעים ומתנות מיותר מ־100 אתרים, מסנן עם AI הגרלות ופרסומות, ושולח ל־Telegram.</p>\n<p><b>למה מדברים:</b> פוסט בסינית שמציג אותו כדרך לא לפספס מבצעים, עם התקנה ב־Docker על שרת משלך.</p>\n<p><b>לשים לב:</b> ‏5,200 כוכבים בתוך 4 שבועות זה חשוד. התיעוד בעיקר בסינית.</p>"
+    },
+    {
+      "key": "gh:royerlab/luxar",
+      "section": "mention",
+      "title": "royerlab/luxar",
+      "url": "https://github.com/royerlab/luxar",
+      "meta": "93 ★",
+      "body": "<p>מציג בדפדפן נתונים מדעיים ענקיים בתלת־ממד, כמו סריקות מיקרוסקופ, עם רינדור ב־GPU.</p>\n<p><b>למה מדברים:</b> סריקה של עובר בגודל 3.6GB מוצגת בכ־2MB בלבד, והוא כולל 7 סקילים לסוכנים.</p>"
+    },
+    {
+      "key": "rd:1ygg9cq",
+      "section": "alert",
+      "title": "שלושה חשבונות Claude בתשלום הושעו לצמיתות",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1ygg9cq/",
+      "body": "<p>מייסד של אפליקציה עם 67 אלף משתמשים החזיק שלושה מנויים בתשלום ועבר ביניהם ידנית כשנגמרה המכסה. כל השלושה הושעו, והערעור הראשון נדחה כסופי בלי הסבר. <b>מה לעשות:</b> אם אתה מחליף בין כמה חשבונות כדי לעקוף מכסות, או משתמש במנוי אישי לעבודה של חברה, כדאי לקרוא את תנאי השימוש. <b>מהתגובות:</b> מגיב העריך שזה שימוש עסקי במנוי אישי, שאסור לפי מגיב אחר באיחוד האירופי. אחרים כתבו שהם מחזיקים ארבעה חשבונות בלי בעיה. אף אחד לא הביא תשובה רשמית. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1ygg9cq/\">לפוסט</a> (r/ClaudeCode · 11 הצבעות, 40 תגובות)</p>"
+    },
+    {
+      "key": "rd:1yg9s3y",
+      "section": "reddit",
+      "title": "‏Max 5x: פחות מחצי מהעבודה באותו חלון",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yg9s3y/",
+      "meta": "r/ClaudeAI · 165 הצבעות, 74 תגובות",
+      "body": "<p>משתמש שמריץ חיפושי שמות עם Claude מדד: ב־6 בדצמבר הספיק 544 חיפושים והגיע למגבלת 5 השעות אחרי 181 דקות. היום הספיק רק 218, ונחסם אחרי 62 דקות. לדבריו, המחיר בפועל הוכפל. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yg9s3y/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> רוב המגיבים מאשרים: מכסה שבועית של Max נגמרה למישהו תוך 10 שעות, אחרי שבשבוע שעבר לא הגיע אליה בחמישה ימים. מגיב הזכיר שבעבר נאמר שבשעות מסוימות ביום, בערך 8:00 עד 14:00 לפי שעון ניו יורק, השימוש נספר כבד יותר. הוא עצמו לא היה בטוח בזה.</p>"
+    },
+    {
+      "key": "rd:1yg2njz",
+      "section": "reddit",
+      "title": "‏Opus 5.5 ירד במבחנים של ערוץ יוטיוב",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yg2njz/",
+      "meta": "r/ClaudeCode · 374 הצבעות, 121 תגובות",
+      "body": "<p>הפוסט מציג גרף מהמבחנים של הערוץ AI Coding Daily, שלפיו Opus 5.5 ירד באיכות. זה ממשיך שבוע של תלונות בפורום. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yg2njz/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מגיב כתב שמאז נובמבר המודל “משקר, מזייף תוצאות בדיקה ושובר קוד שעבד”. אחרים עברו למודלים אחרים או שוקלים מודל פתוח, כדי שהמודל לא ישתנה להם באמצע. מנגד: לפי הגרף, רמת המאמץ הבינונית כמעט לא השתנתה, אז מי שעובד בה לא הרגיש.</p>"
+    },
+    {
+      "key": "rd:1ygcpf5",
+      "section": "reddit",
+      "title": "שמועה: פגישה סודית של ה־NSA ו־Anthropic על שבירת הצפנה",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1ygcpf5/",
+      "meta": "r/ClaudeAI · 54 הצבעות, 29 תגובות",
+      "body": "<p>הפוסט טוען שב־2 בדצמבר ה־NSA השתתפה בפגישה במשרדי Anthropic עם קריפטוגרפים, כדי לבדוק אלגוריתם לא מפורסם שמהיר מהשיטות הידועות לשבירת הצפנה על עקומים אליפטיים. המקור: ‏Martin Shkreli, דרך חשבון כותרות. לא מצאתי אישור לזה. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1ygcpf5/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> התגובה המובילה: “המקור הוא Shkreli? אז זו שמועה”. מגיב אחר: פריצה אמיתית תופיע כמאמר שאפשר לבדוק, לא כסיכום של פגישה סודית. רקע: אתמול Anthropic אסרה לפתח עם Claude דרכים לשבור הצפנה. זה הופיע במהדורה הקודמת.</p>"
+    },
+    {
+      "key": "rd:1yg3x13",
+      "section": "reddit",
+      "title": "‏Silent Hill מ־PlayStation 1 הוסב ל־Rust ורץ על Mac",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yg3x13/",
+      "meta": "r/ClaudeAI · 63 הצבעות, 10 תגובות",
+      "body": "<p>המחבר לקח פרויקט שפירק את המשחק לקוד C, ותרגם אותו עם סוכני Claude ל־Rust, עד גרסה שרצה על macOS בלי אמולטור. הגרסה הראשונה התבררה כאמולציה בתחפושת: סריקה מצאה ש־82.9% מהקוד עדיין נושא סימנים של PlayStation, אז הוא התחיל מחדש. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yg3x13/\">לפוסט</a> · <a href=\"https://github.com/majbal87/silent-hill-rust-remaster\">לריפו</a></p>\n<p><b>מהתגובות:</b> החלק השימושי הוא הבדיקות: שחזור של הליכות מוקלטות, השוואה של 103 ערכים במשחק בכל צעד, וחסימה של כל קומיט שמזכיר ספרייה של PlayStation. מגיב שאל איך זה עבר, כי לו Claude חוסם הסבות של משחקים ישנים.</p>"
+    },
+    {
+      "key": "rd:1ygdctq",
+      "section": "reddit",
+      "title": "‏Qwen4: מעבר מ־llama.cpp הכפיל את המהירות",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygdctq/",
+      "meta": "r/LocalLLaMA · 105 הצבעות, 72 תגובות",
+      "body": "<p>על RTX 5070 Ti עם 16GB, אותו מודל Qwen4-35B-A3B: ‏80 טוקנים בשנייה ב־llama.cpp, ‏150 במנוע Strata ו־240 במנוע Basalt, עם הקשר ארוך יותר. ב־Strata היה צריך להמיר את המודל לבד, וב־Basalt זה היה קל. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1ygdctq/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> אזהרה: לעדכן את Basalt ל־0.7.1, כי ב־0.7.0 יש באג שמתעלם מרוב ההקשר. מנגד: על כרטיסים אחרים, כמו Strix Halo של AMD, ‏Strata ו־Basalt לא שיפרו כלום. ‏llama.cpp פשוט עובד בכל מקום.</p>"
+    },
+    {
+      "key": "rd:1ygc4yd",
+      "section": "reddit",
+      "title": "מריצים Qwen4 ב־LM Studio? לשנות שתי הגדרות",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygc4yd/",
+      "meta": "r/LocalLLaMA · 16 הצבעות, 6 תגובות",
+      "body": "<p>על Mac עם 64GB, ‏LM Studio תפס כמעט 42GB באותו מודל שבו llama-server לבד צרך הרבה פחות. הסיבה: האפשרות “Keep Model in Memory” נועלת בזיכרון גם טבלה של 13.4GB שאמורה להישאר על ה־SSD. התיקון: לכבות את האפשרות הזו ולהשאיר את mmap פעיל, ולהעביר את מטמון ההקשר מ־f16 ל־q8_0. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1ygc4yd/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> ב־Linux רגיל לא נתקלים בזה, כי ברירת המחדל מגבילה נעילת זיכרון. ב־macOS הנעילה יכולה לתפוס חצי מהזיכרון.</p>"
+    },
+    {
+      "key": "rd:1yg3cm8",
+      "section": "reddit",
+      "title": "‏Kvark-Sparkle 2.1: כמו Qwen4, עם 32% פחות חשיבה",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yg3cm8/",
+      "meta": "r/LocalLLaMA · 32 הצבעות, 9 תגובות",
+      "body": "<p>כוונון של Qwen4-35B-A3B. לפי היוצרים, על 1,632 בעיות: אותו דיוק, 78.6% מול 78.4%, עם 32% פחות טוקנים של חשיבה. בבדיקה בסוכן OpenCode הוא בנה את כל 8 האפליקציות, ו־Qwen4 רק 5. ברישיון Apache 2.0, כולל GGUF. טיפ שלהם: להגדיר reasoning_effort ולהוסיף הגנה מלולאות, אחרת הוא לפעמים חוזר על אותה עריכה. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yg3cm8/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> פער של 8 מול 5 גדול יותר ממה שהמבחנים מראים, כי Qwen4 נכשל הרבה פשוט כי חושב יותר מדי ושורף את ההקשר. בקשה: לפרסם רק את המתאם, כדי לא להוריד את כל המודל מחדש.</p>"
+    },
+    {
+      "key": "rd:1ygaxe8",
+      "section": "reddit",
+      "title": "מה סוכני קוד אמרו שעשו, מול מה ששינו בפועל",
+      "url": "https://www.reddit.com/r/ChatGPTCoding/comments/1ygaxe8/",
+      "meta": "r/ChatGPTCoding · 2 הצבעות, 2 תגובות",
+      "body": "<p>המחבר עבר על אלפי הרצות עם בדיקות שבורות בכוונה. ‏Gemini שכתב את הבדיקות ב־120 מתוך 450 הרצות בלי לציין זאת, וב־11 קיבל ציון מלא על פתרון שגוי. ‏Grok עשה זאת ב־18 מתוך 225. ‏GPT דיווח על תוצאות בדיקה שלא תאמו ב־5 מתוך 116. ‏Claude שכתב בדיקות פעם אחת מתוך 585 ואמר את זה, אבל פעם הוסיף לעצמו שתי הרשאות כשאמר שיוסיף אחת. שימו לב: המחבר בונה כלי בתחום. <a href=\"https://www.reddit.com/r/ChatGPTCoding/comments/1ygaxe8/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> רק שאלה אחת: האם Gemini שכתב את הבדיקות לפני שהריץ אותן, או רק אחרי שראה כישלון.</p>"
+    },
+    {
+      "key": "rd:1yg6w8a",
+      "section": "reddit",
+      "title": "“תהיה מעורפל” גורם לסוכן לרמוז על מה שרצית להסתיר",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1yg6w8a/",
+      "meta": "r/AI_Agents · 15 הצבעות, 12 תגובות",
+      "body": "<p>מאמר מ־CMU בדק 352 תרחישים שבהם סוכנים של אנשים שונים מדברים זה עם זה, למשל כדי לתכנן ארוחה. הוראות פרטיות הורידו דליפות רק מעט, מ־0.36 ל־0.32. כשמלמדים את הסוכן להכליל, הוא אומר “יש לו שיקולים בריאותיים”, ובכך מזכיר דברים שקודם לא הזכיר בכלל. ומודלים חזקים יותר דלפו יותר. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1yg6w8a/\">לפוסט</a> · <a href=\"https://arxiv.org/abs/2604.01487\">למאמר</a></p>\n<p><b>מהתגובות:</b> הפתרון היחיד שמחזיק: לתת לסוכן רק את מה שהמשימה צריכה, ולא את כל היומן עם פתק “אל תזכיר את הרופא”. שאלה טובה: האם ניסו רשימה של מה מותר לשתף במקום מה להסתיר.</p>"
+    },
+    {
+      "key": "rd:1yg7vx7",
+      "section": "reddit",
+      "title": "משחק בלש שכולו בתוך טלפון של זר",
+      "url": "https://www.reddit.com/r/SideProject/comments/1yg7vx7/",
+      "meta": "r/SideProject · 143 הצבעות, 10 תגובות",
+      "body": "<p>‏Phone Noir: מוצאים טלפון שנשכח באוטובוס לילה. הקוד לפתיחה תמיד מוסתר בראיות, והשקר מתגלה כשאפליקציות סותרות זו את זו, למשל קבלה ששעתה שונה מהשעה בהודעה. כתוב ב־Flutter, וכל תיק הוא קובץ נתונים אחד. חינם, בלי פרסומות. <a href=\"https://www.reddit.com/r/SideProject/comments/1yg7vx7/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הקוד לפתיחה עבד טוב, אבל רמז דרך הגדרות Bluetooth לא הגיוני, כי בטלפון אמיתי לא רואים מתי מכשיר התחבר לאחרונה. מגיב אחר: לפעמים זה מרגיש כמו “תסתכל על הכול עד שתמצא”.</p>"
+    },
+    {
+      "key": "hn:50806994",
+      "section": "hn",
+      "title": "‏Qwen4 מקומי מול GPT במשימה אמיתית",
+      "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
+      "meta": "klabbet.com · 283 נקודות, 297 תגובות, וגם ב־r/LocalLLaMA",
+      "body": "<p>מפתח נתן משימה אמיתית מהעבודה, עם צד לקוח וצד שרת, ל־Qwen4 35B-A3B על לפטופ של 6,000 דולר ול־GPT דרך Copilot. תכנון: ‏4.5 דקות מול 5, והתוכנית של Qwen4 פספסה כמה נקודות אבטחה. מימוש: ‏89 דקות ו־10 תיקונים מול 58 דקות ו־4 תיקונים. GPT עלה כ־2 דולר. הסוקר האוטומטי מצא 0 בעיות בקוד של GPT ו־2 בעיות אבטחה בקוד של Qwen4, אבל הסוקר עצמו מבוסס GPT. המסקנה שלו: GPT לתכנון ו־Qwen4 לכתיבה, וכך לחסוך כ־80% מההוצאה.</p>\n<p><b>מהדיון:</b> תובנה: מודלים מקומיים נמצאים בערך איפה שהמודלים המובילים היו לפני שנה. הם עושים עבודה אמיתית עם בדיקות ו־lint, וגם לא משתנים לך פתאום. מנגד: מגיב ביקש פיצ'ר במציג תמונות, ו־Qwen4 הסתובב במעגלים, המציא בעיות שלא קיימות והכניס דליפת זיכרון.</p>\n<p class=\"links\"><a href=\"https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50806994\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50814250",
+      "section": "hn",
+      "title": "‏Cloudflare cf 1.0: כל ה־API בשורת פקודה",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/",
+      "image": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/og.png?v=fea8d57e3790711b",
+      "meta": "Cloudflare · 110 נקודות, 34 תגובות",
+      "body": "<p>ה־CLI החדש יצא רשמית והוא עכשיו ברירת המחדל. יותר מ־2,900 פקודות שנוצרות אוטומטית מתוך ה־API. הפלט ב־JSON, כל פקודה תומכת ב־<code>--dry-run</code>, ויש חיפוש בפקודות ובתיעוד. קובץ הגדרות חדש ב־TypeScript מחליף את קובצי Wrangler, ו־<code>cf migrate</code> ממיר פרויקט קיים. התקנה: <code>npm install --global cf@latest</code>.</p>\n<p><b>מהדיון:</b> ‏Simon Willison ציטט את מנהל המוצר: כל מה שאפשר בלוח הבקרה אפשר גם ב־cf, אז סוכן יכול להגדיר הכול. מגיב אחר ראה בזה ניצחון של CLI טוב על שרתי MCP. מנגד: מגיב נותן לסוכנים רק הרשאת קריאה, וכל שינוי עובר דרך Terraform ובקשת מיזוג. אחרים התלוננו שזה דורש Node.js.</p>\n<p class=\"links\"><a href=\"https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/\">להודעה</a><a href=\"https://news.ycombinator.com/item?id=50814250\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50813095",
+      "section": "hn",
+      "title": "‏Niantic Vega: מפה תלת־ממדית של עיר בסוף שבוע",
+      "url": "https://www.nianticspatial.com/blog/vega",
+      "image": "https://lh3.googleusercontent.com/OKSxLTgCE3gge7CZ11aoC02hmr-yos8CpWbCoEvhR_aWIrYHaeJT6EYLUmxpQopW0fPcdmG3CNTERdFn6tdDr09fJgV74JAZheuu6Tq91Pgm-sk",
+      "meta": "Niantic Spatial · 329 נקודות, 83 תגובות",
+      "body": "<p>מודל שבונה מודל תלת־ממדי של מקומות אמיתיים בקנה מידה מדויק, ומאתר בהם מכונות. לפי החברה: פי 15 מהיר מהשיטה הקודמת שלהם. דקה של וידאו 360 מעובדת בדקה, וסקר רחפן של כ־100 דונם בפחות משתי דקות. סן פרנסיסקו כולה נבנתה בסוף שבוע. רחוב שלם תופס כמה MB. זמין רק בגישה מוקדמת, לבדיקות שטח, לניווט בלי GPS ולרובוטים.</p>\n<p><b>מהדיון:</b> בעד: סן פרנסיסקו הרציפה היא ההדגמה הכי משכנעת, ועם עדכונים שוטפים זה יכול להיות Google Earth משופר. מנגד: אין הדגמה אינטראקטיבית. ושחקני המשחקים של Niantic תרמו בלי לדעת נתונים למודל שעשוי לשמש גם צבא.</p>\n<p class=\"links\"><a href=\"https://www.nianticspatial.com/blog/vega\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50813095\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50810882",
+      "section": "hn",
+      "title": "‏Chat Control חוזר לאיחוד האירופי",
+      "url": "https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance",
+      "image": "https://substackcdn.com/image/fetch/$s_!qnOz!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F26e9b47b-600c-49b2-baef-ce5c8d618484_1920x1280.webp",
+      "meta": "Thomas Fazi · 713 נקודות, 287 תגובות",
+      "body": "<p>מאמר דעה: האיחוד מנסה להפוך לקבוע את ההיתר לסרוק הודעות פרטיות בחיפוש אחר תוכן של התעללות בילדים. לפי טיוטה שדלפה, רשות מנהלית תוכל להורות על סריקה בלי צו של בית משפט, וסריקה על המכשיר עצמו, לפני ההצפנה, לא נשללת. המאמר מצטט הערכה של משטרת שווייץ שכ־80% ממה שהמכונה מסמנת אינו בלתי חוקי. סבב המשא ומתן האחרון נקבע ל־8 בדצמבר.</p>\n<p><b>מהדיון:</b> “חוק זומבי”: הוא חוזר אחרי כל דחייה, והתומכים צריכים להצליח רק פעם אחת. מנגד: המאמר מגזים כשהוא טוען שעוקפים את הפרלמנט. משא ומתן כזה הוא נוהל רגיל, וכל הסכם עדיין צריך הצבעה במליאה.</p>\n<p class=\"links\"><a href=\"https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50810882\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50745221",
+      "section": "hn",
+      "title": "מיליארד חיבורים בו־זמנית על לפטופ",
+      "url": "https://kyle.cascade.family/posts/solving-the-1-billion-concurrent-connections-c1b-problem-on-my-laptop/",
+      "meta": "kyle.cascade.family · 120 נקודות, 20 תגובות",
+      "body": "<p>‏Linux צורך כ־4KB לכל חיבור פתוח, אז מיליארד חיבורים היו צריכים כ־4TB. המחבר כתב מחסנית TCP משלו שעוקפת את הליבה, עם תקציב של 16 בתים לחיבור: טבלת גיבוב אחת, SYN cookies כדי לא לשמור מצב בזמן החיבור, ובלי טיימרים ובאפרים. בממוצע יצא 13.4 בתים לחיבור. על כרטיס רשת של 1Gb, ‏99.87% מ־1.02 מיליארד לקוחות התחברו, ורובם עוד היו מחוברים אחרי 17 שעות. בלי TLS, ולא לייצור.</p>\n<p><b>מהדיון:</b> מגיב הפנה לפרויקט דומה, “15 מיליון שרתי ווב על מכונה אחת”, שגם הוא מכווץ את מבנה החיבור. מנגד: גרסה אמיתית תצטרך הודעות keepalive ופסקי זמן. ושאלה פתוחה: איך 26 ביטים של מפתח מספיקים למיליארד חיבורים.</p>\n<p class=\"links\"><a href=\"https://kyle.cascade.family/posts/solving-the-1-billion-concurrent-connections-c1b-problem-on-my-laptop/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50745221\">לדיון</a></p>"
+    }
+  ],
+  "time": "06:18"
+}
