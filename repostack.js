@@ -4046,8 +4046,10 @@ var coerce = {
 var NEVER = INVALID;
 
 // src/core/contract.ts
+var CREATE_RULES = ["write", "maintain", "admin"];
+var CHANGE_RULES = ["write", "creator", "maintain", "admin"];
 var DATA_ROOT = "data";
-var CODES = /* @__PURE__ */ new Set(["forge", "head_mismatch", "auth", "validation", "conflict"]);
+var CODES = /* @__PURE__ */ new Set(["forge", "head_mismatch", "auth", "validation", "conflict", "permission"]);
 var codeOf = (value) => {
   if (!(value instanceof Error)) return null;
   const { code } = value;
@@ -4107,6 +4109,18 @@ var ConflictError = class extends RepoStackError {
     this.current = current;
   }
 };
+var PermissionError = class extends RepoStackError {
+  static code = "permission";
+  collection;
+  id;
+  action;
+  constructor(collection2, id, action, message) {
+    super("permission", message);
+    this.collection = collection2;
+    this.id = id;
+    this.action = action;
+  }
+};
 
 // src/schema/paths.ts
 var COLLECTION_NAME = /^[a-z][a-z0-9-]*$/;
@@ -4149,14 +4163,31 @@ var parseRowPath = (path) => {
 
 // src/schema/define.ts
 var RESERVED_KEYS = ["id", "createdAt", "createdBy", "updatedAt"];
-var collection = (schema) => {
+var ALLOWED_RULES = {
+  create: CREATE_RULES,
+  update: CHANGE_RULES,
+  delete: CHANGE_RULES
+};
+var collection = (schema, rules) => {
   const strict = schema.strict();
-  return { schema: strict };
+  return { schema: strict, ...rules === void 0 ? {} : { rules } };
 };
 var reservedKeysIn = (def) => {
   if (!(def.schema instanceof ZodObject)) return [];
   const declared = Object.keys(def.schema.shape);
   return RESERVED_KEYS.filter((key) => declared.includes(key));
+};
+var ruleProblems = (rules) => {
+  if (rules === void 0) return [];
+  if (typeof rules !== "object" || rules === null || Array.isArray(rules)) {
+    return [`rules must be an object like { create: 'maintain', update: 'creator' }, got ${JSON.stringify(rules)}`];
+  }
+  return Object.entries(rules).flatMap(([action, rule]) => {
+    const allowed = ALLOWED_RULES[action];
+    if (allowed === void 0) return [`unknown rule ${JSON.stringify(action)}, use create, update or delete`];
+    if (typeof rule === "string" && allowed.includes(rule)) return [];
+    return [`rule ${action} must be one of ${allowed.join(", ")}, got ${JSON.stringify(rule)}`];
+  });
 };
 var defineConfig = (config) => {
   const issues = [];
@@ -4171,6 +4202,7 @@ var defineConfig = (config) => {
     for (const key of reservedKeysIn(def)) {
       issues.push({ path, message: `schema must not declare the reserved key "${key}"` });
     }
+    for (const message of ruleProblems(def.rules)) issues.push({ path, message });
   }
   if (issues.length > 0) throw new ValidationError(issues);
   return config;
@@ -4255,8 +4287,43 @@ var parseRow = (def, path, text) => {
   return { ...parsed.data, ...meta };
 };
 
+// src/schema/rules.ts
+var RANK = { read: 0, triage: 1, write: 2, maintain: 3, admin: 4 };
+var WHO = {
+  write: "someone with write access",
+  maintain: "a maintainer",
+  admin: "an admin"
+};
+var createdByOf = (text) => {
+  if (text === void 0) return null;
+  try {
+    const document2 = JSON.parse(text);
+    if (typeof document2 !== "object" || document2 === null || !("createdBy" in document2)) return null;
+    return typeof document2.createdBy === "string" ? document2.createdBy : null;
+  } catch {
+    return null;
+  }
+};
+var ruleOf = (def, action) => def.rules?.[action] ?? "write";
+var allows = (rule, actor, createdBy) => {
+  if (rule !== "creator") return RANK[actor.role] >= RANK[rule];
+  return RANK[actor.role] >= RANK.maintain || createdBy?.toLowerCase() === actor.login.toLowerCase();
+};
+var whoMay = (rule, createdBy) => {
+  if (rule !== "creator") return WHO[rule];
+  return createdBy === null ? "the row's creator or a maintainer" : `the row's creator (${JSON.stringify(createdBy)}) or a maintainer`;
+};
+var whatOf = ({ action, collection: collection2, id }) => {
+  if (action === "create") return `add rows to ${collection2}`;
+  return `${action === "update" ? "change" : "delete"} ${collection2}/${id}`;
+};
+var refusal = (def, check, actor) => {
+  const rule = ruleOf(def, check.action);
+  if (allows(rule, actor, check.createdBy)) return null;
+  return `only ${whoMay(rule, check.createdBy)} can ${whatOf(check)}; "${actor.login}" has the ${actor.role} role`;
+};
+
 // src/auth/auth.ts
-var TOKEN_KEY = "repostack.token";
 var REDACTED = "[token]";
 function withoutToken(error, token) {
   if (error instanceof AuthError) {
@@ -4268,7 +4335,7 @@ function withoutToken(error, token) {
   }
   return new ForgeError(message.split(token).join(REDACTED));
 }
-function createAuth({ storage, connect }) {
+function createAuth({ session: tab, device, key, connect }) {
   const listeners = /* @__PURE__ */ new Set();
   let session = null;
   const publish = (next) => {
@@ -4276,6 +4343,10 @@ function createAuth({ storage, connect }) {
     for (const listener of listeners) {
       listener(next);
     }
+  };
+  const forget = () => {
+    tab.removeItem(key);
+    device.removeItem(key);
   };
   const verify = async (token) => {
     try {
@@ -4287,15 +4358,17 @@ function createAuth({ storage, connect }) {
     }
   };
   return {
-    async signIn(pasted) {
+    async signIn(pasted, { remember = false } = {}) {
       const token = pasted.trim();
       const verified = await verify(token);
-      storage.setItem(TOKEN_KEY, token);
+      tab.setItem(key, token);
+      if (remember) device.setItem(key, token);
+      else device.removeItem(key);
       publish(verified);
       return verified.identity;
     },
     async restore() {
-      const token = storage.getItem(TOKEN_KEY);
+      const token = tab.getItem(key) ?? device.getItem(key);
       if (token === null) {
         return null;
       }
@@ -4305,14 +4378,14 @@ function createAuth({ storage, connect }) {
         return verified.identity;
       } catch (error) {
         if (error instanceof AuthError) {
-          storage.removeItem(TOKEN_KEY);
+          forget();
           return null;
         }
         throw error;
       }
     },
     signOut() {
-      storage.removeItem(TOKEN_KEY);
+      forget();
       if (session !== null) {
         publish(null);
       }
@@ -4388,14 +4461,20 @@ var store = (op, working, row) => {
   working.set(op.path, text);
   return stored;
 };
-var apply = (ops, contents, login, now) => {
+var permit = (op, actor, createdBy) => {
+  const refused = refusal(op.def, { collection: op.collection, id: op.id, action: op.action, createdBy }, actor);
+  if (refused !== null) throw new PermissionError(op.collection, op.id, op.action, refused);
+};
+var apply = (ops, contents, actor, now) => {
   const working = new Map(contents);
   const rows = ops.map((op) => {
     if (op.action === "create") {
-      return store(op, working, { ...op.fields, id: op.id, createdAt: now, createdBy: login, updatedAt: now });
+      permit(op, actor, null);
+      return store(op, working, { ...op.fields, id: op.id, createdAt: now, createdBy: actor.login, updatedAt: now });
     }
     const current = working.get(op.path) ?? null;
     if (current === null) throw new ConflictError(op.collection, op.id, null);
+    permit(op, actor, createdByOf(current));
     if (op.action === "delete") {
       working.set(op.path, null);
       return null;
@@ -4423,6 +4502,14 @@ var createDb = (config, forge) => {
     );
   }
   const listeners = /* @__PURE__ */ new Set();
+  let signedIn;
+  const whoami = () => {
+    signedIn ??= forge.whoami().catch((error) => {
+      signedIn = void 0;
+      throw error;
+    });
+    return signedIn;
+  };
   const readRows = async (paths, knownHead) => {
     if (paths.length === 0) return { head: knownHead ?? await forge.head(), contents: /* @__PURE__ */ new Map() };
     const snapshots = await Promise.all(paths.map((path) => forge.readFile(path)));
@@ -4433,7 +4520,7 @@ var createDb = (config, forge) => {
   };
   const write = async (ops, message) => {
     const now = (/* @__PURE__ */ new Date()).toISOString();
-    const { login } = await forge.whoami();
+    const actor = await whoami();
     const readPaths = [...new Set(ops.filter((op) => op.action !== "create").map((op) => op.path))];
     const owners = new Map(ops.map((op) => [op.path, op]));
     let firstRead;
@@ -4447,7 +4534,7 @@ var createDb = (config, forge) => {
           if (owner === void 0 || content === firstRead.get(path)) continue;
           throw new ConflictError(owner.collection, owner.id, content === null ? null : parseRow(owner.def, path, content));
         }
-        const { rows, changes } = apply(ops, contents, login, now);
+        const { rows, changes } = apply(ops, contents, actor, now);
         await forge.commit({ expectedHead: head, message, changes });
         for (const collection2 of new Set(ops.map((op) => op.collection))) {
           for (const listener of listeners) listener(collection2);
@@ -4498,7 +4585,8 @@ var createDb = (config, forge) => {
       update: (id, patch) => single("update", id, patch),
       delete: async (id) => {
         await single("delete", id, {});
-      }
+      },
+      can: async (action, row) => refusal(def, { collection: name, id: "", action, createdBy: row?.createdBy ?? null }, await whoami()) === null
     };
   };
   const defs = Object.entries(config.collections).map(([name, def]) => [name, def]);
@@ -4589,12 +4677,16 @@ async function errorMessage(response) {
     return "";
   }
 }
-function createGitHubForge(options) {
-  const { owner, repo, branch, token } = options;
-  const apiUrl = (options.apiUrl ?? "https://api.github.com").replace(/\/+$/, "");
-  const nameWithOwner = `${owner}/${repo}`;
-  const branchVariables = { owner, repo, ref: `refs/heads/${branch}` };
-  const send = async (path, init, accept) => {
+var PERMISSION_ROLES = [
+  ["admin", "admin"],
+  ["maintain", "maintain"],
+  ["push", "write"],
+  ["triage", "triage"]
+];
+var apiRoot = (apiUrl) => (apiUrl ?? "https://api.github.com").replace(/\/+$/, "");
+var notVisible = (nameWithOwner) => `repository ${nameWithOwner} was not found or the token has no access to it; check the name and the token's repository access`;
+function createSend(apiUrl, token, nameWithOwner) {
+  return async (path, init, accept, notFound) => {
     let response;
     try {
       response = await fetch(`${apiUrl}${path}`, {
@@ -4609,6 +4701,9 @@ function createGitHubForge(options) {
     }
     if (response.status === 401) {
       throw new AuthError("GitHub rejected the token; sign in again");
+    }
+    if (response.status === 404 && notFound !== void 0) {
+      throw new ForgeError(notFound);
     }
     const message = await errorMessage(response);
     const rateLimited = response.status === 429 || response.status === 403 && (response.headers.get("x-ratelimit-remaining") === "0" || response.headers.has("retry-after") || /rate limit/i.test(message));
@@ -4627,6 +4722,13 @@ function createGitHubForge(options) {
       `GitHub request to ${apiUrl} failed (HTTP ${response.status}${message ? `: ${message}` : ""}); check apiUrl`
     );
   };
+}
+function createGitHubForge(options) {
+  const { owner, repo, branch, token } = options;
+  const apiUrl = apiRoot(options.apiUrl);
+  const nameWithOwner = `${owner}/${repo}`;
+  const branchVariables = { owner, repo, ref: `refs/heads/${branch}` };
+  const send = createSend(apiUrl, token, nameWithOwner);
   const requestFailure = (errors) => {
     const reason = errors?.map((error) => error.message).join("; ") || "no data was returned";
     return new ForgeError(
@@ -4648,9 +4750,7 @@ function createGitHubForge(options) {
   const readBranch = async (query, variables) => {
     const body = await graphql(query, { ...branchVariables, ...variables });
     if (body.errors?.some((error) => error.type === "NOT_FOUND")) {
-      throw new ForgeError(
-        `repository ${nameWithOwner} was not found or the token has no access to it; check the name and the token's repository access`
-      );
+      throw new ForgeError(notVisible(nameWithOwner));
     }
     if (body.errors?.length || !body.data?.repository) {
       throw requestFailure(body.errors);
@@ -4722,13 +4822,18 @@ function createGitHubForge(options) {
     }
     throw requestFailure(body.errors);
   };
+  const repositoryRole = async () => {
+    const response = await send(`/repos/${owner}/${repo}`, { method: "GET" }, "application/vnd.github+json", notVisible(nameWithOwner));
+    const { permissions } = await response.json();
+    return PERMISSION_ROLES.find(([key]) => permissions?.[key] === true)?.[1] ?? "read";
+  };
   const whoami = async () => {
     const body = await graphql(VIEWER_QUERY, {});
     const viewer = body.data?.viewer;
     if (!viewer) {
       throw requestFailure(body.errors);
     }
-    return { login: viewer.login, name: viewer.name, avatarUrl: viewer.avatarUrl };
+    return { login: viewer.login, name: viewer.name, avatarUrl: viewer.avatarUrl, role: options.role ?? await repositoryRole() };
   };
   return { head, readDir, readFile, commit, whoami };
 }
@@ -4775,6 +4880,7 @@ function messageOf(error) {
 // src/client/client.ts
 var SITE_FILE = "repostack-site.json";
 var DATA_BRANCH = "data";
+var TOKEN_KEY = "repostack.token";
 var alwaysSignedIn = {
   getItem: () => "dev",
   setItem: () => {
@@ -4791,7 +4897,12 @@ var loadSite = async () => {
   return await response.json();
 };
 var tokenAuth = (connect, github) => ({
-  auth: createAuth({ storage: sessionStorage, connect }),
+  auth: createAuth({
+    session: sessionStorage,
+    device: localStorage,
+    key: github ? `${TOKEN_KEY}:${github.owner}/${github.repo}` : TOKEN_KEY,
+    connect
+  }),
   mode: "github",
   github
 });
@@ -4800,7 +4911,7 @@ var authFor = async ({ github, connect }) => {
   const site = github ? { mode: "github", ...github } : await loadSite();
   if (site.mode === "dev") {
     const forge = createHttpForge({ baseUrl: new URL(document.baseURI).origin });
-    return { auth: createAuth({ storage: alwaysSignedIn, connect: () => forge }), mode: "dev", github: null };
+    return { auth: createAuth({ session: alwaysSignedIn, device: alwaysSignedIn, key: TOKEN_KEY, connect: () => forge }), mode: "dev", github: null };
   }
   const { owner, repo, branch = DATA_BRANCH } = site;
   return tokenAuth(connect ?? ((token) => createGitHubForge({ owner, repo, branch, token })), { owner, repo, branch });
@@ -4862,7 +4973,8 @@ function createMemoryStore(options = {}) {
       const signedIn = {
         login: identity.login,
         name: identity.name ?? null,
-        avatarUrl: identity.avatarUrl ?? null
+        avatarUrl: identity.avatarUrl ?? null,
+        role: identity.role ?? "write"
       };
       return {
         head: async () => currentHead(),
@@ -4883,6 +4995,7 @@ export {
   ConflictError,
   ForgeError,
   HeadMismatchError,
+  PermissionError,
   RepoStackError,
   ValidationError,
   collection,
