@@ -36,7 +36,7 @@ Rules in both modes:
   remove them with `git rm` when step 10 says so.
 - Never make a repo public unless the person said so in words.
 - Keep a list of every command that changed something on the machine or
-  on GitHub. Step 19 prints it.
+  on GitHub. Step 20 prints it.
 - Run commands in `bash` or `zsh`. On Windows use Git Bash, which comes
   with Git for Windows; `winget` runs in PowerShell.
 - When `sudo` asks for a password, tell the person to type it in the
@@ -241,7 +241,7 @@ Ask these, in one message:
    creating one: a free organization does not give a private site
    either.
 4. "Who should be able to use it, and can they change data or only look?"
-   GitHub usernames or a team name. The answer can wait until step 18.
+   GitHub usernames or a team name. The answer can wait until step 19.
 
 Add a question only when the app needs it:
 
@@ -267,9 +267,14 @@ are decided.
 
 ### 8. Create the repo from the template [ask in guided]
 
-Go to the folder where the project should live (not inside another git
-repo). Use `--public` instead of `--private` only if the person chose
-public in step 7.
+If you are already inside a copy of the template (`repostack.mjs` and
+`app/repostack.js` exist, and `git remote get-url origin` prints the
+person's repo), the person made it with GitHub's "Use this template"
+button: skip Run and do Check.
+
+Otherwise go to the folder where the project should live (not inside
+another git repo). Use `--public` instead of `--private` only if the
+person chose public in step 7.
 
 Run:
 
@@ -341,8 +346,11 @@ when the app has a role. From the person's answer in step 7, edit:
   `collection "notes" is not defined in the config`.
 - `AGENTS.md`: rewrite its "Files" section, which still describes the
   notes example, for the files and screens you made.
-- `README.md`: replace the first paragraph with one or two sentences on
-  what the app does and who uses it.
+- `README.md`: put the app's name in the title, and replace the
+  paragraph under it with one or two sentences on what the app does and
+  who uses it. Replace the "Start" section with how to run it here
+  (`node repostack.mjs dev`) and how to ask for changes
+  (`.agents/runbooks/change-app.md`).
 
 Check:
 
@@ -518,7 +526,56 @@ node -e "fetch(process.argv[1]).then((response) => { console.log(response.status
 Expect `200`. A first build can take a few minutes. If the status is
 `errored`, see [troubleshoot.md](troubleshoot.md).
 
-### 17. Create the sign-in token [always ask]
+### 17. Protect the branches [ask in guided]
+
+Anyone with write access can push to any branch. These two rulesets
+let only repo admins push to `main` (the app and its jobs) and
+`gh-pages` (the site), and stop anyone but admins from deleting or
+rewriting the history of `data`. People with write can still add and
+change rows, which is what the app needs.
+
+Run:
+
+```sh
+gh api --method POST repos/{owner}/{repo}/rulesets --input - <<'JSON'
+{
+  "name": "RepoStack app code",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": { "ref_name": { "include": ["~DEFAULT_BRANCH", "refs/heads/gh-pages"], "exclude": [] } },
+  "rules": [{ "type": "update" }, { "type": "deletion" }, { "type": "non_fast_forward" }],
+  "bypass_actors": [{ "actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "always" }]
+}
+JSON
+gh api --method POST repos/{owner}/{repo}/rulesets --input - <<'JSON'
+{
+  "name": "RepoStack data history",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": { "ref_name": { "include": ["refs/heads/data"], "exclude": [] } },
+  "rules": [{ "type": "deletion" }, { "type": "non_fast_forward" }],
+  "bypass_actors": [{ "actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "always" }]
+}
+JSON
+```
+
+Check:
+
+```sh
+gh api repos/{owner}/{repo}/rulesets --jq '.[].name'
+```
+
+Expect `RepoStack app code` and `RepoStack data history`. If a command
+says the name is already in use, the ruleset exists; go on. If GitHub
+says rulesets need a paid plan, the repo is private on a free plan;
+tell the person the branches stay open to everyone with write and go
+on.
+
+From now on only an admin can deploy, sync jobs or change the app.
+Tell the person: "Only admins of the repo can change the app itself.
+Everyone with write access can use it and change its data."
+
+### 18. Create the sign-in token [always ask]
 
 Make the token link for this repo.
 
@@ -553,12 +610,12 @@ The site is public; anyone with the URL sees the sign-in page. On a
 private repo the data is only readable after signing in with a token
 that has access to the repo. On a public repo anyone can read it.
 
-### 18. Give the team access [always ask]
+### 19. Give the team access [always ask]
 
 Ask who should use the app and whether each person or team may change
 data or only look, if step 7 did not answer it. Then follow [share.md](share.md).
 
-### 19. Summary
+### 20. Summary
 
 If you wrote a job, first follow [jobs.md](jobs.md) steps 5 and 6: run it once and
 tell the person when it runs.

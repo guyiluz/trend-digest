@@ -153,6 +153,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .signin a { color: var(--color-accent); }
 .signin .row { display: flex; gap: var(--s2); }
 .signin .row input { flex: 1; }
+.signin .remember { display: flex; gap: var(--s2); align-items: center; color: var(--color-ink-2); cursor: pointer; }
 .status { position: fixed; inset-inline-start: var(--s4); bottom: var(--s4); background: var(--color-bg-3); padding: var(--s2) var(--s4); border-radius: 6px; font-size: 0.875rem; max-width: 30rem; }
 .status:empty { display: none; }
 .empty { color: var(--color-muted); padding-block: var(--s6); }

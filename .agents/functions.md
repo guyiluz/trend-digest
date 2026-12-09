@@ -134,6 +134,8 @@ console.log(store.files())
   includes them; to credit a person, store their login in a field, as
   `to` above does ([data.md](data.md), "Users are GitHub logins"). An
   `update` from a function keeps the row's `createdBy`.
+- A function passes every collection rule, even `'admin'`
+  ([data.md](data.md), "Who can change a row").
 - Logs are in the Actions tab: `gh run list --workflow repostack-fn-award-bonus.yml`,
   then `gh run view <run-id> --log`.
 

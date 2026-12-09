@@ -16,7 +16,7 @@ export default defineConfig({
         reason: z.string().min(1).max(200),
       }),
     ),
-    approvals: collection(z.object({ point: z.string() })),
+    approvals: collection(z.object({ point: z.string() }), { create: 'maintain', update: 'maintain', delete: 'maintain' }),
     summaries: collection(z.object({ week: z.string(), totals: z.record(z.string(), z.number()) })),
   },
 })
@@ -78,32 +78,23 @@ saved.
 
 ## Approval by a role
 
-A point counts once a lead approves it. Everyone who adds points needs
-write access, so GitHub cannot tell leads apart. Use the one field
-GitHub does vouch for: `createdBy`. The validate workflow reverts a new
-row whose `createdBy` is not the account that pushed it, so an approval
-row created by a lead comes from that lead, unless someone also changes
-that check (below). A field like `approvedBy` on the point proves
-nothing: anyone can write any login into it.
+A point counts once a lead approves it. GitHub has a role for this:
+make the leads a team with the Maintain role on the repo
+([runbooks/share.md](runbooks/share.md)). In the config above, only
+maintainers and admins may create, change or delete `approvals` rows
+([data.md](data.md), "Who can change a row"). Each approval is its own
+row; a field like `approvedBy` on the point would prove nothing, since
+anyone with write can type any login into it.
 
-Keep the leads in the code, store each approval as its own row, and
-count only approvals by a lead who did not create the point:
-
-```js file=app/team.js
-export const LEADS = ['dana', 'omer']
-```
+Count only approvals by someone other than the point's creator:
 
 ```js file=app/approvals.js
-import { LEADS } from './team.js'
-
-const isLead = (login) => LEADS.includes(login.toLowerCase())
-
 export const approvedIds = (points, approvals) => {
   const byId = new Map(points.map((point) => [point.id, point]))
   const ids = new Set()
   for (const approval of approvals) {
     const point = byId.get(approval.point)
-    if (point === undefined || !isLead(approval.createdBy)) continue
+    if (point === undefined) continue
     if (approval.createdBy.toLowerCase() === point.createdBy.toLowerCase()) continue
     ids.add(point.id)
   }
@@ -111,6 +102,8 @@ export const approvedIds = (points, approvals) => {
 }
 
 export const approve = (db, pointId) => db.approvals.create({ point: pointId })
+
+export const canApprove = (db) => db.approvals.can('create')
 ```
 
 ```js file=app/approved-leaderboard.js
@@ -124,26 +117,30 @@ export const approvedLeaderboard = async (db) => {
 }
 ```
 
-Show the approve button only to leads; that is a convenience, the count
-is the rule. Tell the person plainly what this does not stop:
+Show the approve button only when `await canApprove(db)` is `true`. A
+writer who calls `approve` anyway gets `PermissionError` and nothing is
+saved. Tell the person plainly what the rule does not stop:
 
-- Anyone with write can edit an existing approval row, for example to
-  point it at another point, or delete it. The validate workflow allows
-  edits; `git log -p data/approvals/` on the `data` branch shows who did
-  it, under their own account.
-- Anyone with write can change `app/team.js` and redeploy. A ruleset
-  that lets only leads push to `main` and `gh-pages` stops that
+- GitHub cannot block a push per row, so the rule holds seconds after
+  the push, not before it. A writer can push an approval with git; the
+  validate workflow reverts it and opens an issue naming them. Until
+  then the approval is on the `data` branch, and a page or a job that
+  reads in those seconds counts it.
+- Maintain exists only in an organization repo. On a personal repo only
+  the owner can approve, and the owner's own points can never be
+  approved. Say so, or move the repo to an organization.
+- A lead never approves their own point. With two leads, a point by one
+  lead needs the other.
+- The validate workflow reads the rule from `app/repostack.config.js` on
+  `main`. Anyone with write can remove it there first. A ruleset that
+  lets only the leads' team push to `main` and `gh-pages` stops that
   ([runbooks/share.md](runbooks/share.md)).
-- `LEADS` is in the published code, so the list of leads is public.
 - The validate workflow lives on the `data` branch, and GitHub runs the
   copy in the pushed commit. Someone who pushes with git and a token
   with the `workflow` scope can change the check in the same push as a
-  forged row. Tokens made from the app's token links cannot (they have
-  no workflow permission), and `git log data -- .github/workflows`
+  forged approval. Tokens made from the app's token links cannot (they
+  have no workflow permission), and `git log data -- .github/workflows`
   shows who changed it.
-- A lead never approves their own point. With two leads, a point by one
-  lead needs the other; with one lead, that lead's points cannot be
-  approved. Say so, or let the person name a third approver.
 
 If approval must be impossible to fake, RepoStack v1 cannot do it: keep
 approvals in a separate app whose repo only the leads can write, or use

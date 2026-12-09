@@ -1,0 +1,35 @@
+name: repostack guard
+on:
+  schedule:
+    - cron: 17 */6 * * *
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: repostack-guard
+  cancel-in-progress: false
+  queue: max
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: data
+          path: .repostack-data
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: |
+          set -o pipefail
+          node repostack.mjs validate --guard 2>&1 | tee "$RUNNER_TEMP/repostack-guard-report.txt"
+        env:
+          REPOSTACK_DATA_DIR: .repostack-data
+      - if: failure()
+        run: |
+          open=$(gh issue list --state open --search 'in:title "RepoStack: the scheduled check of the data branch failed"' --json number --jq '.[0].number')
+          if [ -z "$open" ]; then gh issue create --title "RepoStack: the scheduled check of the data branch failed" --body-file "$RUNNER_TEMP/repostack-guard-report.txt"; fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

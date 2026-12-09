@@ -24,7 +24,7 @@
 
     <form id="sign-in" class="container signin" hidden>
       <h1>כניסה</h1>
-      <p>הסימונים שלך נשמרים בריפו בגיטהאב, ולכן הכניסה היא עם GitHub token. מספיק פעם אחת בכל מכשיר.</p>
+      <p>הסימונים שלך נשמרים בריפו בגיטהאב, ולכן הכניסה היא עם GitHub token.</p>
       <p>
         <a id="create-token" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">ליצור token</a>:
         תחת Repository access לבחור Only select repositories ואת <code>trend-digest</code>.
@@ -35,9 +35,11 @@
         במקום.
       </p>
       <div class="row">
-        <input class="field" name="token" type="password" aria-label="GitHub token" autocomplete="off" required />
+        <input name="username" autocomplete="username" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; opacity: 0" />
+        <input class="field" name="token" type="password" aria-label="GitHub token" autocomplete="current-password" required />
         <button class="btn primary">כניסה</button>
       </div>
+      <label class="remember"><input name="remember" type="checkbox" /> להישאר מחובר במכשיר הזה (רק במכשיר אישי)</label>
     </form>
 
     <main id="app" hidden>

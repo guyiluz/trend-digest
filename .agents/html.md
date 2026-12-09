@@ -18,7 +18,9 @@ relative path.
   </head>
   <body>
     <form id="sign-in" hidden>
-      <input name="token" type="password" aria-label="GitHub token" required />
+      <input name="username" autocomplete="username" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; opacity: 0" />
+      <input name="token" type="password" autocomplete="current-password" aria-label="GitHub token" required />
+      <label><input name="remember" type="checkbox" /> Keep me signed in on this device</label>
       <button>Sign in</button>
     </form>
     <main id="app" hidden>
@@ -47,6 +49,12 @@ relative path.
   `app/repostack.js`; `.agents/runbooks/upgrade.md` replaces it.
 - Other packages from npm do not work in the page, because nothing
   bundles them. Use what the browser has.
+- The sign-in form has three fields. `token` is the GitHub token, marked
+  `current-password` so the browser's password manager can save and fill
+  it. `username` is hidden; `app.js` sets it to `<owner>/<repo>` so the
+  saved token is filed under the app's repo. `remember` is "Keep me
+  signed in", unticked by default. Read [auth.md](auth.md) ("Where the
+  token lives") before you tick it for people.
 
 ## The client
 
@@ -86,11 +94,12 @@ The pattern: sign in, take one `db` from the client, subscribe to it,
 and redraw from `list()` after every write.
 
 ```js file=app/app.js
-import { ConflictError, ValidationError } from './repostack.js'
+import { ConflictError, PermissionError, ValidationError } from './repostack.js'
 
 const describe = (error) => {
   if (error instanceof ValidationError) return error.issues.map((issue) => issue.message).join(', ')
   if (error instanceof ConflictError) return 'Someone else changed this. The list is up to date now.'
+  if (error instanceof PermissionError) return `Not allowed: ${error.message}`
   return error.message
 }
 
@@ -102,8 +111,17 @@ export function start(page, client) {
   const status = page.querySelector('#status')
   let db = null
 
+  if (client.github !== null) signIn.elements.username.value = `${client.github.owner}/${client.github.repo}`
+
   const show = (message) => {
     status.textContent = message
+  }
+
+  const offerToPasswordManager = async (token) => {
+    if (!('PasswordCredential' in window)) return
+    try {
+      await navigator.credentials.store(new PasswordCredential({ id: signIn.elements.username.value, password: token }))
+    } catch {}
   }
 
   const render = async () => {
@@ -135,8 +153,10 @@ export function start(page, client) {
     event.preventDefault()
     show('Signing in…')
     try {
-      await client.auth.signIn(signIn.elements.token.value)
+      const token = signIn.elements.token.value.trim()
+      await client.auth.signIn(token, { remember: signIn.elements.remember.checked })
       show('')
+      offerToPasswordManager(token)
     } catch (error) {
       show(describe(error))
     }
@@ -212,6 +232,10 @@ export default defineConfig({
   before writing, or the schema rejects them.
 - Show that a write is in progress. A write makes several GitHub API
   calls in a row, so it is not instant.
+- When a collection has rules ([data.md](data.md), "Who can change a
+  row"), hide the buttons a person cannot use with
+  `await db.<collection>.can(action, row)`. A write that breaks a rule
+  throws `PermissionError`.
 - Writes can fail after you show them. Catch every write and show the
   error. [recipes.md](recipes.md) has an instant add that rolls back.
 

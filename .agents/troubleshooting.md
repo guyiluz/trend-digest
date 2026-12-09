@@ -1,14 +1,15 @@
 # Troubleshooting
 
-Every error RepoStack throws is one of five classes exported from
+Every error RepoStack throws is one of six classes exported from
 `repostack`. All extend `RepoStackError`, which has a `code` string. Check
 with `instanceof`, not by matching messages.
 
 ```js
-import { AuthError, ConflictError, ForgeError, HeadMismatchError, ValidationError } from './repostack.js'
+import { AuthError, ConflictError, ForgeError, HeadMismatchError, PermissionError, ValidationError } from './repostack.js'
 
 export const explain = (error) => {
   if (error instanceof ValidationError) return error.issues.map((issue) => issue.message).join('; ')
+  if (error instanceof PermissionError) return error.message
   if (error instanceof ConflictError) return 'Someone else changed this. Reload and try again.'
   if (error instanceof HeadMismatchError) return 'Too many people are saving at once. Try again.'
   if (error instanceof AuthError) return 'Please sign in again.'
@@ -38,6 +39,8 @@ not `error.message`, which repeats every path. [data.md](data.md)
 | `id: "<id>" does not match the file name "<name>"`, `createdAt: must be an ISO 8601 UTC timestamp ...`, `<field>: missing` | A row file written by hand breaks a row rule | Fix the file: [data.md](data.md), "Rows written by hand" |
 | `unknown collection "<name>", it is not declared in the config` or `not a row file, expected data/<collection>/<id>.json` | A file under `data/` that is not a row of a defined collection | Move or delete the file, or add the collection to the config |
 | `createdBy: "<login>" is not the GitHub user who pushed this row` | In the validate workflow's issue: a new row names someone other than the pusher | Push rows only with your own login as `createdBy` |
+| `only a maintainer can add rows to <collection>; "<login>" has the write role`, `only the row's creator ("<login>") or a maintainer can change <collection>/<id>; ...` | In the validate workflow's issue: the push broke a collection rule, so it was reverted. The same text as a `PermissionError` in the app | Make the change as someone the rule allows, or change the rule in `app/repostack.config.js` ([data.md](data.md), "Who can change a row") |
+| `collections.<name>` with `unknown rule "<key>"` or `rule <action> must be one of ...` | The second argument to `collection` has a key other than `create`, `update`, `delete`, or a value the action does not take | Fix the rules: [data.md](data.md), "Who can change a row" |
 | `collections.<name>` | Bad collection name, a schema declaring `id`, `createdAt`, `createdBy` or `updatedAt`, or a collection named `batch` or `subscribe` | Rename or remove the field |
 | A file in `functions/`, `default export must be defineFunction(...)` | A file in `functions/` that is not a function | Move it out of `functions/` |
 | `functions/<name>`, cron or collection message | Cron is not five fields, or `change` names an unknown collection | Fix `on` and run `repostack functions sync` |
@@ -45,6 +48,19 @@ not `error.message`, which repeats every path. [data.md](data.md)
 Changing a schema does not change stored rows. If you add a required
 field, old rows fail validation on read. Add new fields as `.optional()`,
 or update every row in one `db.batch`.
+
+## `PermissionError` (`code: 'permission'`)
+
+A collection rule does not let the signed-in user make this write
+([data.md](data.md), "Who can change a row"). Nothing was written; in a
+`db.batch`, none of the writes were. `error.message` names the rule and
+the user's role, for example
+`only the row's creator ("dana") or a maintainer can change notes/<id>; "omer" has the write role`.
+Show it. `error.collection`, `error.id` and `error.action` (`'create'`,
+`'update'` or `'delete'`) say which write. Use `can()` to hide the
+button next time. If the user should be allowed, the repo owner gives
+them the role (Maintain needs an organization repo,
+[runbooks/share.md](runbooks/share.md)), or you change the rule.
 
 ## `ConflictError` (`code: 'conflict'`)
 
@@ -92,6 +108,7 @@ what to do.
 
 | Symptom | Cause | Fix |
 |---|---|---|
+| A GitHub issue "RepoStack: the scheduled check of the data branch failed" | Rows on `data` are invalid, or someone changed, deleted or added a `repostack-*.yml` workflow on `data` | Read the issue. Fix the rows; put the workflows back with `node repostack.mjs functions sync && git push origin data`; `git log data -- .github/workflows` shows who changed them. Close the issue |
 | A GitHub issue "RepoStack: invalid data pushed to data" | Someone pushed invalid rows or rows with a forged `createdBy`; the push was reverted | Read the issue; fix the rows and push again |
 | Other users' changes do not appear | Nothing pushes updates to the browser | Call `list()` again |
 | A function never ran | `functions sync` not run, or not pushed | See [functions.md](functions.md) |

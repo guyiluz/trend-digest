@@ -15,21 +15,25 @@ unless the person asked for exactly that.
 |---|---|---|
 | Read | `pull` | Sign in and see every row. Every write fails |
 | Write | `push` | Sign in, see, add, change and delete any row. Can also change the app's code and redeploy it |
-| Maintain, Admin | `maintain`, `admin` | Same as write in the app, plus repo settings |
+| Maintain, Admin | `maintain`, `admin` | Same as write, plus repo settings, plus what the collection rules keep for maintainers or admins |
 
-There is no per-row or per-collection permission. Anyone with write can
-change any row; git history shows who did what ([data.md](data.md)).
+By default anyone with write can change any row; git history shows who
+did what. A collection can keep creating, changing or deleting rows for
+the row's creator, maintainers or admins ([data.md](data.md), "Who can
+change a row"). GitHub cannot block such a push, so the validate
+workflow reverts it seconds later.
 
 On a public repo every GitHub account can read: anyone can sign in and
 see every row. Read access only matters on a private repo.
 
 Apps with roles (only leads approve, only the organizer closes a vote):
-GitHub cannot tell leads from others, since all of them need write. Keep
-the list of leads in the app's code and count only actions whose
-`createdBy` is a lead (`.agents/recipes.md`, "Approval by a role").
-Tell the person what that does and does not stop. To also stop others
-from changing the leads list or the site, the owner can add a branch
-ruleset on `main` and `gh-pages` (repo Settings, Rules, Rulesets).
+give the leads the Maintain role and set the rule on the collection,
+for example `create: 'maintain'` (`.agents/recipes.md`, "Approval by a
+role"). Maintain exists only in an organization repo; on a personal repo
+only the owner is above write. Tell the person what the rule does and
+does not stop. To also stop others from changing the rules or the site,
+the owner can add a branch ruleset on `main` and `gh-pages` (repo
+Settings, Rules, Rulesets).
 Rulesets exempt roles and teams, not single people: in an organization,
 make a team of the leads and put it on the bypass list. Then only the
 leads can run `repostack deploy`. On a private repo rulesets need a paid
@@ -38,7 +42,9 @@ plan.
 ## Ask the person first
 
 1. Who: GitHub usernames, or the name of a team in the organization.
-2. For each: read (look only) or write (look and change)?
+2. For each: read (look only) or write (look and change)? If the app
+   keeps something for maintainers (a `'maintain'` rule in
+   `app/repostack.config.js`), also: who gets maintain?
 
 ## Steps
 
@@ -104,13 +110,17 @@ gh api --method PUT orgs/{owner}/teams/<team-slug>/repos/{owner}/{repo} -f permi
 gh api --method PUT orgs/{owner}/teams/<team-slug>/repos/{owner}/{repo} -f permission=push
 ```
 
+For a team of leads that a `'maintain'` rule is for, use
+`-f permission=maintain` instead. A single person in an organization
+repo gets maintain the same way in step 2.
+
 Check:
 
 ```sh
 gh api orgs/{owner}/teams/<team-slug>/repos/{owner}/{repo} -H "Accept: application/vnd.github.v3.repository+json" --jq .role_name
 ```
 
-Expect `read` or `write`.
+Expect `read`, `write` or `maintain`.
 
 ### 4. Tell each new user how to sign in [always ask]
 

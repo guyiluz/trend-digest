@@ -59,7 +59,7 @@ Only `createdBy` is checked against GitHub: the validate workflow
 reverts a new row whose `createdBy` is not the account that pushed it.
 Someone who pushes with git and the `workflow` scope can change that
 workflow in the same push; git history shows it
-(`recipes.md`, "Approval by a role").
+("Who can change a row", below).
 `createdAt` and `updatedAt` are set by the writer's browser and only
 their format is checked, so anyone with write can fake them. Do not base
 a rule (who approved, whether a row was edited) on the timestamps.
@@ -206,6 +206,92 @@ export const describe = (error) => {
 }
 ```
 
+## Who can change a row
+
+GitHub gives each person one role on the repo. From least to most:
+`read`, `triage`, `write`, `maintain`, `admin`. GitHub decides who has
+which; RepoStack only reads it. Anyone with `write` can push any file, so
+by default anyone with write can create, change and delete every row.
+
+A second argument to `collection` narrows that for one collection:
+
+```js file=app/rules.config.js
+import { z, collection, defineConfig } from './repostack.js'
+
+export default defineConfig({
+  collections: {
+    notes: collection(z.object({ text: z.string().min(1) }), { update: 'creator', delete: 'creator' }),
+    prizes: collection(z.object({ name: z.string().min(1) }), { create: 'maintain', update: 'maintain', delete: 'maintain' }),
+  },
+})
+```
+
+| Rule | Who passes |
+|---|---|
+| `'write'` (the default) | Anyone with write, maintain or admin |
+| `'creator'` | The row's `createdBy` (case does not matter), or anyone with maintain or admin |
+| `'maintain'` | Maintain or admin |
+| `'admin'` | Admin |
+
+`create` takes `'write'`, `'maintain'` or `'admin'`. `update` and
+`delete` also take `'creator'`. Any other key or value makes
+`defineConfig` throw a `ValidationError` on `collections.<name>`.
+
+Where the roles come from:
+
+- In an organization repo, give the people who need more a team with the
+  Maintain role (repo Settings, Collaborators and teams), for example the
+  team leads. See [runbooks/share.md](runbooks/share.md).
+- A personal repo has no maintain role: every collaborator has write and
+  the owner is admin. A `'maintain'` rule there means only the owner. If
+  the person needs a group of maintainers, move the repo to an
+  organization (free).
+
+What happens when a rule says no:
+
+- In the browser, `create`, `update`, `delete` and `db.batch` throw
+  `PermissionError` before they commit. Nothing is written. The message
+  says who may:
+  `only the row's creator ("dana") or a maintainer can change notes/01JE2Y7N5Q8R3S4T5V6W7X8Y9Z; "omer" has the write role`.
+  `error.collection`, `error.id` and `error.action` say which write.
+- Someone with write can still push the row with git or edit it on
+  github.com. The validate workflow checks every push to `data` seconds
+  later. It asks GitHub for the pusher's role, reverts the whole push
+  when any row breaks a rule, and opens an issue
+  "RepoStack: invalid data pushed to data" that lists the row and the
+  same message. For `update` and `delete` the creator is the row's
+  `createdBy` before the push, so rewriting `createdBy` does not help.
+- Jobs write as `github-actions[bot]` and pass every rule.
+
+So a rule is not a lock. Tell the person:
+
+- A forbidden push is on the `data` branch for the seconds before the
+  revert, and git history keeps it.
+- The workflow reads the rules from `app/repostack.config.js` on the
+  default branch. Anyone with write can change that file and then push
+  rows. A ruleset that lets only maintainers push to `main` stops that
+  ([runbooks/share.md](runbooks/share.md)).
+- The validate workflow lives on the `data` branch. Someone who pushes
+  with git and a token with the `workflow` scope can change it in the
+  same push. Tokens made from the app's token links cannot, and
+  `git log data -- .github/workflows` shows who changed it.
+
+Hide buttons the user cannot use with `can(action, row)`. It resolves to
+`true` or `false` and writes nothing. `action` is `'create'`, `'update'`
+or `'delete'`; pass the row for `update` and `delete`.
+
+```js file=app/note-buttons.js
+export const showNoteButtons = async (db, note, item) => {
+  item.querySelector('.edit').hidden = !(await db.notes.can('update', note))
+  item.querySelector('.delete').hidden = !(await db.notes.can('delete', note))
+}
+```
+
+`repostack dev` signs you in as admin, so every rule passes. Try a rule
+with `--role write` or `--as <login>` ([deploy.md](deploy.md)).
+`node repostack.mjs validate` without `--revert` does not check rules:
+it does not know who pushed.
+
 ## Rows written by hand
 
 A row file you write or edit yourself on the `data` branch (see
@@ -231,10 +317,12 @@ the validate workflow reverts a push that adds one:
   login that will push it (case does not matter). On an existing row it
   never changes.
 - The fields pass the collection's schema.
+- The collection's rules allow the change for the account that pushes
+  it ("Who can change a row", above).
 
 `node repostack.mjs validate` checks all of these except the push rule for
-`createdBy`, which only the workflow can check because only it knows
-who pushed.
+`createdBy` and the collection rules, which only the workflow can check
+because only it knows who pushed.
 
 ## Listening for writes
 

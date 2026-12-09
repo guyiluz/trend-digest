@@ -7375,8 +7375,9 @@ import { tmpdir } from "os";
 import { join } from "path";
 
 // src/core/contract.ts
+var ROLES = ["read", "triage", "write", "maintain", "admin"];
 var DATA_ROOT = "data";
-var CODES = /* @__PURE__ */ new Set(["forge", "head_mismatch", "auth", "validation", "conflict"]);
+var CODES = /* @__PURE__ */ new Set(["forge", "head_mismatch", "auth", "validation", "conflict", "permission"]);
 var codeOf = (value) => {
   if (!(value instanceof Error)) return null;
   const { code } = value;
@@ -7434,6 +7435,18 @@ var ConflictError = class extends RepoStackError {
     this.collection = collection2;
     this.id = id;
     this.current = current;
+  }
+};
+var PermissionError = class extends RepoStackError {
+  static code = "permission";
+  collection;
+  id;
+  action;
+  constructor(collection2, id, action, message) {
+    super("permission", message);
+    this.collection = collection2;
+    this.id = id;
+    this.action = action;
   }
 };
 
@@ -7709,6 +7722,42 @@ var issuesForFile = (config, path, text) => {
   }
 };
 var validateFiles = (config, files) => Object.keys(files).filter((path) => path.startsWith(`${DATA_ROOT}/`)).sort((left, right) => left < right ? -1 : left > right ? 1 : 0).flatMap((path) => issuesForFile(config, path, files[path] ?? ""));
+
+// src/schema/rules.ts
+var RANK = { read: 0, triage: 1, write: 2, maintain: 3, admin: 4 };
+var WHO = {
+  write: "someone with write access",
+  maintain: "a maintainer",
+  admin: "an admin"
+};
+var createdByOf = (text) => {
+  if (text === void 0) return null;
+  try {
+    const document = JSON.parse(text);
+    if (typeof document !== "object" || document === null || !("createdBy" in document)) return null;
+    return typeof document.createdBy === "string" ? document.createdBy : null;
+  } catch {
+    return null;
+  }
+};
+var ruleOf = (def, action) => def.rules?.[action] ?? "write";
+var allows = (rule, actor, createdBy) => {
+  if (rule !== "creator") return RANK[actor.role] >= RANK[rule];
+  return RANK[actor.role] >= RANK.maintain || createdBy?.toLowerCase() === actor.login.toLowerCase();
+};
+var whoMay = (rule, createdBy) => {
+  if (rule !== "creator") return WHO[rule];
+  return createdBy === null ? "the row's creator or a maintainer" : `the row's creator (${JSON.stringify(createdBy)}) or a maintainer`;
+};
+var whatOf = ({ action, collection: collection2, id }) => {
+  if (action === "create") return `add rows to ${collection2}`;
+  return `${action === "update" ? "change" : "delete"} ${collection2}/${id}`;
+};
+var refusal = (def, check, actor) => {
+  const rule = ruleOf(def, check.action);
+  if (allows(rule, actor, check.createdBy)) return null;
+  return `only ${whoMay(rule, check.createdBy)} can ${whatOf(check)}; "${actor.login}" has the ${actor.role} role`;
+};
 
 // src/functions/runtime/changed-rows.ts
 var run2 = promisify(execFile2);
@@ -8231,6 +8280,14 @@ var parseAs = (value) => {
   }
   return { login: value, name: value, avatarUrl: null };
 };
+var parseRole = (value) => {
+  if (value === void 0) return void 0;
+  const role = ROLES.find((candidate) => candidate === value);
+  if (role === void 0) {
+    throw new CommandError(`--role must be one of ${ROLES.join(", ")}, got "${String(value)}"`, "node repostack.mjs dev --role maintain");
+  }
+  return role;
+};
 var serveSite = (req, res) => {
   if (new URL(`http://dev.invalid${req.url ?? "/"}`).pathname !== SITE_PATH) return false;
   res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
@@ -8250,19 +8307,23 @@ var dev = {
     "You are signed in as your GitHub account (from: gh api user). Without gh it falls back to git user.name",
     "and prints a warning. --as <login> signs in as someone else instead, to try the app as them; their",
     `rows stay on ${DEV_BRANCH} like yours. Only this machine can connect (127.0.0.1).`,
+    "Your role is admin, as the owner of the repository; with --as it is write. --role <role> sets it to",
+    "read, triage, write, maintain or admin, to try the row rules in app/repostack.config.js as that role.",
     `Refuses to start while the ${DEV_BRANCH} branch is checked out in this repository or one of its worktrees.`,
     "Stop the server with Ctrl+C."
   ],
   options: {
     port: { type: "string", value: "port", description: `Port to listen on (default ${DEFAULT_PORT}; 0 picks a free port)` },
-    as: { type: "string", value: "github-login", description: "Sign in as this GitHub login instead of your own" }
+    as: { type: "string", value: "github-login", description: "Sign in as this GitHub login instead of your own" },
+    role: { type: "string", value: "role", description: "Repository role to sign in with: read, triage, write, maintain or admin" }
   },
   run: async ({ cwd, values }) => {
     const port = parsePort(values.port);
     const other = parseAs(values.as);
+    const role = parseRole(values.role) ?? (other ? "write" : "admin");
     const { root } = await loadProject(cwd);
     const top = await repositoryRoot(root);
-    const identity = other ?? await devIdentity(top);
+    const identity = { ...other ?? await devIdentity(top), role };
     await requireBranchFree(top, DEV_BRANCH);
     await startDevBranch(top);
     const forge = createGitForge({ cwd: top, branch: DEV_BRANCH, identity });
@@ -8282,7 +8343,7 @@ var dev = {
     process.stdout.write(
       [
         `RepoStack dev server: http://${HOST}:${actual}/`,
-        `Data: the local "${DEV_BRANCH}" branch of ${top} (try-out rows, never pushed), signed in as ${identity.login}`,
+        `Data: the local "${DEV_BRANCH}" branch of ${top} (try-out rows, never pushed), signed in as ${identity.login} (${identity.role})`,
         "Stop: Ctrl+C",
         ""
       ].join("\n")
@@ -8340,14 +8401,20 @@ var store = (op, working, row) => {
   working.set(op.path, text);
   return stored;
 };
-var apply = (ops, contents, login, now) => {
+var permit = (op, actor, createdBy) => {
+  const refused = refusal(op.def, { collection: op.collection, id: op.id, action: op.action, createdBy }, actor);
+  if (refused !== null) throw new PermissionError(op.collection, op.id, op.action, refused);
+};
+var apply = (ops, contents, actor, now) => {
   const working = new Map(contents);
   const rows = ops.map((op) => {
     if (op.action === "create") {
-      return store(op, working, { ...op.fields, id: op.id, createdAt: now, createdBy: login, updatedAt: now });
+      permit(op, actor, null);
+      return store(op, working, { ...op.fields, id: op.id, createdAt: now, createdBy: actor.login, updatedAt: now });
     }
     const current = working.get(op.path) ?? null;
     if (current === null) throw new ConflictError(op.collection, op.id, null);
+    permit(op, actor, createdByOf(current));
     if (op.action === "delete") {
       working.set(op.path, null);
       return null;
@@ -8375,6 +8442,14 @@ var createDb = (config, forge) => {
     );
   }
   const listeners = /* @__PURE__ */ new Set();
+  let signedIn;
+  const whoami = () => {
+    signedIn ??= forge.whoami().catch((error) => {
+      signedIn = void 0;
+      throw error;
+    });
+    return signedIn;
+  };
   const readRows = async (paths, knownHead) => {
     if (paths.length === 0) return { head: knownHead ?? await forge.head(), contents: /* @__PURE__ */ new Map() };
     const snapshots = await Promise.all(paths.map((path) => forge.readFile(path)));
@@ -8385,7 +8460,7 @@ var createDb = (config, forge) => {
   };
   const write = async (ops, message) => {
     const now = (/* @__PURE__ */ new Date()).toISOString();
-    const { login } = await forge.whoami();
+    const actor = await whoami();
     const readPaths = [...new Set(ops.filter((op) => op.action !== "create").map((op) => op.path))];
     const owners = new Map(ops.map((op) => [op.path, op]));
     let firstRead;
@@ -8399,7 +8474,7 @@ var createDb = (config, forge) => {
           if (owner === void 0 || content === firstRead.get(path)) continue;
           throw new ConflictError(owner.collection, owner.id, content === null ? null : parseRow(owner.def, path, content));
         }
-        const { rows, changes } = apply(ops, contents, login, now);
+        const { rows, changes } = apply(ops, contents, actor, now);
         await forge.commit({ expectedHead: head, message, changes });
         for (const collection2 of new Set(ops.map((op) => op.collection))) {
           for (const listener of listeners) listener(collection2);
@@ -8450,7 +8525,8 @@ var createDb = (config, forge) => {
       update: (id, patch) => single("update", id, patch),
       delete: async (id) => {
         await single("delete", id, {});
-      }
+      },
+      can: async (action, row) => refusal(def, { collection: name, id: "", action, createdBy: row?.createdBy ?? null }, await whoami()) === null
     };
   };
   const defs = Object.entries(config.collections).map(([name, def]) => [name, def]);
@@ -8541,12 +8617,17 @@ async function errorMessage(response) {
     return "";
   }
 }
-function createGitHubForge(options) {
-  const { owner, repo, branch, token } = options;
-  const apiUrl = (options.apiUrl ?? "https://api.github.com").replace(/\/+$/, "");
-  const nameWithOwner = `${owner}/${repo}`;
-  const branchVariables = { owner, repo, ref: `refs/heads/${branch}` };
-  const send2 = async (path, init, accept) => {
+var PERMISSION_ROLES = [
+  ["admin", "admin"],
+  ["maintain", "maintain"],
+  ["push", "write"],
+  ["triage", "triage"]
+];
+var isRole = (value) => ROLES.some((role) => role === value);
+var apiRoot = (apiUrl) => (apiUrl ?? "https://api.github.com").replace(/\/+$/, "");
+var notVisible = (nameWithOwner) => `repository ${nameWithOwner} was not found or the token has no access to it; check the name and the token's repository access`;
+function createSend(apiUrl, token, nameWithOwner) {
+  return async (path, init, accept, notFound) => {
     let response;
     try {
       response = await fetch(`${apiUrl}${path}`, {
@@ -8561,6 +8642,9 @@ function createGitHubForge(options) {
     }
     if (response.status === 401) {
       throw new AuthError("GitHub rejected the token; sign in again");
+    }
+    if (response.status === 404 && notFound !== void 0) {
+      throw new ForgeError(notFound);
     }
     const message = await errorMessage(response);
     const rateLimited = response.status === 429 || response.status === 403 && (response.headers.get("x-ratelimit-remaining") === "0" || response.headers.has("retry-after") || /rate limit/i.test(message));
@@ -8579,6 +8663,29 @@ function createGitHubForge(options) {
       `GitHub request to ${apiUrl} failed (HTTP ${response.status}${message ? `: ${message}` : ""}); check apiUrl`
     );
   };
+}
+function createRoleLookup(options) {
+  const { owner, repo, token } = options;
+  const nameWithOwner = `${owner}/${repo}`;
+  const send2 = createSend(apiRoot(options.apiUrl), token, nameWithOwner);
+  return async (login) => {
+    const response = await send2(
+      `/repos/${owner}/${repo}/collaborators/${encodeURIComponent(login)}/permission`,
+      { method: "GET" },
+      "application/vnd.github+json",
+      `GitHub has no role for ${login} on ${nameWithOwner}: the repository was not found, the user is not a collaborator, or the token cannot read it`
+    );
+    const body = await response.json();
+    if (isRole(body.role_name)) return body.role_name;
+    return isRole(body.permission) ? body.permission : "read";
+  };
+}
+function createGitHubForge(options) {
+  const { owner, repo, branch, token } = options;
+  const apiUrl = apiRoot(options.apiUrl);
+  const nameWithOwner = `${owner}/${repo}`;
+  const branchVariables = { owner, repo, ref: `refs/heads/${branch}` };
+  const send2 = createSend(apiUrl, token, nameWithOwner);
   const requestFailure = (errors) => {
     const reason = errors?.map((error) => error.message).join("; ") || "no data was returned";
     return new ForgeError(
@@ -8600,9 +8707,7 @@ function createGitHubForge(options) {
   const readBranch = async (query, variables) => {
     const body = await graphql(query, { ...branchVariables, ...variables });
     if (body.errors?.some((error) => error.type === "NOT_FOUND")) {
-      throw new ForgeError(
-        `repository ${nameWithOwner} was not found or the token has no access to it; check the name and the token's repository access`
-      );
+      throw new ForgeError(notVisible(nameWithOwner));
     }
     if (body.errors?.length || !body.data?.repository) {
       throw requestFailure(body.errors);
@@ -8674,13 +8779,18 @@ function createGitHubForge(options) {
     }
     throw requestFailure(body.errors);
   };
+  const repositoryRole = async () => {
+    const response = await send2(`/repos/${owner}/${repo}`, { method: "GET" }, "application/vnd.github+json", notVisible(nameWithOwner));
+    const { permissions } = await response.json();
+    return PERMISSION_ROLES.find(([key]) => permissions?.[key] === true)?.[1] ?? "read";
+  };
   const whoami = async () => {
     const body = await graphql(VIEWER_QUERY, {});
     const viewer = body.data?.viewer;
     if (!viewer) {
       throw requestFailure(body.errors);
     }
-    return { login: viewer.login, name: viewer.name, avatarUrl: viewer.avatarUrl };
+    return { login: viewer.login, name: viewer.name, avatarUrl: viewer.avatarUrl, role: options.role ?? await repositoryRole() };
   };
   return { head, readDir, readFile: readFile4, commit, whoami };
 }
@@ -8700,6 +8810,9 @@ var FIVE_FIELDS = /^\S+( \S+){4}$/;
 var CODE_BRANCH = "${{ github.event.repository.default_branch }}";
 var TOKEN = "${{ secrets.GITHUB_TOKEN }}";
 var REPORT_FILE = '"$RUNNER_TEMP/repostack-validate-report.txt"';
+var GUARD_REPORT_FILE = '"$RUNNER_TEMP/repostack-guard-report.txt"';
+var GUARD_CRON = "17 */6 * * *";
+var GUARD_ISSUE = "RepoStack: the scheduled check of the data branch failed";
 var BASE_ENV = { GITHUB_TOKEN: TOKEN, [DATA_DIR_ENV]: DATA_DIR };
 var PUSH_ENV = {
   ...BASE_ENV,
@@ -8769,6 +8882,38 @@ node repostack.mjs validate --revert 2>&1 | tee ${REPORT_FILE}
     }
   }
 });
+var guardWorkflow = () => render({
+  name: "repostack guard",
+  on: { schedule: [{ cron: GUARD_CRON }], workflow_dispatch: {} },
+  permissions: { contents: "read", issues: "write" },
+  concurrency: queued("repostack-guard"),
+  jobs: {
+    guard: {
+      "runs-on": "ubuntu-latest",
+      steps: [
+        ...setupSteps([
+          { uses: "actions/checkout@v7" },
+          { uses: "actions/checkout@v7", with: { ref: DATA_BRANCH2, path: DATA_DIR } }
+        ]),
+        {
+          run: `set -o pipefail
+node repostack.mjs validate --guard 2>&1 | tee ${GUARD_REPORT_FILE}
+`,
+          env: { [DATA_DIR_ENV]: DATA_DIR }
+        },
+        {
+          if: "failure()",
+          run: [
+            `open=$(gh issue list --state open --search 'in:title "${GUARD_ISSUE}"' --json number --jq '.[0].number')`,
+            `if [ -z "$open" ]; then gh issue create --title "${GUARD_ISSUE}" --body-file ${GUARD_REPORT_FILE}; fi`,
+            ""
+          ].join("\n"),
+          env: { GH_TOKEN: TOKEN }
+        }
+      ]
+    }
+  }
+});
 var problemsOf = ({ name, on }, config) => {
   const problems = [];
   if (!FUNCTION_NAME.test(name)) {
@@ -8789,7 +8934,7 @@ var generateWorkflows = ({ functions, config }) => {
   );
   if (issues.length > 0) throw new ValidationError(issues);
   const generated = {
-    main: {},
+    main: { [`${WORKFLOW_DIR2}/repostack-guard.yml`]: guardWorkflow() },
     data: { [`${WORKFLOW_DIR2}/repostack-validate.yml`]: validateWorkflow() }
   };
   for (const spec of functions) {
@@ -8893,7 +9038,14 @@ var functionsRun = {
     const event = "change" in fn.on ? await changeEvent(root, fn.on.change) : { type: "cron" };
     const [owner = "", repo = ""] = (env.GITHUB_REPOSITORY ?? "").split("/");
     const apiUrl = process.env.GITHUB_API_URL;
-    const forge = createGitHubForge({ owner, repo, branch: branch ?? "", token: env.GITHUB_TOKEN ?? "", ...apiUrl ? { apiUrl } : {} });
+    const forge = createGitHubForge({
+      owner,
+      repo,
+      branch: branch ?? "",
+      token: env.GITHUB_TOKEN ?? "",
+      role: "admin",
+      ...apiUrl ? { apiUrl } : {}
+    });
     await runFunction({ name, dir: join7(root, "functions"), db: createDb(config, forge), event });
     process.stdout.write(`Ran ${name} (${event.type}).
 `);
@@ -8945,7 +9097,7 @@ var initData = {
 
 // src/cli/commands/validate.ts
 import { appendFile, writeFile as writeFile3 } from "fs/promises";
-import { join as join10, resolve as resolve4 } from "path";
+import { basename, join as join10, resolve as resolve4 } from "path";
 
 // src/cli/validate/validate.ts
 import { readFile as readFile3, readdir as readdir3 } from "fs/promises";
@@ -9046,6 +9198,7 @@ var renderReport = (input) => {
 };
 
 // src/cli/validate/validate.ts
+var JOB_ACTOR = "github-actions[bot]";
 var NOT_REGULAR = "not a regular file, a row must be a plain JSON file";
 var NO_PREVIOUS_HEAD = /^0+$/;
 var REGULAR_FILE_MODES = ["100644", "100755"];
@@ -9090,16 +9243,6 @@ var readDataTree = async (cwd, commit) => {
   });
   return tree;
 };
-var createdByOf = (text) => {
-  if (text === void 0) return null;
-  try {
-    const document = JSON.parse(text);
-    if (typeof document !== "object" || document === null || !("createdBy" in document)) return null;
-    return typeof document.createdBy === "string" ? document.createdBy : null;
-  } catch {
-    return null;
-  }
-};
 var actorIssues = (before, after, actor) => Object.keys(after.files).flatMap((path) => {
   const now = createdByOf(after.files[path]);
   if (parseRowPath(path) === null || now === null) return [];
@@ -9112,6 +9255,27 @@ var actorIssues = (before, after, actor) => Object.keys(after.files).flatMap((pa
   }
   return [];
 });
+var actionOf = (was, now) => was === void 0 ? "create" : now === void 0 ? "delete" : "update";
+var ruledRows = (config, before, after) => [.../* @__PURE__ */ new Set([...Object.keys(before.files), ...Object.keys(after.files)])].flatMap((path) => {
+  const location = parseRowPath(path);
+  if (location === null || !Object.hasOwn(config.collections, location.collection)) return [];
+  const def = config.collections[location.collection];
+  const was = before.files[path];
+  const now = after.files[path];
+  const action = actionOf(was, now);
+  if (def === void 0 || was === now || ruleOf(def, action) === "write") return [];
+  const createdBy = action === "create" ? null : createdByOf(was);
+  return [{ path, def, check: { ...location, action, createdBy } }];
+});
+var ruleIssues = async (config, before, after, actor, roleOf) => {
+  const ruled = actor === JOB_ACTOR ? [] : ruledRows(config, before, after);
+  if (ruled.length === 0) return [];
+  const role = await roleOf(actor);
+  return ruled.flatMap(({ path, def, check }) => {
+    const message = refusal(def, check, { login: actor, role });
+    return message === null ? [] : [{ path, message }];
+  });
+};
 var commitRestoredData = async (cwd, before, after, message) => {
   const kept = (await listTopLevel(cwd, after)).filter((entry) => entry.path !== DATA_ROOT);
   const restored = before === null ? [] : await listTree(cwd, before, DATA_ROOT, false);
@@ -9132,7 +9296,11 @@ var validateAndRevert = async (input) => {
   const after = await resolveCommit(cwd, input.after);
   const afterTree = await readDataTree(cwd, after);
   const beforeTree = before === null ? emptyTree() : await readDataTree(cwd, before);
-  const issues = [...treeIssues(config, afterTree), ...actorIssues(beforeTree, afterTree, actor)].sort(byPath);
+  const issues = [
+    ...treeIssues(config, afterTree),
+    ...actorIssues(beforeTree, afterTree, actor),
+    ...await ruleIssues(config, beforeTree, afterTree, actor, input.roleOf)
+  ].sort(byPath);
   if (issues.length === 0) return { ok: true };
   const commits = await commitsInRange(cwd, before, after);
   const revertCommit = treeIssues(config, beforeTree).length > 0 ? null : await commitRestoredData(cwd, before, after, revertMessage(actor, before, commits.map((commit) => commit.sha)));
@@ -9175,6 +9343,46 @@ var checkOnly = async (root, config, branch) => {
     `fix or delete the rows listed above on the ${branch} branch, then run: ${again}`
   );
 };
+var GUARD_FIX = "fix or delete the rows listed above on the data branch; put the workflows back with: node repostack.mjs functions sync && git push origin data";
+var isManaged = (path) => basename(path).startsWith("repostack-") && path.endsWith(".yml");
+var workflowIssues = (present, expected) => [
+  ...Object.entries(expected).flatMap(([path, content]) => {
+    const found = present[path];
+    if (found === void 0) return [{ path, message: "missing" }];
+    return found === content ? [] : [{ path, message: "differs from what node repostack.mjs functions sync generates" }];
+  }),
+  ...Object.keys(present).filter((path) => isManaged(path) && !Object.hasOwn(expected, path)).map((path) => ({ path, message: "not generated by node repostack.mjs functions sync" }))
+];
+var guardData = async (root, config) => {
+  const env = requireEnv(
+    ["REPOSTACK_DATA_DIR"],
+    "validate --guard runs on a schedule in GitHub Actions and",
+    "node repostack.mjs validate (without --guard) to check the local data branch"
+  );
+  const dataDir = resolve4(root, env.REPOSTACK_DATA_DIR ?? "");
+  const expected = generatedWorkflows(await projectFunctions(root), config).data;
+  const issues = [
+    ...await validateDataDir({ config, root: dataDir }),
+    ...workflowIssues(await readWorkflows(dataDir), expected)
+  ];
+  if (issues.length === 0) {
+    process.stdout.write("No problems: every row on the data branch is valid and its RepoStack workflows are the generated ones.\n");
+    return;
+  }
+  for (const issue of issues) process.stderr.write(`${issue.path}: ${issue.message}
+`);
+  throw new CommandError(`${plural(issues.length, "problem")} in the ${DATA_BRANCH} branch`, GUARD_FIX);
+};
+var pusherRole = (login) => {
+  const env = requireEnv(
+    ["GITHUB_TOKEN", "GITHUB_REPOSITORY"],
+    "the push touches a collection with row rules, so validate --revert asks GitHub for the role of the pusher and",
+    "regenerate the validate workflow: node repostack.mjs functions sync && git push origin data"
+  );
+  const [owner = "", repo = ""] = (env.GITHUB_REPOSITORY ?? "").split("/");
+  const apiUrl = process.env.GITHUB_API_URL;
+  return createRoleLookup({ owner, repo, token: env.GITHUB_TOKEN ?? "", ...apiUrl ? { apiUrl } : {} })(login);
+};
 var checkAndRevert = async (root, config) => {
   const branch = dataBranchFromEnv();
   const env = requireEnv(
@@ -9185,7 +9393,7 @@ var checkAndRevert = async (root, config) => {
   const dataDir = resolve4(root, env.REPOSTACK_DATA_DIR ?? "");
   const before = process.env.REPOSTACK_BEFORE;
   const after = env.REPOSTACK_AFTER ?? "";
-  const result = await validateAndRevert({ config, cwd: dataDir, before, after, actor: env.GITHUB_ACTOR ?? "" });
+  const result = await validateAndRevert({ config, cwd: dataDir, before, after, actor: env.GITHUB_ACTOR ?? "", roleOf: pusherRole });
   if (result.ok) {
     process.stdout.write(`No problems: the push ${after.slice(0, 7)} to ${branch} is valid.
 `);
@@ -9226,19 +9434,27 @@ var validate = {
     "",
     "With --revert (run by the generated GitHub Actions workflow on every push to the data branch):",
     "checks the push between REPOSTACK_BEFORE and REPOSTACK_AFTER in the data checkout at REPOSTACK_DATA_DIR.",
-    "Rows added by someone other than GITHUB_ACTOR are invalid. When the push is invalid it pushes one revert",
+    "Rows added by someone other than GITHUB_ACTOR are invalid. When the push touches a collection with row rules,",
+    "it asks GitHub for the role of GITHUB_ACTOR (with GITHUB_TOKEN and GITHUB_REPOSITORY) and rows the rules do not",
+    "allow are invalid too; github-actions[bot] (function jobs) is always allowed. When the push is invalid it pushes one revert",
     "commit with: git push origin <revert>:refs/heads/<data branch> (data branch: REPOSTACK_DATA_BRANCH or",
     "GITHUB_REF_NAME), prints the markdown report, writes it to repostack-report.md and appends it to the file",
-    "in GITHUB_STEP_SUMMARY, and exits 1. A rejected revert push also exits 1."
+    "in GITHUB_STEP_SUMMARY, and exits 1. A rejected revert push also exits 1.",
+    "",
+    "With --guard (run by the generated scheduled workflow on the default branch every six hours): checks every row",
+    "in the data checkout at REPOSTACK_DATA_DIR, and that its repostack-*.yml workflows are exactly the ones",
+    "functions sync generates, so a validate workflow edited or deleted on the data branch is caught. Exits 1 on any problem."
   ],
   options: {
     revert: { type: "boolean", description: "Revert an invalid push (GitHub Actions only)" },
+    guard: { type: "boolean", description: "Check the data branch rows and workflows (scheduled GitHub Actions only)" },
     branch: { type: "string", value: "branch", description: `Local branch to check without --revert (default ${DATA_BRANCH})` }
   },
   run: async ({ cwd, values }) => {
     const { root, config } = await loadProject(cwd);
     const branch = typeof values.branch === "string" ? values.branch : DATA_BRANCH;
     if (values.revert === true) await checkAndRevert(root, config);
+    else if (values.guard === true) await guardData(root, config);
     else await checkOnly(root, config, branch);
   }
 };

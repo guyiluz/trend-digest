@@ -55,6 +55,7 @@ this runbook"); a fix that changes GitHub or needs the person says so.
 |---|---|---|
 | Turning on Pages fails because the site already exists | `gh api repos/{owner}/{repo}/pages --jq .source` | `gh api --method PUT repos/{owner}/{repo}/pages -f "source[branch]=gh-pages" -f "source[path]=/"` |
 | Turning on Pages fails with a plan or upgrade message | `gh repo view --json visibility` says `PRIVATE` | Pages on a private repo needs GitHub Pro (personal) or Team or Enterprise (organization). Ask the person: upgrade, or make the repo public so anyone can read the data. Never make it public without their clear yes |
+| A push, `deploy` or `functions sync` fails with `push declined due to repository rule violations` | `gh api repos/{owner}/{repo}/collaborators/$(gh api user --jq .login)/permission --jq .role_name` | Only admins can push to `main` and `gh-pages` ([new-app.md](new-app.md) step 17). Ask an admin to run the command, or to make the person an admin. Never delete the ruleset to get past it |
 | Turning on Pages fails with 403 or 404 | `gh repo view --json viewerPermission` | Needs admin on the repo. Ask an owner to run [new-app.md](new-app.md) step 15 |
 | Pages status stays `building` for more than 10 minutes, or is `errored` | `gh api repos/{owner}/{repo}/pages/builds/latest --jq .error.message` | Deploy again (`node repostack.mjs deploy`); if the error repeats, show the message to the person |
 | The site URL gives 404 | `gh api repos/{owner}/{repo}/pages --jq .source.branch` and `git ls-remote origin gh-pages` | The source must be `gh-pages` and the branch must exist. Deploy, then wait for `built` |
@@ -64,7 +65,7 @@ this runbook"); a fix that changes GitHub or needs the person says so.
 
 | Symptom | Confirm | Fix |
 |---|---|---|
-| "GitHub did not accept the token" | Ask the person when the token was made and for which repo | The token expired, was revoked, or was not given this repo. Make a new one ([new-app.md](new-app.md) step 17) |
+| "GitHub did not accept the token" | Ask the person when the token was made and for which repo | The token expired, was revoked, or was not given this repo. Make a new one ([new-app.md](new-app.md) step 18) |
 | Sign-in fails for a member of an organization | The token page on github.com shows the token as pending | An organization admin must approve the token in the organization settings. `gh api "orgs/<owner>/members?role=admin" --jq '.[].login'` lists the admins to ask |
 | Sign-in fails for a collaborator on a personal-account repo | `gh repo view --json isInOrganization` prints `false` | Fine-grained tokens cannot reach a repo where you are only a collaborator. Use a classic token with the `repo` scope ([share.md](share.md) step 4) |
 | Sign-in fails for a new teammate | `gh api repos/{owner}/{repo}/invitations --jq '.[].invitee.login'` lists them | They have not accepted the invitation yet. Ask them to accept it |

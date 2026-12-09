@@ -1,4 +1,4 @@
-import { ConflictError, ForgeError, ValidationError, tokenSetupUrl } from './repostack.js'
+import { ConflictError, ForgeError, PermissionError, ValidationError, tokenSetupUrl } from './repostack.js'
 import { el, hebrewDate, isHttp, safeHtml } from './html.js'
 import { TOPICS, matchesTopic, scoreItem, topicWeights, topicsOf } from './topics.js'
 
@@ -14,6 +14,7 @@ const READ_KEY = 'trend-digest:read'
 const editionLabel = (row) => (row.time ? `${hebrewDate(row.date)}, מהדורת ${row.time}` : hebrewDate(row.date))
 
 const describe = (error) => {
+  if (error instanceof PermissionError) return `אין הרשאה: ${error.message}`
   if (error instanceof ValidationError) return error.issues.map((issue) => issue.message).join(', ')
   if (error instanceof ConflictError) return 'הסימון השתנה ממכשיר אחר. רעננתי, אפשר לנסות שוב.'
   return error.message
@@ -577,6 +578,13 @@ export function start(page, client) {
     for (const row of await safeList(db.marks)) marks.set(row.item, row)
   }
   const signIn = $('#sign-in')
+  if (client.github !== null) signIn.elements.username.value = `${client.github.owner}/${client.github.repo}`
+  const offerToPasswordManager = async (token) => {
+    if (!('PasswordCredential' in window)) return
+    try {
+      await navigator.credentials.store(new PasswordCredential({ id: signIn.elements.username.value, password: token }))
+    } catch {}
+  }
   const signedIn = async (session) => {
     signIn.hidden = true
     $('#app').hidden = false
@@ -608,8 +616,11 @@ export function start(page, client) {
     event.preventDefault()
     show('נכנס…', true)
     try {
-      await client.auth.signIn(signIn.elements.token.value.trim())
+      const token = signIn.elements.token.value.trim()
+      await client.auth.signIn(token, { remember: signIn.elements.remember.checked })
+      await offerToPasswordManager(token)
       signIn.reset()
+      if (client.github !== null) signIn.elements.username.value = `${client.github.owner}/${client.github.repo}`
       show('')
     } catch (error) {
       show(describe(error), true)

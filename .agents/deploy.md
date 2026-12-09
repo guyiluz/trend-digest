@@ -9,7 +9,7 @@ prints `Error:` and `Fix:` lines and exits 1 when it fails;
 
 | Command | What it does |
 |---|---|
-| `node repostack.mjs dev [--port 5173] [--as <login>]` | Serves `app/` on `http://127.0.0.1:5173/` with try-out data on the local `dev-data` branch |
+| `node repostack.mjs dev [--port 5173] [--as <login>] [--role <role>]` | Serves `app/` on `http://127.0.0.1:5173/` with try-out data on the local `dev-data` branch |
 | `node repostack.mjs init-data` | Creates the local `data` branch with its workflows |
 | `node repostack.mjs functions sync` | Writes the Actions workflows for `functions/` |
 | `node repostack.mjs deploy` | Publishes `app/` to the `gh-pages` branch of `origin` |
@@ -69,6 +69,11 @@ the first line; `--port 0` picks a free port.
 - `--as <login>` signs in as someone else, to try the app as them.
   Run a second server with `--port 0 --as <login>` next to your own;
   both use `dev-data`.
+- Your role is `admin`, as the repo owner; with `--as` it is `write`.
+  `--role <role>` sets it to `read`, `triage`, `write`, `maintain` or
+  `admin`, to try the collection rules as that role
+  ([data.md](data.md), "Who can change a row"):
+  `node repostack.mjs dev --port 0 --as omer --role maintain`.
 - Functions do not run in dev.
 
 ### The dev bridge
@@ -79,7 +84,7 @@ browser:
 
 | Operation | Body | Answer |
 |---|---|---|
-| `whoami` | `{}` | `{ "login", "name", "avatarUrl" }` |
+| `whoami` | `{}` | `{ "login", "name", "avatarUrl", "role" }` |
 | `head` | `{}` | the commit id of `dev-data`, as a JSON string |
 | `readDir` | `{ "dir": "data/<collection>" }` | `{ "head", "files": { "<path>": "<content>" } }` |
 | `readFile` | `{ "path": "data/<collection>/<id>.json" }` | `{ "head", "content" }`, `content` is `null` when missing |
@@ -121,7 +126,9 @@ on GitHub. `--branch dev-data` checks the try-out rows instead.
 On GitHub, the `repostack validate` workflow checks every push to
 `data`. A push is invalid when a row breaks its schema, a new row's
 `createdBy` is not the GitHub account that pushed (case does not
-matter), or an edit changes a row's `createdBy`. Then the workflow:
+matter), an edit changes a row's `createdBy`, or the pusher's role does
+not allow the change under the collection's rules ([data.md](data.md),
+"Who can change a row"). Then the workflow:
 
 1. Pushes one commit that puts `data/` back as it was before the push.
    Other files in the push stay.
@@ -130,8 +137,8 @@ matter), or an edit changes a row's `createdBy`. Then the workflow:
 
 GitHub runs the copy of this workflow in the pushed commit, so someone
 who pushes with git and the `workflow` scope can change it in the same
-push. Tokens from the app's token links cannot. `git log data --
-.github/workflows` shows any such change.
+push. Tokens from the app's token links cannot. The scheduled check
+below catches it, and `git log data -- .github/workflows` shows it.
 
 If the data was already invalid before the push, nothing is reverted;
 the run still fails and opens the issue. Actions cannot block a push, so
@@ -145,6 +152,18 @@ for the seconds before the revert lands `list()` throws
 | `.github/workflows/repostack-validate.yml` | `data` | Every push to `data` |
 | `.github/workflows/repostack-fn-<name>.yml`, change function | `data` | Pushes to `data` that touch `data/<collection>/` |
 | `.github/workflows/repostack-fn-<name>.yml`, cron function | `main` | The schedule, or `gh workflow run` |
+| `.github/workflows/repostack-guard.yml` | `main` | Every six hours, or `gh workflow run repostack-guard.yml` |
+
+`repostack-guard.yml` is the scheduled check. It runs
+`node repostack.mjs validate --guard` against the tip of `data`: every
+row must be valid, and the `repostack-*.yml` files on `data` must be
+exactly the ones `functions sync` generates. It runs from `main`, which
+only admins can push after [runbooks/new-app.md](runbooks/new-app.md)
+step 17, so a push to `data` cannot switch it off. On a problem it opens
+one issue, "RepoStack: the scheduled check of the data branch failed",
+and no second one while that is open. It reverts nothing: it cannot
+tell which push did it. Each run takes about a minute of Actions time,
+so about 120 minutes a month on a private repo.
 
 GitHub runs push workflows from the pushed branch and schedules from the
 default branch, so they are split. `node repostack.mjs functions sync` writes
