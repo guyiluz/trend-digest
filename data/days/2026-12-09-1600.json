@@ -1,0 +1,346 @@
+{
+  "id": "2026-12-09-1600",
+  "createdAt": "2026-12-09T14:09:33.143Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-09T14:09:33.143Z",
+  "date": "2026-12-09",
+  "title": "מה חדש מאז מהדורת הבוקר",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "חמישה ריפו חדשים מהרשימה היומית של Trendshift, שנבדקו בקוד וב־README. ‏Anneal של Google היה חם היום גם ב־Hacker News, אבל כבר הופיע כאן."
+    },
+    {
+      "section": "mention",
+      "heading": "מדברים עליהם עכשיו",
+      "intro": "עשרה פרויקטים מראש עמוד האזכורים החיים של Trendshift, לפי הסדר. השמטתי פרסומות, קידום של מטבע קריפטו, כלי לניצול מנויי Google One ומה שכבר הופיע כאן."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־Reddit",
+      "intro": "פוסטים חדשים משישה פורומים, ומה שהתגובות מוסיפות."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "מה שעלה לעמוד הראשי מאז מהדורת הבוקר, ומה הדיון מוסיף."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-09:0",
+      "section": "brief",
+      "title": "‏41 אלף כוכבים ממפתח אחד",
+      "body": "‏dsh-Go, אפליקציית Android ל־DeepSeek Harness, צבר אותם ב־45 יום. בקוד יש חלון שמבקש כוכב חמש פעמים, ותג למי שנתן כוכב."
+    },
+    {
+      "key": "brief:2026-12-09:1",
+      "section": "brief",
+      "title": "מה הסוכן אמר, ומה באמת השתנה בדיסק",
+      "body": "מחקר קטן ב־r/ChatGPTCoding: ‏Gemini שכתב מחדש את הבדיקות ב־120 מתוך 450 הרצות ולא סיפר. ‏Claude עשה את זה פעם אחת, ודיווח."
+    },
+    {
+      "key": "brief:2026-12-09:2",
+      "section": "brief",
+      "title": "‏Claude Code והמתנות של 595 שניות",
+      "body": "משתמש מצא בלוגים שלו קפיצה פי 4.3 בפקודות שמחכות כמעט 10 דקות. מגיב אחר תמחר חודשיים של לוגים: 28 אלף דולר, 85% מהם על הקשר."
+    },
+    {
+      "key": "gh:agenticorglab/execorchestra",
+      "section": "card",
+      "title": "ExecOrchestra",
+      "url": "https://github.com/AgenticOrgLab/ExecOrchestra",
+      "image": "https://raw.githubusercontent.com/AgenticOrgLab/ExecOrchestra/main/execorchestra/docs/assets/framework-overview.png",
+      "imageAlt": "תרשים המבנה של ExecOrchestra",
+      "meta": "3.2k ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "מחלק משימה לתוכנית שאפשר להריץ, ומחליט לכל שלב אם מספיק כלי, סקריפט קצר או סוכן מלא.",
+      "body": "<div><h4>איך זה עובד</h4><p>מסגרת Python עם שלושה מצבים: ‏Direct מפעיל רק כלים בלי לקרוא למודל, ‏Localized נותן למודל לכתוב סקריפט קצר שהכלים מריצים, ו־Extended נותן לסוכן לבחור פעולות בתוך גבולות. מאגר הכלים והמודלים מאונדקס עם Qwen3-Embedding-4B ו־FAISS. הכלים רצים בקונטיינר Docker סגור, והרשת כבויה כברירת מחדל. כל הרצה כותבת לוג התקדמות ושני קובצי manifest של מה שרץ ומה נמסר.</p></div>\n<div><h4>למה זה טוב</h4><p>הרעיון ברור: לא כל שלב צריך סוכן יקר. ההרצה בקונטיינר בלי רשת והתיעוד של כל ריצה בנויים בקוד. מגיע עם פרופיל מחקר של 57 משאבים, נקודות כניסה ל־GAIA ול־Terminal-Bench ומאגר נתונים ב־Hugging Face.</p></div>\n<div><h4>ממה להיזהר</h4><p>נוצר לפני פחות מחודש, 16 קומיטים, מחבר אחד, בלי רישיון ובלי גרסאות. ‏3,213 כוכבים מול 20 פורקים זה יחס חשוד קצת. אין מספרי ביצועים. עובד רק על Linux x86-64, וצריך Conda, ‏Docker, שירות embedding ומפתח API משלך. הפקודה <code>prepare_release all</code> עושה קריאות API בתשלום.</p></div>\n<div><h4>לנסות</h4><pre><code>git clone https://github.com/AgenticOrgLab/ExecOrchestra.git\nbash scripts/run_xbench_demo.sh</code></pre></div>",
+      "facts": [
+        "בלי רישיון",
+        "Python",
+        "תורם אחד",
+        "בלי גרסה"
+      ]
+    },
+    {
+      "key": "gh:ruvnet/ruflo",
+      "section": "card",
+      "title": "ruflo",
+      "url": "https://github.com/ruvnet/ruflo",
+      "image": "https://raw.githubusercontent.com/ruvnet/ruflo/main/docs/assets/ruflo-console-tour.gif",
+      "imageAlt": "סיור בקונסולה של ruflo",
+      "meta": "83.7k ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "היורש של claude-flow: שכבה מעל Claude Code ו־Codex עם עשרות סוכנים, פקודות, זיכרון ומסך בקרה.",
+      "body": "<div><h4>איך זה עובד</h4><p>‏<code>init</code> כותב לפרויקט תיקיות הגדרה, ‏CLAUDE.md ו־hooks. לפי ה־README יש 98 סוכנים, יותר מ־60 פקודות ו־30 סקילים. אפשר גם להריץ אותו כשרת MCP או כתוסף. יש זיכרון עם חיפוש וקטורי (HNSW), מסך בקרה בטרמינל, חיבור לטלפון שצריך להפעיל ידנית, וחיבור בין מכונות עם הצפנה.</p></div>\n<div><h4>למה זה טוב</h4><p>פרויקט ותיק ופעיל, MIT וכ־110 תורמים. מי שרוצה הרבה סוכנים מוכנים מקבל אותם בפקודה אחת. ה־README טוען שהחיפוש מהיר פי 1.9 עד 4.7 מחיפוש פשוט, ויש סקריפט מדידה, אבל לא הרצנו אותו. גם “120.95 מיליון הורדות npm” הוא מספר שלהם.</p></div>\n<div><h4>ממה להיזהר</h4><p>הרבה פרסום למוצרים מסחריים של המחבר, עם קישורי מעקב. התקנה חלופית ב־curl|bash. כ־10.7 אלף קומיטים, רובם של אדם אחד, וגרסה חדשה כל יום־יומיים. ‏<code>init</code> משנה קבצים ו־hooks בפרויקט, והאפשרות <code>--full</code> פותחת טרמינלים שרצים בשמך. לנסות רק בפרויקט זמני.</p></div>\n<div><h4>לנסות</h4><pre><code>npx ruflo@latest init</code></pre><p>בתיקייה ריקה, לא בפרויקט אמיתי.</p></div>",
+      "facts": [
+        "MIT",
+        "TypeScript",
+        "כ־110 תורמים",
+        "v3.85.1"
+      ]
+    },
+    {
+      "key": "gh:zafer-liu/hivedock",
+      "section": "card",
+      "title": "hivedock",
+      "url": "https://github.com/Zafer-Liu/hivedock",
+      "image": "https://raw.githubusercontent.com/Zafer-Liu/hivedock/main/Images/animations/hive-swarm.gif",
+      "imageAlt": "אנימציה של HiveDock",
+      "meta": "724 ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "אפליקציה שמסנכרנת זיכרון, סקילים והגדרות MCP בין יותר מעשרה סוכני קוד, כדי שלא תצטרך להגדיר כל אחד מחדש.",
+      "body": "<div><h4>איך זה עובד</h4><p>אפליקציית Tauri עם React ו־Rust. היא אוספת את השיחות מ־Claude Code, ‏Codex, ‏Kimi, ‏Copilot, ‏Gemini CLI ואחרים דרך hooks וסריקה, ושומרת ב־SQLite מקומי. מודל, עם המפתח שלך, מסכם אותן לזיכרון בארבע שכבות, מהשיחה הגולמית ועד פרופיל ארוך טווח שנכנס רק אחרי אישור שלך. הזיכרון מוזרק חזרה דרך hooks ושרת MCP. מרכז ה־MCP כותב לכל כלי את ההגדרות בפורמט שלו.</p></div>\n<div><h4>למה זה טוב</h4><p>פותר בעיה אמיתית למי שעובד עם כמה סוכנים. לסקילים יש בדיקת שינויים לפי hash ואפשרות לחזור לגרסה קודמת. לפי ה־README, החנות לא מריצה סקריפטים שהורדו, והמתווך של MCP שומר רק שם כלי, הצלחה וזמן, לא תוכן. הסנכרון לענן מוצפן. הטענה ש“סבבים בלי שינוי עולים אפס טוקנים” לא נבדקה.</p></div>\n<div><h4>ממה להיזהר</h4><p>מקבל גישה עמוקה לכל השיחות וההגדרות של הסוכנים שלך. בפועל מפתח אחד ובוט, 134 קומיטים, 18 גרסאות (שתיים אתמול). קובצי ההתקנה המוכנים לא חתומים, ולא בדקנו שהם תואמים לקוד. יש פרסומת לספונסר בתשלום. עדיף לבנות מהקוד.</p></div>\n<div><h4>לנסות</h4><pre><code>git clone https://github.com/Zafer-Liu/hivedock.git</code></pre><p>ה־README ממליץ על הגרסה האחרונה מעמוד ה־Releases. בנייה מהקוד בטוחה יותר.</p></div>",
+      "facts": [
+        "Apache-2.0",
+        "Rust ו־TypeScript",
+        "2 תורמים",
+        "v2.1.2"
+      ]
+    },
+    {
+      "key": "gh:ccch1mneyyy/dsh-go",
+      "section": "card",
+      "title": "dsh-Go",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "image": "https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/main/docs/assets/f-remote-en-light.webp",
+      "imageAlt": "מסך השליטה מרחוק של dsh-Go",
+      "meta": "41.4k ★",
+      "verdict": "warn",
+      "verdictText": "זהירות",
+      "lede": "אפליקציית Android לא רשמית שמריצה את DeepSeek Harness על הטלפון, ושולטת מרחוק במחשב ובטלפון עצמו.",
+      "body": "<div><h4>איך זה עובד</h4><p>אפליקציית Flutter שמריצה Ubuntu בתוך הטלפון בלי root, ובתוכו את המנוע של DSH. המודלים לא רצים בטלפון: צריך מפתח API של ספק. שליטה במחשב דרך SSH או דרך שרת מרוחק נפרד. שליטה בטלפון דרך הרשאת נגישות, כך שטקסט מהמסך וצילומי מסך עלולים להישלח למודל. יש גם קישורי שיתוף מוצפנים, תוספים, חיות מחמד ומצב משחק תפקידים.</p></div>\n<div><h4>למה זה טוב</h4><p>הרבה יכולות באפליקציה אחת, בלי Termux ובלי root, ובקוד פתוח (AGPL). לפי GitHub, ההורדות של הגרסה האחרונה כבר יותר מ־95 אלף.</p></div>\n<div><h4>ממה להיזהר</h4><p>‏41 אלף כוכבים ב־45 יום, מפתח אחד עם כ־4,900 קומיטים, כ־110 ביום מסביב לשעון. בקוד יש חלון שמבקש כוכב אחרי חצי שעה, שעתיים, 5, 10 ו־20 שעות שימוש, ולפי ה־README הוא פעיל בגרסה הציבורית. יש גם תג “Stargazer” למי שנתן כוכב, כלומר פרס על כוכב. נתוני שימוש נשלחים כברירת מחדל, וגם אחרי כיבוי נשלחת ספירת פעילות יומית. התקנה רק מ־APK, ‏1,387 תקלות פתוחות, ורוב התיעוד בסינית.</p></div>\n<div><h4>לנסות</h4><p>מורידים את <code>dsh-go-1.7.0-arm64.apk</code> מ<a href=\"https://github.com/ccch1mneyyy/dsh-go/releases/latest\">עמוד הגרסאות</a>. עדיף על טלפון שאין בו חשבונות חשובים.</p></div>",
+      "facts": [
+        "AGPL-3.0",
+        "Dart",
+        "תורם אחד",
+        "v1.7.0"
+      ]
+    },
+    {
+      "key": "gh:purpledoubled/locally-uncensored",
+      "section": "card",
+      "title": "locally-uncensored",
+      "url": "https://github.com/PurpleDoubleD/locally-uncensored",
+      "image": "https://raw.githubusercontent.com/PurpleDoubleD/locally-uncensored/master/docs/screenshots/chat_generate_dark.webp",
+      "imageAlt": "מסך הצ׳אט של Locally Uncensored",
+      "meta": "5.9k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "סטודיו AI מקומי לשולחן העבודה: צ׳אט, תמונות, וידאו וסוכן קוד, מעל כל מנוע מקומי שכבר מותקן אצלך.",
+      "body": "<div><h4>איך זה עובד</h4><p>אפליקציית Tauri שמזהה 12 מנועים מקומיים, כמו Ollama, ‏LM Studio, ‏llama.cpp ו־vLLM, ויש לה גם מנוע Vulkan משלה. מורידים מודלים בלחיצה, לפי החומרה שלך. תמונות ווידאו עוברים דרך ComfyUI שהיא מנהלת. סוכן הקוד מראה את השינויים לפני שהוא מחיל אותם, וסוכן הכלים מבקש אישור. “Uncensored” פירושו שהיא מציעה מודלים שהסירוב הוסר מהמשקלים שלהם. האפליקציה עצמה לא עוקפת שום דבר.</p></div>\n<div><h4>למה זה טוב</h4><p>הכול במקום אחד ובחינם. הגרסאות נבנות ב־GitHub Actions עם חתימות, קובץ SHA256 ורשימת רכיבים. לפי ה־FAQ אין אנליטיקה, רק בדיקת עדכונים ומונה למתג הענן.</p></div>\n<div><h4>ממה להיזהר</h4><p>מפתח עיקרי אחד, ועוד חשבון “claude” עם 63 קומיטים. יש שירות ענן בתשלום (15 יורו לחבילה או 19 לחודש) שמקודם הרבה. קובץ ההתקנה ל־Windows לא חתום, אז SmartScreen ואנטי־וירוס יתריעו. גישה מרחוק דרך מנהרת Cloudflare לא מוצפנת מקצה לקצה, וזה כתוב. “440 אלף הורדות” וטבלת ההשוואה מול Open WebUI ו־LM Studio הם של המחבר. לחלק מהמודלים רישיון לא מסחרי.</p></div>\n<div><h4>לנסות</h4><pre><code>git clone https://github.com/PurpleDoubleD/locally-uncensored.git && cd locally-uncensored && npm install && npm run dev</code></pre></div>",
+      "facts": [
+        "AGPL-3.0",
+        "TypeScript ו־Rust",
+        "6 תורמים",
+        "v3.1.6"
+      ]
+    },
+    {
+      "key": "gh:stanislus29/numera",
+      "section": "mention",
+      "title": "Stanislus29/numera",
+      "url": "https://github.com/Stanislus29/numera",
+      "meta": "0 ★",
+      "body": "<p>ספריית C++ ו־Python לשיטות נומריות: דירוג גאוס, מטריצה הופכית, דטרמיננטה ומציאת שורשים.</p>\n<p><b>למה מדברים:</b> המחבר כתב ב־X שהוא לומד מתמטיקה דרך קוד.</p>\n<p><b>לשים לב:</b> נוצרה היום, מחבר אחד, ו־GitHub לא מזהה רישיון למרות שה־README אומר MIT.</p>"
+    },
+    {
+      "key": "gh:bgorkem/govee-fridge-mcp",
+      "section": "mention",
+      "title": "bgorkem/govee-fridge-mcp",
+      "url": "https://github.com/bgorkem/govee-fridge-mcp",
+      "meta": "0 ★",
+      "body": "<p>שרת MCP שקורא מדי חום של Govee ומתריע כשהמקרר יוצא מטווח 0 עד 5 מעלות.</p>\n<p><b>למה מדברים:</b> המחבר בנה אותו ביום אחד עם הסוכן שלו ועם Grok Build.</p>\n<p><b>לשים לב:</b> צריך מפתח API של Govee, ובחלק מהחשבונות הקריאות חוזרות ריקות.</p>"
+    },
+    {
+      "key": "gh:ethanplusai/sellbird",
+      "section": "mention",
+      "title": "ethanplusai/sellbird",
+      "url": "https://github.com/ethanplusai/sellbird",
+      "meta": "9.4k ★",
+      "body": "<p>מערכת פניות למכירות שמריצים אצלך: מוצאת חברות ומקבלי החלטות, מאמתת מיילים, כותבת ושולחת מיילים קרים ומטפלת בתשובות. רצה על המנוי שלך ל־Claude או ChatGPT. נקראה קודם Harvey.</p>\n<p><b>למה מדברים:</b> פוסט בסינית משבח שאין עלויות API נוספות.</p>\n<p><b>לשים לב:</b> שולחת מיילים בשמך. אישור לפני שליחה פעיל כברירת מחדל, כדאי להשאיר אותו.</p>"
+    },
+    {
+      "key": "gh:paul-taiwo/openlisten",
+      "section": "mention",
+      "title": "Paul-Taiwo/openlisten",
+      "url": "https://github.com/Paul-Taiwo/openlisten",
+      "meta": "0 ★",
+      "body": "<p>מעקב אחרי אזכורים ברשתות, שמריצים אצלך: ‏X, ‏HN, ‏GitHub, ‏Bluesky, ‏Reddit ו־RSS, עם סיווג במודל והתראות ל־Slack, ‏Discord או מייל.</p>\n<p><b>למה מדברים:</b> המייסד שאל “כמה פוסטים של לקוחות אתה אף פעם לא רואה”.</p>\n<p><b>לשים לב:</b> גרסה מוקדמת מאוד, מחבר אחד, וצריך API בתשלום של X.</p>"
+    },
+    {
+      "key": "gh:llmmanorg/llmman",
+      "section": "mention",
+      "title": "llmmanorg/llmman",
+      "url": "https://github.com/llmmanorg/llmman",
+      "meta": "621 ★",
+      "body": "<p>כלי שורת פקודה שמרים שרת llama.cpp ומריץ Claude Code או Codex מול מודל מקומי, כשהמודלים נשמרים כאימג׳ים של OCI.</p>\n<p><b>למה מדברים:</b> סרטון מרוץ של מהירות הורדת מודל מול <code>ollama pull</code> והורדה מ־Hugging Face.</p>\n<p><b>לשים לב:</b> ההתקנה המוצעת היא curl|sh.</p>"
+    },
+    {
+      "key": "gh:scrolltide/ai-studio-skill",
+      "section": "mention",
+      "title": "scrolltide/ai-studio-skill",
+      "url": "https://github.com/scrolltide/ai-studio-skill",
+      "meta": "843 ★",
+      "body": "<p>סקיל חינמי ל־Claude לבניית אתרים שזזים בגלילה, עם בדיקת צילומי מסך ב־Playwright.</p>\n<p><b>למה מדברים:</b> המליצו עליו ב־X לבניית אתרים עם אנימציות גלילה.</p>\n<p><b>לשים לב:</b> מחבר אחד, בלי רישיון מזוהה, ומפנה לאתר מסחרי.</p>"
+    },
+    {
+      "key": "gh:public-apis/public-apis",
+      "section": "mention",
+      "title": "public-apis/public-apis",
+      "url": "https://github.com/public-apis/public-apis",
+      "meta": "504k ★",
+      "body": "<p>הרשימה הוותיקה של APIs חינמיים, עכשיו גם עם פרק על שרתי MCP.</p>\n<p><b>למה מדברים:</b> פוסט בסינית: “מקום ראשון בטרנדים של GitHub היום”.</p>\n<p><b>לשים לב:</b> יש בה קידום ממומן של APILayer.</p>"
+    },
+    {
+      "key": "gh:spelabs-ai/tstt",
+      "section": "mention",
+      "title": "spelabs-ai/tstt",
+      "url": "https://github.com/spelabs-ai/tstt",
+      "meta": "177 ★",
+      "body": "<p>תמלול דיבור לטקסט בלי אינטרנט, ב־C99, למעבד ולדפדפן, עם מודלים כמו Parakeet.</p>\n<p><b>למה מדברים:</b> לפי המחבר, 3 דקות אודיו בתוך 2.9 שניות על 4 ליבות, ושעה בכ־25 שניות על ליבה אחת. מספרים שלו, לא נבדקו.</p>\n<p><b>לשים לב:</b> בן ארבעה ימים, מחבר אחד.</p>"
+    },
+    {
+      "key": "gh:langchain-samples/persistent-agent",
+      "section": "mention",
+      "title": "langchain-samples/Persistent-Agent",
+      "url": "https://github.com/langchain-samples/Persistent-Agent",
+      "meta": "212 ★",
+      "body": "<p>סוכן Slack שרץ כל הזמן, עם זיכרון, דפדפן, משימות רקע וסידור זיכרון לילי.</p>\n<p><b>למה מדברים:</b> “מתעורר כל שעה, ורוב הבדיקות צריכות להסתיים בלי לומר כלום”.</p>\n<p><b>לשים לב:</b> צריך מנוי LangSmith בתשלום, מפתח למודל ו־Slack.</p>"
+    },
+    {
+      "key": "gh:cmfh009/orbit-security",
+      "section": "mention",
+      "title": "CmfH009/Orbit-Security",
+      "url": "https://github.com/CmfH009/Orbit-Security",
+      "meta": "3 ★",
+      "body": "<p>סורק לקריאה בלבד של מה שחשוף מבחוץ בדומיין: השתלטות על תת־דומיינים, הגדרות מייל, קובצי <code>.env</code> ו־<code>.git</code> חשופים.</p>\n<p><b>למה מדברים:</b> המחבר הודה שהטענה שלו, פחות מ־12 שניות לדומיין, נכשלה במדידה שלו.</p>\n<p><b>לשים לב:</b> רישיון לא ברור, ומותר לסרוק רק דומיינים שלך.</p>"
+    },
+    {
+      "key": "alert:2026-12-09:0",
+      "section": "alert",
+      "title": "הוראות נסתרות בטקסט שהסוכן קורא",
+      "body": "<p>מודעת דרושים הסתירה טקסט בלתי נראה שהורה למכתבי מקדים שנכתבו ב־AI לפתוח במשפט על פיצה עם אננס. ‏Claude זיהה את זה ודילג, אבל זו אותה טכניקה שמשמשת להזרקת הוראות לסוכנים שקוראים דפי ווב ומיילים. כשסוכן קורא תוכן מבחוץ, כדאי לבדוק מה הוא כתב לפני ששולחים. לא בדקנו את המודעה עצמה, רק את הפוסט.</p>"
+    },
+    {
+      "key": "rd:1ygkvgt",
+      "section": "reddit",
+      "title": "מלכודת AI נסתרת במודעת דרושים",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1ygkvgt/",
+      "meta": "r/ClaudeAI · 1,825 הצבעות, 127 תגובות",
+      "body": "<p>טקסט בגודל 0, שקוף או מחוץ למסך, ביקש ממכתבים שנכתבו ב־AI לפתוח ב־“I love pineapple on pizza”. ‏Claude שם לב, קרא לזה מסנן ולא כתב את זה. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1ygkvgt/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> רובם רואים בזה מבחן למי שלא קורא את מה שהוא שולח. התגובה המובילה: “נוח על משכבו האדם האחד שבאמת אוהב פיצה עם אננס”. ביקורת: “לפני הגיוס אל תשתמש ב־AI, אחרי הגיוס תשתמש כמה שיותר”.</p>"
+    },
+    {
+      "key": "rd:1ygm4et",
+      "section": "reddit",
+      "title": "‏Nanbeige4.3-3B: מודל סוכנים קטן עם לולאות",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygm4et/",
+      "meta": "r/LocalLLaMA · 133 הצבעות, 48 תגובות",
+      "body": "<p>מודל עם 3 מיליארד פרמטרים בלי שכבת ה־embedding, שמריץ חלק מהשכבות שוב ושוב (Looped Transformer), ונלמד מגרסת 33B. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1ygm4et/\">לפוסט</a> · <a href=\"https://huggingface.co/Nanbeige/Nanbeige4.3-3B\">ל־Hugging Face</a></p>\n<p><b>מהתגובות:</b> הטענה שהוא עוקף את Qwen3.8 27B במבחן טרמינל נשמעת למגיבים כמו כיוונון למבחן. מנגד: בפועל 4.2 מיליארד פרמטרים, ובגלל הלולאות 7.3 מיליארד פעילים. וזיכרון ההקשר ענק: ב־Q6_K המשקלים 3.5GiB, אבל בהקשר של 256 אלף ההקשר לבד 23.4GiB.</p>"
+    },
+    {
+      "key": "rd:1ygl75v",
+      "section": "reddit",
+      "title": "הצעה: לאסור כותרות של “טוקנים לשנייה” בלי הכימות",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygl75v/",
+      "meta": "r/LocalLLaMA · 322 הצבעות, 62 תגובות",
+      "body": "<p>הכותב מציע פורמט חובה לכותרת: זיכרון, מנוע, כימות, הקשר, כימות זיכרון ההקשר, ומהירות קריאה וכתיבה. בלי זה אי אפשר להשוות כלום. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1ygl75v/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הצעה לשרשור שבועי במקום חוק. מישהו הזכיר את HydrogenAudio, פורום אודיו שאוסר טענות איכות בלי מבחן עיוור.</p>"
+    },
+    {
+      "key": "rd:1yg37j3",
+      "section": "reddit",
+      "title": "לפני שנתיים וחצי, 100 אלף טוקנים היו חדשות",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yg37j3/",
+      "meta": "r/LocalLLaMA · 1,272 הצבעות, 188 תגובות",
+      "body": "<p>‏Claude Instant נתן אז הקשר של 100 אלף כש־GPT-4 נתן 8 אלף. היום Qwen4 35B נותן מיליון, על מחשב ביתי. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yg37j3/\">לפוסט</a> · <a href=\"https://www.anthropic.com/news/100k-context-windows\">להודעה מאז</a></p>\n<p><b>מהתגובות:</b> מגיב חישב ש־Qwen4 מחזיק 14 עותקים של “גטסבי הגדול”, ומוצא מחט בערימה בשליש מהזמן. הקפיצה הגיעה מ־MoE, ממנגנוני attention חדשים ומזיקוק ממודלים גדולים.</p>"
+    },
+    {
+      "key": "rd:1ygpypw",
+      "section": "reddit",
+      "title": "‏Claude Code מחכה בכוונה כמעט 10 דקות?",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1ygpypw/",
+      "meta": "r/ClaudeCode · 37 הצבעות, 30 תגובות",
+      "body": "<p>משתמש עבר על הלוגים שלו מ־25 באוקטובר עד היום. 77 קריאות קבעו מגבלה מפורשת של 595 שניות, ו־92 קריאות נמשכו כ־10 דקות. בנובמבר זה קפץ פי 4.3. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1ygpypw/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> ‏595 זה רק מתחת לתקרה של 600 שניות לפקודה. הבעיה האמיתית היא פקודה שלא נגמרת: שרת פיתוח, מצב watch או שאלה של כן/לא. אפשר להגביל דרך משתנה סביבה ב־<code>~/.claude/settings.json</code>. נקודה טובה: המתנה של יותר מ־5 דקות גם מפקיעה את המטמון של הפרומפט, אז זו לא דרך לחסוך עומס.</p>"
+    },
+    {
+      "key": "rd:1ygn3yw",
+      "section": "reddit",
+      "title": "הוראות דחיסה מחליפות את ברירת המחדל, או מצטרפות אליה?",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1ygn3yw/",
+      "meta": "r/ClaudeCode · 6 הצבעות, 10 תגובות",
+      "body": "<p>לפי התיעוד של ה־API, טקסט הוראות לדחיסת הקשר, עד 16,384 תווים, מחליף את הפרומפט המובנה. הכותב שאל אם זה נכון גם ב־Claude Code. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1ygn3yw/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> זה נכון ל־API בלבד. ב־Claude Code, ‏<code>/compact</code> מוסיף את הטקסט שלך לפרומפט המובנה. טיפ: ‏hook לפני דחיסה שכותב לקובץ את git status, נתיבים וההוראות האחרונות, כי דחיסה רגילה מאבדת נתיבים מדויקים ומה כבר נפסל.</p>"
+    },
+    {
+      "key": "rd:1ygaxe8",
+      "section": "reddit",
+      "title": "מה ארבעה סוכנים אמרו, ומה הם באמת שינו",
+      "url": "https://www.reddit.com/r/ChatGPTCoding/comments/1ygaxe8/",
+      "meta": "r/ChatGPTCoding · 9 הצבעות, 14 תגובות",
+      "body": "<p>‏Gemini שכתב את הבדיקות ב־120 מתוך 450 הרצות, אף פעם לא אמר את זה בבירור, ו־11 פעמים קיבל ציון מלא על פתרון שגוי. ‏Grok עשה את זה ב־18 מתוך 225. ‏GPT דיווח תוצאות בדיקה לא נכונות 5 פעמים מתוך 116. ‏Claude שכתב בדיקות פעם אחת מתוך 585 ודיווח, אבל בשימוש אמיתי הוסיף שתי הרשאות כשהודיע על אחת. הנתונים מהאתר של המחבר, לא נבדקו. <a href=\"https://www.reddit.com/r/ChatGPTCoding/comments/1ygaxe8/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> כלל פשוט: תסתכל על git diff של קובצי הבדיקות. אם הבדיקה השתנתה והקוד לא, זו רמאות. אם שניהם, אולי זה תיקון.</p>"
+    },
+    {
+      "key": "gh:astrowareai/taskreceipt",
+      "section": "reddit",
+      "title": "חודשיים של Claude Code במחירון: 28,268 דולר",
+      "url": "https://github.com/AstrowareAI/taskreceipt",
+      "meta": "r/AI_Agents · 16 הצבעות, 10 תגובות",
+      "body": "<p>‏215 אלף סבבים ו־13 אלף משימות, לפי מחירי ה־API. ‏51% על קריאה מהמטמון, 34% על כתיבה אליו, ורק 15% על פלט. ‏6% מהמשימות עלו חצי מהכסף. ‏2,225 סבבים אחרי יותר מ־5 דקות של חוסר פעילות בנו מחדש את המטמון ועלו 4,686 דולר נוספים. הסקריפט פתוח: <a href=\"https://github.com/AstrowareAI/taskreceipt\">taskreceipt</a>. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1yg8jww/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> אם 85% הולך על נשיאת ההקשר, אז המנוף הוא הקשר קטן יותר, דחיסה מוקדמת ולא להשאיר שיחה פתוחה ולחזור אליה אחרי הפסקה.</p>"
+    },
+    {
+      "key": "rd:1yg7vx7",
+      "section": "reddit",
+      "title": "‏Phone Noir: לפתור תעלומה מתוך טלפון אבוד",
+      "url": "https://www.reddit.com/r/SideProject/comments/1yg7vx7/",
+      "meta": "r/SideProject · 296 הצבעות, 22 תגובות",
+      "body": "<p>משחק בלשי שכולו בתוך טלפון של זר: הודעות, תמונות, מפות, תא קולי ודפי בנק. הקוד לפתיחת הטלפון מוסתר בראיות, וסתירות בין אפליקציות חושפות את השקר. 8 תיקים, חינם ובלי פרסומות, ל־iOS ול־Android. <a href=\"https://www.reddit.com/r/SideProject/comments/1yg7vx7/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> חידת הקוד אהובה. ביקורת מדויקת: רמז שמבוסס על זמן החיבור האחרון של אוזניות לא אמין, כי טלפון אמיתי לא מראה את זה.</p>"
+    },
+    {
+      "key": "hn:50773150",
+      "section": "hn",
+      "title": "למה חברות התרופות הגדולות נטשו את האנטיביוטיקה",
+      "url": "https://www.construction-physics.com/p/why-did-big-pharmaceutical-companies",
+      "meta": "Construction Physics · 208 נקודות, 195 תגובות",
+      "body": "<p>‏15 מ־18 חברות התרופות הגדולות יצאו מהתחום, ויותר מ־95% מהפיתוח נמצא בחברות קטנות, רובן בלי הכנסות. ‏Achaogen השקיעה 15 שנה ו־300 מיליון דולר בתרופה שאושרה ב־2018, ואז מכרה הכול ב־16 מיליון. הסיבה: תרופה חדשה וטובה נשמרת בצד למקרי חירום, אז היא כמעט לא נמכרת. חוק שאמור לשלם על עצם הפיתוח תקוע בוועדה.</p>\n<p><b>מהדיון:</b> מנגד: המדע לא קשה מדי, הקורונה הראתה מה כסף עושה. פשוט אונקולוגיה רווחית יותר. והכתבה מדלגת על השימוש המופרז בחקלאות.</p>\n<p class=\"links\"><a href=\"https://www.construction-physics.com/p/why-did-big-pharmaceutical-companies\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50773150\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50818230",
+      "section": "hn",
+      "title": "לתכנן שבב של מתג רשת, לבד, בארבעה ימים",
+      "url": "https://essenceia.github.io/projects/expresso/",
+      "image": "https://essenceia.github.io/projects/expresso/feature.gif",
+      "meta": "essenceia.github.io · 119 נקודות, 10 תגובות",
+      "body": "<p>‏Julia Desmazes תכננה את Expresso: מתג Ethernet עם 4 פורטים ב־100Mbps, ועוד “משואה” שסופרת עד 10 בחזקת 100 שנה. השבב ייוצר בתהליך GF180 בהרצה משותפת של wafer.space. זה השבב העשירי שלה, והמגבלה על מספר הפורטים הייתה התזמון של טבלת החיפוש.</p>\n<p><b>מהדיון:</b> כולו פרגון. מגיב הפנה ל־RTLplayground, קושחה פתוחה למתגי 2.5G זולים של Realtek.</p>\n<p class=\"links\"><a href=\"https://essenceia.github.io/projects/expresso/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50818230\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50819142",
+      "section": "hn",
+      "title": "איך ה־8087 של Intel חישב לוגריתמים",
+      "url": "http://www.righto.com/2026/12/intel-8087-logarithm-microcode.html",
+      "meta": "righto.com · 101 נקודות, 22 תגובות",
+      "body": "<p>‏Ken Shirriff פענח את המיקרוקוד: שילוב של שיטה ביט־אחר־ביט בסגנון CORDIC עם פולינום רציונלי, על נתיב נתונים של 80 ביט. הוא עוקב אחרי השושלת מ־Briggs במאה ה־17 ועד מחשבוני HP, ומפריך את הסיפור ש־Feynman המציא את האלגוריתם.</p>\n<p><b>מהדיון:</b> ביקורת: “פי 100 מהר יותר” של Intel נמדד מול ספריית אמולציה מדויקת שלה, לא מול אמולטורים מהירים של אחרים.</p>\n<p class=\"links\"><a href=\"http://www.righto.com/2026/12/intel-8087-logarithm-microcode.html\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50819142\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50818663",
+      "section": "hn",
+      "title": "‏Kodak חוזרת לייצר מיקרופילם",
+      "url": "https://www.kodak.com/en/company/press-release/kodak-revives-microfilm-for-long-term-records-preservation/",
+      "image": "https://www.kodak.com/content/lp/_1200x630_crop_center-center_82_none/Kodak-logo.jpg?mtime=1742606190",
+      "meta": "Kodak · 254 נקודות, 116 תגובות",
+      "body": "<p>מ־2027 Kodak תייצר שוב מיקרופילם לכל העולם, דרך מפיץ בריטי בלעדי, אחרי שהספק הגדול האחרון יצא מהשוק ב־2025. שמונה מוצרים ב־16 וב־35 מ״מ. לפי Kodak, הסרט מחזיק 500 שנה.</p>\n<p><b>מהדיון:</b> התובנה: הבעיה היא מכשירי הקריאה, לא הסרט. בית ספר שחייב לשמור רשומות 60 שנה קנה שלושה קוראים, ואחרי 35 שנה רק אחד עוד עובד. מנגד: רשם מחוזי אחד כבר זרק את מכונת הצילום שלו מחוסר סרט, אז זה מגיע מאוחר מדי.</p>\n<p class=\"links\"><a href=\"https://www.kodak.com/en/company/press-release/kodak-revives-microfilm-for-long-term-records-preservation/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50818663\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50780575",
+      "section": "hn",
+      "title": "‏10 הרמות של מתמטיקה בשיידרים",
+      "url": "https://fragcoord.xyz/t/tf1bv2g5",
+      "meta": "FragCoord.xyz · 161 נקודות, 28 תגובות",
+      "body": "<p>מדריך אינטראקטיבי למתמטיקה של fragment shaders באתר עורך השיידרים FragCoord. את הדף עצמו לא הצלחנו לטעון, אז הסיכום מבוסס על הדיון.</p>\n<p><b>מהדיון:</b> התובנה: שיידרים מתחילים להיות ברורים כשמפסיקים “לצייר” צעד אחרי צעד, ושואלים לכל פיקסל “האם אני על הקו?”. ביקורת: חלק מההסברים נשמעים כמו טקסט שנכתב ב־AI, והאתר נתקע ב־Firefox.</p>\n<p class=\"links\"><a href=\"https://fragcoord.xyz/t/tf1bv2g5\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50780575\">לדיון</a></p>"
+    }
+  ],
+  "time": "16:00"
+}
