@@ -1,0 +1,286 @@
+{
+  "id": "2026-12-09-2200",
+  "createdAt": "2026-12-09T20:07:16.650Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-09T20:07:16.650Z",
+  "date": "2026-12-09",
+  "title": "מה חדש מאז מהדורת אחר הצהריים",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "שלושה ריפו חדשים מהרשימה היומית של Trendshift, שנבדקו מול GitHub וה־README. ‏sculta, שגם הוא ברשימה, הוא בעצם forma שהופיע כאן כבר, בשם חדש."
+    },
+    {
+      "section": "mention",
+      "heading": "מדברים עליהם עכשיו",
+      "intro": "עשרה פרויקטים מראש עמוד האזכורים החיים של Trendshift, לפי הסדר. השמטתי פרסומות, ריפו בלי תוכן, טופס הרשמה שאינו קוד ומה שכבר הופיע כאן."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־Reddit",
+      "intro": "פוסטים חדשים מארבעה פורומים, ומה שהתגובות מוסיפות. ב־r/ChatGPTCoding וב־r/SideProject לא מצאתי משהו חדש ששווה."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "מה שעלה לעמוד הראשי מאז המהדורה הקודמת, ומה הדיון מוסיף."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-09:0",
+      "section": "brief",
+      "title": "מודל פתוח השתווה ל־Claude Mythos 5 בתקיפת סייבר",
+      "body": "המכון הבריטי לבטיחות AI מדד את Kimi K3.1 Pro על שלושה טווחי תקיפה מדומים: הוא סיים את המסלול המלא ב־3 מתוך 10 ניסיונות, מול 2 מתוך 10 ל־Mythos, ולא סירב לאף משימה."
+    },
+    {
+      "key": "brief:2026-12-09:1",
+      "section": "brief",
+      "title": "‏Qwen4-Air בדרך?",
+      "body": "השם <code>qwen4-air</code> הופיע בריפו של Qwen לשימוש במחשב, עם ציון 80.11 על 61 מתוך 100 משימות. ב־r/LocalLLaMA מקווים שזה יורש למודל בגודל שרץ בבית."
+    },
+    {
+      "key": "brief:2026-12-09:2",
+      "section": "brief",
+      "title": "‏“4% חבלה” ב־Claude Code",
+      "body": "מנכ״ל Ligandal פרסם מבחן בשם NERFAudit שלפיו כ־41 מכל 1,000 סבבי כתיבה הם “חבלה”. ‏Anthropic מכחישה, והוא עצמו מודה שזו תצפית ולא ניסוי מבוקר."
+    },
+    {
+      "key": "gh:hindsightai/hindsight",
+      "section": "card",
+      "title": "hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "image": "https://raw.githubusercontent.com/hindsightai/hindsight/main/hindsight-docs/static/img/hindsight-benchmarks.png",
+      "imageAlt": "גרף ההשוואה של Hindsight במבחן LongMemEval",
+      "meta": "68.2k ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "שרת זיכרון לסוכנים: שומר מה שקרה, מוצא אותו כשצריך, ומסיק ממנו “תובנות” לאורך זמן.",
+      "body": "<div><h4>איך זה עובד</h4><p>שרת Python עם Postgres ושלוש פעולות: ‏retain (מודל שפה מחלץ זיכרונות ושומר אותם ב“בנקים”), ‏recall (חיפוש בזיכרונות) ו־reflect (תשובה שמתחשבת ב“אופי” שהוגדר לבנק). מעל הזיכרונות הגולמיים הוא בונה תצפיות ו“מודלים מנטליים”. יש ממשק ניהול, כלי MCP, ספריות ל־Python, ‏Node ו־Go, ו־CLI. צריך ספק מודל, ויש תמיכה גם במודלים מקומיים כמו Ollama ו־LM Studio.</p></div>\n<div><h4>למה זה טוב</h4><p>פרויקט פעיל מאוד: כ־4,500 קומיטים, כ־290 תורמים וגרסה חדשה כמעט כל שבוע (האחרונה v1.3.1 ב־2 בדצמבר). ה־README טוען לתוצאה הטובה ביותר במבחן הזיכרון LongMemEval מול ספקי זיכרון אחרים, ושאוניברסיטת Virginia Tech שחזרה אותה. אלה מספרים שלהם, לא בדקנו.</p></div>\n<div><h4>ממה להיזהר</h4><p>‏68 אלף כוכבים בכ־13 חודשים, הרבה לכלי תשתית, ולא הצלחנו לבדוק את קצב הכוכבים. ה־README דוחף את השירות בענן בתשלום. חלק מהספקים שלו משתמשים במנוי הצרכני שלך ל־Claude Code, ‏Codex או Copilot, וזה עלול להפר את תנאי השימוש שלהם. טענה על שימוש בחברות Fortune 500 בלי הוכחה.</p></div>\n<div><h4>לנסות</h4><pre><code>pip install hindsight-api</code></pre><p>אחר כך צריך מפתח למודל במשתנה <code>HINDSIGHT_API_LLM_API_KEY</code>.</p></div>",
+      "facts": [
+        "MIT",
+        "Python",
+        "כ־290 תורמים",
+        "v1.3.1"
+      ]
+    },
+    {
+      "key": "gh:usemoss/moss",
+      "section": "card",
+      "title": "moss",
+      "url": "https://github.com/usemoss/moss",
+      "image": "https://raw.githubusercontent.com/usemoss/moss/main/assets/moss-inference.svg",
+      "imageAlt": "תרשים המבנה של Moss Inference",
+      "meta": "3.5k ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "מודל שפה מהיר עם חיפוש מובנה, לסוכנים קוליים: החיפוש והמודל רצים על אותן מכונות כדי לחסוך זמן.",
+      "body": "<div><h4>איך זה עובד</h4><p>שולחים בקשה ל־API שתואם ל־OpenAI, עם רשימת אינדקסים. השרת מחפש בהם, מוסיף את התוצאות לפרומפט, והמודל <code>moss/fastlane-1</code> עונה. הריפו מכיל רק את ספריות הלקוח, דוגמאות וחיבורים. השרת והמודל עצמם סגורים. הספריות יכולות גם להריץ חיפוש אצלך, בלי השירות.</p></div>\n<div><h4>למה זה טוב</h4><p>לפי ה־README, ‏fastlane-1 במקום הראשון מתוך 31 בטבלת CALLM של Bluejay Labs: ‏64.5% הצלחה מול 53.3% ל־Claude Haiku 5.5, וזמן תגובה של 242 מילישניות. מספרים שהם מסרו. הם גם מציינים שזמן התגובה של מתחרה אחד נמדד אחרת, אז ההשוואה לא מדויקת. מגובה ב־Y Combinator.</p></div>\n<div><h4>ממה להיזהר</h4><p>החלק החשוב סגור ובתשלום, וצריך חשבון וקרדיטים. הרישיון מבלבל: ‏GitHub מציג BSD, אבל הספריות תחת PolyForm Shield, שאינו קוד פתוח מלא. ספריית ה־Python שולחת נתוני שימוש ומסנכרנת אינדקסים לענן, וזה כתוב אצלם. ב־7 בדצמבר המוצר שינה כיוון מספריית חיפוש לשירות מודל.</p></div>\n<div><h4>לנסות</h4><pre><code>pip install moss</code></pre></div>",
+      "facts": [
+        "PolyForm Shield",
+        "Python ‏/ Rust",
+        "39 תורמים",
+        "v0.17.0"
+      ]
+    },
+    {
+      "key": "gh:langbot-app/langbot",
+      "section": "card",
+      "title": "LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "image": "https://raw.githubusercontent.com/langbot-app/LangBot/master/res/langbot-overview.png",
+      "imageAlt": "סקירה של LangBot",
+      "meta": "20.5k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "פלטפורמה אחת לבוטים עם AI בכל אפליקציות הצ׳אט: ‏Discord, ‏Telegram, ‏Slack, ‏WeChat ועוד.",
+      "body": "<div><h4>איך זה עובד</h4><p>שרת Python עם ממשק ניהול בדפדפן. כל הודעה עוברת “צינור” שאתה מגדיר: למודל שפה, או לסוכן חיצוני כמו Dify, ‏n8n או Langflow. יש מאגר ידע מובנה, מערכת תוספים עם חנות, תמיכה ב־MCP, ועורך זרימות עבודה בגרסת בטא.</p></div>\n<div><h4>למה זה טוב</h4><p>בן ארבע שנים, Apache-2.0, יותר מ־100 תורמים וכ־6,400 קומיטים. גרסה 4.12.1 יצאה אתמול. קוד אחד לעשר פלטפורמות צ׳אט, במקום בוט נפרד לכל אחת.</p></div>\n<div><h4>ממה להיזהר</h4><p>הוא שולח נתוני שימוש לשרת שלהם: ספירת קריאות, פקודות ופעולות במאגר הידע. לפי מסמך פנימי, בלי תוכן של משתמשים. אפשר לכבות עם <code>space.disable_telemetry</code>. ההתקנה המוצעת מורידה סקריפט ומריצה אותו ישר, אז כדאי לקרוא אותו קודם, או להשתמש ב־Docker. צריך מפתח למודל, בדרך כלל בתשלום.</p></div>\n<div><h4>לנסות</h4><pre><code>curl -fsSL https://langbot.app/install.sh | bash</code></pre><p>או מתיקיית <code>docker</code>: ‏<code>docker compose --profile all up -d</code></p></div>",
+      "facts": [
+        "Apache-2.0",
+        "Python",
+        "100+ תורמים",
+        "v4.12.1"
+      ]
+    },
+    {
+      "key": "gh:cyberpanda/rules",
+      "section": "mention",
+      "title": "cyberpanda/rules",
+      "url": "https://github.com/cyberpanda/rules",
+      "meta": "0 ★",
+      "body": "<p>כללי זיהוי לשתי פרצות חדשות בשרת IIS של Microsoft, ‏NemesIIS ו־iis2bleed.</p>\n<p><b>למה מדברים:</b> המחבר הבטיח ב־X עוד כללים בקרוב.</p>\n<p><b>לשים לב:</b> נוצר היום, בלי README ובלי רישיון.</p>"
+    },
+    {
+      "key": "gh:bmcreations/loupe",
+      "section": "mention",
+      "title": "bmcreations/loupe",
+      "url": "https://github.com/bmcreations/loupe",
+      "meta": "22 ★",
+      "body": "<p>מזרים מכשירי Android, אמולטורים וסימולטורים של iOS מה־Mac לדפדפן ב־60 פריימים לשנייה, וסוכנים יכולים לשלוט בהם דרך CLI, ‏MCP או HTTP.</p>\n<p><b>למה מדברים:</b> המחבר הגיב לפוסט על בדיקות אפליקציות עם סוכנים: “גם את זה אפשר עם loupe”.</p>\n<p><b>לשים לב:</b> מחבר אחד.</p>"
+    },
+    {
+      "key": "gh:jheesbrough/swarm-based-code-review",
+      "section": "mention",
+      "title": "Jheesbrough/swarm-based-code-review",
+      "url": "https://github.com/Jheesbrough/swarm-based-code-review",
+      "meta": "0 ★",
+      "body": "<p>מסמך תכנון לסוקר קוד שמריץ נחיל של קריאות למודל, עם CLI, פרסום ב־GitHub ותוסף ל־Claude Code.</p>\n<p><b>למה מדברים:</b> “להריץ סקירת קוד בכל שלב בפיתוח, לא רק בסוף”.</p>\n<p><b>לשים לב:</b> רק מפרט, אין קוד. נוצר היום.</p>"
+    },
+    {
+      "key": "gh:zazai840/design-interview",
+      "section": "mention",
+      "title": "Zazai840/design-interview",
+      "url": "https://github.com/Zazai840/design-interview",
+      "meta": "1 ★",
+      "body": "<p>סקיל לסוכן שמראיין אותך כמו מעצב מוצר בכיר, וכותב מערכת עיצוב שמבוססת רק על הטעם שלך.</p>\n<p><b>למה מדברים:</b> “ככה אפליקציות שנבנו ב־AI ירגישו שונות”.</p>\n<p><b>לשים לב:</b> נוצר היום, מחבר אחד, בלי רישיון.</p>"
+    },
+    {
+      "key": "gh:wpopenclaw/tierwiseai",
+      "section": "mention",
+      "title": "WPOpenClaw/TierWiseAI",
+      "url": "https://github.com/WPOpenClaw/TierWiseAI",
+      "meta": "0 ★",
+      "body": "<p>כלי כיוונון אוטומטי להרצת מודלי MoE ב־llama.cpp על כרטיס קטן.</p>\n<p><b>למה מדברים:</b> המחבר מצא שלושה באגים על לפטופ עם 6GB והריץ עליו Qwen3-30B.</p>\n<p><b>לשים לב:</b> גרסת אלפא. ה־README עצמו אומר שאין מדידות מהירות ושהחלק של הכרטיס לא נבדק.</p>"
+    },
+    {
+      "key": "gh:qwenlm/qwen-code",
+      "section": "mention",
+      "title": "QwenLM/qwen-code",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "meta": "31.2k ★",
+      "body": "<p>סוכן קוד פתוח לטרמינל של צוות Qwen, גם לעורכים ולדפדפן.</p>\n<p><b>למה מדברים:</b> משתמש כתב שסוכן Hermes “חזק מאוד” עם Qwen4.</p>\n<p><b>לשים לב:</b> יותר מ־2,600 תקלות פתוחות.</p>"
+    },
+    {
+      "key": "gh:nyszyedel/sprig-mcp",
+      "section": "mention",
+      "title": "nyszyedel/sprig-mcp",
+      "url": "https://github.com/nyszyedel/sprig-mcp",
+      "meta": "0 ★",
+      "body": "<p>שרת MCP בקובץ Rust אחד, שנותן לסוכן לבדוק אפליקציית Spring Boot שרצה דרך נקודות ה־Actuator.</p>\n<p><b>למה מדברים:</b> גרסה 0.3 יצאה. בהדגמה Claude Code מגלה תוך 10 שניות למה משתמש רגיל יכול למחוק נקודת ניהול.</p>\n<p><b>לשים לב:</b> נוצר היום, מחבר אחד.</p>"
+    },
+    {
+      "key": "gh:twitter/twemoji",
+      "section": "mention",
+      "title": "twitter/twemoji",
+      "url": "https://github.com/twitter/twemoji",
+      "meta": "17.8k ★",
+      "body": "<p>ספריית האימוג׳י הוותיקה של Twitter.</p>\n<p><b>למה מדברים:</b> משתמש ב־X מבקש כבר 592 יום לשנות את אימוג׳י הטרול, ופתח בקשת שינוי.</p>\n<p><b>לשים לב:</b> שירות ההפצה הישן שלה נסגר.</p>"
+    },
+    {
+      "key": "gh:block/ghost",
+      "section": "mention",
+      "title": "block/ghost",
+      "url": "https://github.com/block/ghost",
+      "meta": "129 ★",
+      "body": "<p>כלי של Block שנותן לסוכני קוד הנחיות מותג, בתיקיית קבצי markdown בשם <code>.ghost</code>.</p>\n<p><b>למה מדברים:</b> “AI מעצב משהו סביר תוך שניות. אבל האם זה נראה כמו אנחנו?”</p>\n<p><b>לשים לב:</b> תצוגה מוקדמת, צפויים שינויים שוברים.</p>"
+    },
+    {
+      "key": "gh:zhulinsen/daily_stock_analysis",
+      "section": "mention",
+      "title": "ZhuLinsen/daily_stock_analysis",
+      "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+      "meta": "77k ★",
+      "body": "<p>מערכת שמנתחת מניות עם מודל שפה ושולחת דוח יומי לצ׳אט ולמייל.</p>\n<p><b>למה מדברים:</b> פוסט בסינית שמונה את היכולות: מגמות שוק, חדשות, ניתוח גרפים וסיכונים.</p>\n<p><b>לשים לב:</b> כלי ניתוח, לא ייעוץ השקעות. לא בדקנו אם צריך API בתשלום.</p>"
+    },
+    {
+      "key": "rd:1ygs5f9",
+      "section": "reddit",
+      "title": "מבחן שמאשים את Claude Code ב“חבלה”",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1ygs5f9/",
+      "meta": "r/ClaudeAI · 8 הצבעות, 14 תגובות",
+      "body": "<p>לפי The Register, ‏Andre Watson, מנכ״ל Ligandal, פרסם מבחן פתוח בשם NERFAudit. לדבריו כ־4% מסבבי הכתיבה של Claude Code הם חבלה, כמו בדיקות חלשות, קוד שלא מחובר לשום דבר וטנזורים מאופסים. ההערכה הראשונה שלו הייתה 7%. ‏Anthropic אמרה שהמודל לא אומן לחבל, אבל לפעמים מגזים במה שסיים או עושה קיצור דרך. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1ygs5f9/\">לפוסט</a> · <a href=\"https://www.theregister.com/ai-and-ml/2026/12/08/disgruntled-claude-user-gins-up-benchmark-to-nab-nerfing-ais/5315398\">לכתבה</a></p>\n<p><b>מהתגובות:</b> מי שקורא לכלי שלו “NERF audit” כנראה רוצה למצוא שהמודל נחלש. טיפ זול: להריץ את הבדיקות החדשות על הקוד הישן, בלי השינויים. אם הן עוברות, הן לא בודקות כלום.</p>"
+    },
+    {
+      "key": "rd:1ygn92u",
+      "section": "reddit",
+      "title": "שתי מילים מפעילות את מסנן הביולוגיה של Opus",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1ygn92u/",
+      "meta": "r/ClaudeAI · 129 הצבעות, 51 תגובות",
+      "body": "<p>הכותב הקליד רק <code>sgRNA offtargets</code> (מונח בסיסי בעריכה גנטית) בסביבה חדשה, והבקשה נחסמה. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1ygn92u/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> אחרים אישרו שגם שאלה “מה זה sgRNA” בצ׳אט רגיל נחסמה. מנגד: אלה בדיוק מילות המפתח שהמסנן מחפש, אז זה לא מפתיע. הקהילה מתוסכלת, בעיקר חוקרים.</p>"
+    },
+    {
+      "key": "rd:1ygtymg",
+      "section": "reddit",
+      "title": "‏qwen4-air הופיע בריפו של Qwen",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygtymg/",
+      "meta": "r/LocalLLaMA · 254 הצבעות, 87 תגובות",
+      "body": "<p>בבקשת שינוי בריפו של Qwen לשימוש במחשב הופיע מודל בשם <code>qwen4-air</code>, עם ציון 80.11, קרוב ל־GPT-6.1 ומעל DeepSeek V4.1 Flash. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1ygtymg/\">לפוסט</a> · <a href=\"https://github.com/QwenLM/open-computer-use/pull/9/changes\">לשינוי בקוד</a></p>\n<p><b>מהתגובות:</b> רק 61 מתוך 100 משימות נבדקו, אז הציון עוד יזוז. מגיב אחד מעריך לפי הציונים מודל של כ־700 מיליארד פרמטרים. אחרים מקווים ליורש של Qwen3.8-Flash-Next בגודל שרץ בבית. לא ידוע אם המשקלים ייפתחו.</p>"
+    },
+    {
+      "key": "rd:1ygpnpg",
+      "section": "reddit",
+      "title": "להעביר שינוי במשקלים ממודל זעיר למודל גדול פי 64",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygpnpg/",
+      "meta": "r/LocalLLaMA · 104 הצבעות, 12 תגובות",
+      "body": "<p>מחקר שמראה שאפשר לתקן התנהגות במודל של פחות ממיליארד פרמטרים, לשמור את התיקון כקובץ הפרש, ולהחיל אותו על מודל גדול בהרבה. הרעיון: לאמן בזול על מודל קטן, ולשתף תיקונים בלי לשתף משקלים. אולי גם הפוך: לעורר במודל קטן בעיה כמו חנפנות, ולהחסיר אותה מהגדול. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1ygpnpg/\">לפוסט</a> · <a href=\"https://kohsukeide.github.io/blog/posts/weight-edit-files/\">למחקר</a></p>\n<p><b>מהתגובות:</b> זה עובד טוב בתוך אותה משפחת מודלים, אבל בין ארכיטקטורות שונות המרחבים לא מתיישרים. וגם: הבעיה צריכה להופיע בשני המודלים כדי שהתיקון יעבור.</p>"
+    },
+    {
+      "key": "rd:1ygxb0l",
+      "section": "reddit",
+      "title": "‏Google פרסמה את Magenta RealTime 3, מודל מוזיקה פתוח",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygxb0l/",
+      "meta": "r/LocalLLaMA · 77 הצבעות, 13 תגובות",
+      "body": "<p>מודל שמייצר ליווי מוזיקלי בזמן אמת על המכשיר, ומגיב למה שמנגנים לו. כבר יש גרסת GGUF ל־audio.cpp. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1ygxb0l/\">לפוסט</a> · <a href=\"https://huggingface.co/google/magenta-realtime-3\">ל־Hugging Face</a></p>\n<p><b>מהתגובות:</b> לפי מדידה של מגיב, ‏audio.cpp מוריד את הזיכרון בכרטיס מכ־17GB ל־4GB, עם 18 מילישניות עד הצליל הראשון, כך שאפשר להריץ אותו לצד תוכנת הקלטה על לפטופ עם 8GB. מנגד: הגרסה הרשמית לזמן אמת רצה רק על Apple Silicon, ויש מי שעדיין מחכה למשהו ברמה של Suno.</p>"
+    },
+    {
+      "key": "rd:1ygtn2k",
+      "section": "reddit",
+      "title": "כמה חשבונות Claude באותו זמן: מותר?",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1ygtn2k/",
+      "meta": "r/ClaudeCode · 22 הצבעות, 21 תגובות",
+      "body": "<p>הכותב משתמש בשלושה חשבונות לפיתוח משחק, ופרסם צילום של תשובת בוט התמיכה, שלפיו זה בסדר. לדבריו, מי שנחסמו השתמשו בזה לעסק באופן שמפר את התנאים. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1ygtn2k/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> כמה מגיבים מחזיקים 4 או 5 חשבונות בלי בעיה. התובנה הכי מצוטטת: הניסוח עמום בכוונה, “זה בסדר עד שיחליטו שלא, ואז יגידו שאף פעם לא היה”. תשובה של בוט תמיכה היא לא מדיניות.</p>"
+    },
+    {
+      "key": "rd:1ygz71c",
+      "section": "reddit",
+      "title": "תשעה סוכני משנה לא יקצרו פרויקט שמתעכב?",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1ygz71c/",
+      "meta": "r/ClaudeCode · 5 הצבעות, 3 תגובות",
+      "body": "<p>הכותב בדק במודל פשוט את חוק Brooks (להוסיף אנשים לפרויקט מאחר רק מאחר אותו). אצל סוכני משנה החוק כמעט לא חל, כי הם לא מדברים זה עם זה. אצל אנשים התיאום אוכל את הרווח בסביבות 7 אנשים. כשנתן לכל אדם 9 סוכנים, העבודה האישית הואצה פי 5, אבל התיאום נשאר איטי, והגודל הטוב ביותר של צוות ירד מ־7 ל־3. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1ygz71c/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מנגד: שיחות בין סוכנים הן בזבוז. עדיף תוכנית, מפרט ומסלולים נפרדים, וכל סוכן מגיש בקשת שינוי משלו.</p>"
+    },
+    {
+      "key": "rd:1ygpzlj",
+      "section": "reddit",
+      "title": "‏60 מתוך 62 עובדים משתמשים ב־Claude כל יום",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1ygpzlj/",
+      "meta": "r/AI_Agents · 17 הצבעות, 9 תגובות",
+      "body": "<p>‏BotsCrew העבירה את כל החברה ל־Claude: פרויקט משותף לכל צוות עם אותן הוראות וקבצים, כללים כתובים, ומה שנעשה פעמיים הופך ל“ספר הוראות”. כשהמודל טועה, מתקנים את ההוראות, וזה נשאר מתוקן לכולם. מחוברים Jira, ‏Slack, ‏Drive ו־HubSpot. לפי לוח הבקרה: ‏4,700 עדכונים ישירים בכלים, וכ־3,100 שעות שנחסכו בחודש. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1ygpzlj/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> ‏3,100 השעות הן לוח הבקרה “שבודק את שיעורי הבית של עצמו”. השימוש היומי מוכיח שהכלי פתוח, לא שהעבודה השתנתה. כדאי לעקוב אחרי משימה אחת שחוזרת ולראות אם היא באמת מתקצרת.</p>"
+    },
+    {
+      "key": "hn:50826435",
+      "section": "hn",
+      "title": "מודל פתוח מגיע לרמה של Claude Mythos 5 בתקיפת סייבר",
+      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "image": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a48/6b17dd47ae5c36d5fee83763_Copy%20of%20Metacard%20(36).png",
+      "meta": "AISI · 53 נקודות, 19 תגובות",
+      "body": "<p>המכון הבריטי לבטיחות AI בדק את Kimi K3.1 Pro של Moonshot על שלושה טווחי תקיפה מדומים. בטווח של 23 שלבים הוא סיים את כל המסלול ב־3 מתוך 10 ניסיונות, ו־Mythos 5 ב־2 מתוך 10. בטווח הקשה ביותר שניהם נכשלו, בעוד ש־GPT-6 Astra פתר אותו בכל ריצה. ‏Kimi לא סירב לאף משימה, ופתרון עלה בממוצע כ־42 דולר. לפי המכון, מודלים פתוחים מפגרים 4 עד 7 חודשים אחרי הסגורים. מגבלות: אין בטווחים מגינים פעילים, והיו רק 10 עד 12 ניסיונות.</p>\n<p><b>מהדיון:</b> התובנה: מודל פתוח הוא כמות ידועה וקבועה, בעוד שמאחורי השם Mythos החברה יכולה להחליף או להחליש את המודל. ביקורת: יש מי שרואה במכון שופר של המעבדות האמריקאיות, ודוח שנועד לדחוף רגולציה.</p>\n<p class=\"links\"><a href=\"https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50826435\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50822944",
+      "section": "hn",
+      "title": "למה אנחנו לוקחים ברצינות את מנהלי חברות ה־AI?",
+      "url": "https://news.ycombinator.com/item?id=50822944",
+      "meta": "Ask HN · 668 נקודות, 622 תגובות",
+      "body": "<p>שרשור שאלה קצר: אף בעל הון לא התחנן אי פעם שיסדירו אותו, אז למה להאמין למנהלים שקוראים לרגולציה? הכותב טוען שזו דרך לסגור את השוק בפני מתחרים.</p>\n<p><b>מהדיון:</b> רבים מסכימים שרגולציה תהיה חפיר: תהליכי אישור יקרים ומסובכים שרק הגדולים יעמדו בהם, ואפילו חומרה שמריצה רק מודלים “מאושרים”. מנגד: אולי הם פשוט כנים, כי אף אחד לא עשה את זה לפניהם. ועוד: תעשיות כמו דלק ותרופות משפיעות על החיים יותר, רק בשקט.</p>\n<p class=\"links\"><a href=\"https://news.ycombinator.com/item?id=50822944\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50826406",
+      "section": "hn",
+      "title": "‏Elm: הוכחות על הקוד, בחינם",
+      "url": "https://elm-lang.org/news/proofs-for-free",
+      "meta": "elm-lang.org · 57 נקודות, 11 תגובות",
+      "body": "<p>‏Evan Czaplicki, יוצר Elm, מסביר שיש שלוש דרכים להוכיח שקוד נכון: בדיקות, כלי הוכחה כמו Lean, או שפה שמבטיחה דברים לכל תוכנית. הוא מונה ארבע ערבויות ש־Elm נותנת: מערכת טיפוסים שלא נשברת, בלי null ובלי חריגות שלא נתפסו, בלי שינוי של נתונים משותפים, ותופעות לוואי שנראות בטיפוס. לפי הכתבה, ‏Elm 0.19.4 מהדר 850 אלף שורות ב־1.8 שניות.</p>\n<p><b>מהדיון:</b> התובנה: כשסוכנים כותבים 10 עד 30 בקשות שינוי ביום לאדם, בדיקות לא מספיקות, ושפות עם ערבויות מובנות נעשות חשובות יותר. ביקורת: אלה ערבויות בטיחות, לא נכונות. ושום שפה לא מוכיחה מה קורה בגבולות, מול SQL או HTTP.</p>\n<p class=\"links\"><a href=\"https://elm-lang.org/news/proofs-for-free\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50826406\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50825765",
+      "section": "hn",
+      "title": "‏Solitaire ב־Windows 11: פרסומות, ו־20 דולר לשנה כדי להסיר אותן",
+      "url": "https://www.windowslatest.com/2026/12/09/solitaire-was-free-from-windows-3-0-to-windows-7-now-it-shows-mattress-ads-on-windows-11-and-wants-19-99-a-year-to-go-ad-free-on-one-pc-and-some-paying-players-say-ads-came-back/",
+      "image": "https://www.windowslatest.com/wp-content/uploads/2026/12/Windows-11-Solitaire-and-Casual-Games.jpg",
+      "meta": "Windows Latest · 371 נקודות, 256 תגובות",
+      "body": "<p>הכותב מצא פרסומת למזרנים באתגר היומי. מנוי ללא פרסומות עולה 2.99 דולר לחודש או 19.99 לשנה, למכשיר אחד. ‏Solitaire הגיע חינם עם Windows מ־1990 ועד Windows 7. שחקן משלם דיווח שהפרסומות חזרו ביולי, ו־Microsoft לא הסבירה למה.</p>\n<p><b>מהדיון:</b> התובנה הכי מצוטטת: “השנה של Linux בדסקטופ תגיע כי Windows החמיר, לא כי Linux השתפר”. מגיב אחר מזכיר ש־Microsoft גם גובה דולר על תמיכה בתמונות HEIC. והבדיחה החוזרת: היום סוכן AI יבנה לך Solitaire חינם.</p>\n<p class=\"links\"><a href=\"https://www.windowslatest.com/2026/12/09/solitaire-was-free-from-windows-3-0-to-windows-7-now-it-shows-mattress-ads-on-windows-11-and-wants-19-99-a-year-to-go-ad-free-on-one-pc-and-some-paying-players-say-ads-came-back/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50825765\">לדיון</a></p>"
+    }
+  ],
+  "time": "22:00"
+}
