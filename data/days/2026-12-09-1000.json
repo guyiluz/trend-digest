@@ -1,0 +1,310 @@
+{
+  "id": "2026-12-09-1000",
+  "createdAt": "2026-12-09T08:10:01.137Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-09T08:10:01.137Z",
+  "date": "2026-12-09",
+  "title": "מה חדש מאז המהדורה הקודמת",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "מהדורה קטנה: רוב הרשימה היומית של Trendshift כבר הופיעה כאן. שלושה ריפו חדשים, שנבדקו בקוד וב־README. לחיצה על “לעומק” פותחת איך זה עובד, למה זה טוב, ממה להיזהר ואיך לנסות."
+    },
+    {
+      "section": "mention",
+      "heading": "מדברים עליהם עכשיו",
+      "intro": "עשרה פרויקטים מראש עמוד האזכורים החיים של Trendshift, לפי הסדר. השמטתי פרסומות, מה שכבר הופיע כאן, ריפו של הימורי ספורט, ספר ללא קוד ואוסף מסמכים של Epstein."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־Reddit",
+      "intro": "פוסטים חדשים מחמישה פורומים, ומה שהתגובות מוסיפות. ב־r/ChatGPTCoding לא היה משהו חדש ששווה להביא."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "מה שעלה לעמוד הראשי מאז המהדורה הקודמת, ומה הדיון מוסיף."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-09:0",
+      "section": "brief",
+      "title": "סוכנים שעובדים בזמן שאתה ישן",
+      "body": "‏sleepytoken לוקח את המכסה שנשארה לך ב־Claude, ‏Codex ו־Gemini, בוחר רעיונות מהפתקים שלך ובונה אותם בלילה. כשסוכן אחד נחסם, סוכן אחר ממשיך מאותה נקודה."
+    },
+    {
+      "key": "brief:2026-12-09:1",
+      "section": "brief",
+      "title": "‏Android מלא בתוך טאב בדפדפן",
+      "body": "‏wasmdroid מריץ LineageOS אמיתי על ליבת Linux שהומרה ל־WebAssembly. בלי התקנה ובלי טלפון בענן, רק Chrome או Edge."
+    },
+    {
+      "key": "brief:2026-12-09:2",
+      "section": "brief",
+      "title": "“אני שחוק” עם 831 נקודות ב־Hacker News",
+      "body": "מפתח כותב שעם סוכני קוד הוא בונה יותר מתמיד, אבל מרגיש שאין טעם. 453 תגובות עם עצות מעשיות."
+    },
+    {
+      "key": "gh:erkamyaman/sleepytoken",
+      "section": "card",
+      "title": "sleepytoken",
+      "url": "https://github.com/erkamyaman/sleepytoken",
+      "image": "https://raw.githubusercontent.com/erkamyaman/sleepytoken/main/docs/assets/night.gif",
+      "imageAlt": "הדגמה של לילה עם sleepytoken",
+      "meta": "320 ★",
+      "verdict": "watch",
+      "verdictText": "שווה לעקוב",
+      "lede": "מנצל בלילה את המכסה שנשארה לך בסוכני הקוד, והופך רעיונות מהפתקים שלך לפרויקטים.",
+      "body": "<div><h4>איך זה עובד</h4><p>כלי שורת פקודה ב־Rust שמפעיל את הסוכנים שכבר מותקנים אצלך: ‏Claude Code, ‏Codex, ‏Gemini, ‏Copilot ועוד. הוא אוסף רעיונות מלוגים של שיחות מ־21 הימים האחרונים, מפתקים ב־Obsidian, ‏Logseq, ‏Bear ו־Apple Notes, מהערות TODO בקוד ומ־issues ב־GitHub. סוכן אחד בוחר משימות. לכל משימה נכתבים קודם מסמך שאלות ומפרט, ורק אז בונים. כשסוכן נתקע במגבלת שימוש, העבודה נשמרת ב־git וסוכן אחר ממשיך. התוצרים נשמרים בתיקייה מקומית עם דוח בוקר, ותיקונים לריפו שלך נשארים בענף מקומי שלא נדחף.</p></div>\n<div><h4>למה זה טוב</h4><p>לא צריך מפתח API, הוא משתמש במנויים שכבר יש לך. ההעברה בין סוכנים וזיהוי המגבלות קיימים בקוד באמת. ה־README לא משווה לכלים אחרים, ואת זה שהלילה באמת מייצר פרויקטים שימושיים אי אפשר לבדוק מהקוד: הלילה שבהדגמה הוא דוגמה מוקלטת.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן יום, חמש גרסאות ביום אחד, וכמעט כל הקוד של מפתח אחד. 320 כוכבים ביום הראשון זה הרבה. חשוב יותר: הסוכנים רצים בלי השגחה עם הרשאות עריכה ופקודות. ‏Gemini ו־Qwen רצים במצב “yolo” שמאשר הכול, ורק ב־Claude וב־Copilot חסומה דחיפה ל־git ברמת הכלי. הוא קורא פתקים פרטיים ושולח קטעים מהם למודל, אחרי הסתרה של סיסמאות ומיילים לפי ה־README. “לא עולה כסף נוסף” נכון רק אם תשלום על חריגה כבוי.</p></div>\n<div><h4>לנסות</h4><pre><code>npm install -g sleepytoken     # or: cargo install sleepytoken</code></pre><p>‏<code>cargo install</code> בונה מהקוד. ‏npm מוריד קובץ מוכן.</p></div>",
+      "facts": [
+        "MIT",
+        "Rust",
+        "3 תורמים",
+        "v1.0.4"
+      ]
+    },
+    {
+      "key": "gh:aditya1404sal/wasmdroid",
+      "section": "card",
+      "title": "wasmdroid",
+      "url": "https://github.com/Aditya1404Sal/wasmdroid",
+      "image": "https://raw.githubusercontent.com/Aditya1404Sal/wasmdroid/main/docs/screenshots/3-home.png",
+      "imageAlt": "מסך הבית של Android שרץ בדפדפן",
+      "meta": "736 ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "‏Android 17 שרץ כולו בטאב של הדפדפן: פותחים את הדף והטלפון כבר דלוק.",
+      "body": "<div><h4>איך זה עובד</h4><p>בנוי על unkernel, פרויקט שמריץ ליבת Linux אמיתית כ־WebAssembly. קוד ה־arm64 של LineageOS מתורגם תוך כדי ריצה ל־WebAssembly, על 4 או 8 ליבות. הגרפיקה עוברת דרך WebGL2. כדי לא לחכות לאתחול, הדף טוען “תמונה” של טלפון שכבר עלה, ומוריד כ־620MB מראש לפי המחבר. התעבורה לרשת עוברת דרך שרת מתווך של המחבר.</p></div>\n<div><h4>למה זה טוב</h4><p>אין התקנה ואין טלפון מרוחק בענן, הכול רץ אצלך בדפדפן. הדגמה מרשימה של מה ש־WebAssembly יכול היום. </p></div>\n<div><h4>ממה להיזהר</h4><p>עובד רק ב־Chrome או Edge, צריך כ־3GB זיכרון, ורק אפליקציות arm64. רשת: רק TCP לפורטים של ווב, ו־1MB לשנייה. כל התעבורה מהטלפון עוברת דרך השרת של המחבר, אז לא להתחבר שם לחשבונות אמיתיים. העבודה האמיתית נמצאת בפורק של unkernel, וכלי בניית התמונות ושרת הרשת לא בריפו, אז אי אפשר לבנות את האתר ממנו. בן שלושה ימים, מפתח אחד, 13 קומיטים.</p></div>\n<div><h4>לנסות</h4><p>אין פקודת התקנה. פותחים את <a href=\"https://wasmdroid.dev\">wasmdroid.dev</a> ב־Chrome או Edge.</p></div>",
+      "facts": [
+        "MIT, הליבה GPL-2.0",
+        "JavaScript",
+        "תורם אחד",
+        "בלי גרסה"
+      ]
+    },
+    {
+      "key": "gh:mrnote-ai/mrnote",
+      "section": "card",
+      "title": "MRNote",
+      "url": "https://github.com/mrnote-ai/MRNote",
+      "image": "https://raw.githubusercontent.com/mrnote-ai/MRNote/main/docs/screenshots/canvas.webp",
+      "imageAlt": "הקנבס של MRNote",
+      "meta": "563 ★",
+      "verdict": "warn",
+      "verdictText": "זהירות",
+      "lede": "סביבת עבודה עם AI שמבטיחה מסמכים, גיליונות, מצגות, PDF וקנבס במקום אחד, כחלופה ל־Notion, ‏Miro ו־Office.",
+      "body": "<div><h4>איך זה עובד</h4><p>מאגר TypeScript עם חמישה עורכים, למסמכים, גיליונות, מצגות, PDF וקוד, ועוד אפליקציית שולחן עבודה ב־Electron ושרת MCP. החלק הפתוח פותח רק פורמטים משלו, וגם CSV, ‏HTML, ‏Markdown ו־PDF. עריכה של קובצי Word, ‏Excel ו־PowerPoint אמיתיים מגיעה מרכיב סגור, ו־AI, עבודה משותפת וחשבונות רצים בשירות שלהם.</p></div>\n<div><h4>למה זה טוב</h4><p>העורכים עצמם פתוחים, ואפשר להריץ אותם מקומית. ה־README כן גלוי לגבי מה סגור. אבל ההשוואה ל־Notion, ‏Miro ו־Office מתייחסת למוצר המלא, לא למה שבריפו.</p></div>\n<div><h4>ממה להיזהר</h4><p>זה חלק פתוח של מוצר מסחרי: ‏Starter ב־29 דולר לחודש ו־Pro ב־149. החשבון חדש, וזה מיתוג מחדש של MR Office (‏5,115 כוכבים). רכיב חינמי באפליקציה לשולחן העבודה הוא קובץ סגור, היא שולחת נתוני שימוש כברירת מחדל (אפשר לכבות), וה־README מבקש כוכבים. הרישיון AGPL עם תנאים נוספים, כולל חובת קישור.</p></div>\n<div><h4>לנסות</h4><pre><code>npm install\nnpm run fonts\nnpm run build\nnpm run preview</code></pre><p>העורכים עולים ב־<code>localhost:5178</code>. כדאי לעבור על הסקריפטים של npm לפני.</p></div>",
+      "facts": [
+        "AGPL-3.0 עם תנאים",
+        "TypeScript",
+        "מחבר אחד",
+        "בלי גרסה"
+      ]
+    },
+    {
+      "key": "gh:qwinkletee/fastsh",
+      "section": "mention",
+      "title": "QwinkleTee/fastsh",
+      "url": "https://github.com/QwinkleTee/fastsh",
+      "meta": "985 ★",
+      "body": "<p>תהליך Rust שנשאר פתוח ב־Windows ומריץ פקודות בשביל סוכני AI, כדי שלא יפתחו shell חדש בכל פקודה. כולל גם שרת MCP וכלי שמקצר דפי ווב.</p>\n<p><b>למה מדברים:</b> פוסט בסינית ממליץ עליו להאצת סוכנים, יחד עם dsh.</p>\n<p><b>לשים לב:</b> בן שלושה ימים, ורק Windows.</p>"
+    },
+    {
+      "key": "gh:cayu-dev/cayu",
+      "section": "mention",
+      "title": "cayu-dev/cayu",
+      "url": "https://github.com/cayu-dev/cayu",
+      "meta": "937 ★",
+      "body": "<p>ספריית Python לבניית סוכנים למשימות ארוכות, עם שיחות ששורדות הפעלה מחדש, אישורים ותקרת הוצאה.</p>\n<p><b>למה מדברים:</b> היוצרים חוזרים על הרעיון שלהם: סביבת הרצה נפרדת לכל סוג עבודה.</p>"
+    },
+    {
+      "key": "gh:safetensors/safetensors",
+      "section": "mention",
+      "title": "safetensors/safetensors",
+      "url": "https://github.com/safetensors/safetensors",
+      "meta": "4.2k ★",
+      "body": "<p>הפורמט של Hugging Face לשמירת משקלי מודלים, בלי Pickle שיכול להריץ קוד כשפותחים קובץ.</p>\n<p><b>למה מדברים:</b> הוזכר בפוסט בסינית על כלים פתוחים.</p>"
+    },
+    {
+      "key": "gh:duckdb/duckdb",
+      "section": "mention",
+      "title": "duckdb/duckdb",
+      "url": "https://github.com/duckdb/duckdb",
+      "meta": "43.9k ★",
+      "body": "<p>מסד נתונים לניתוח שרץ בתוך התוכנה שלך, וקורא CSV, ‏Parquet ו־JSON ישירות ב־SQL.</p>\n<p><b>למה מדברים:</b> הוזכר בפוסט בסינית, בעיקר בזכות SQL ישירות על קובצי Parquet.</p>"
+    },
+    {
+      "key": "gh:samyama-ai/samyama-graph",
+      "section": "mention",
+      "title": "samyama-ai/samyama-graph",
+      "url": "https://github.com/samyama-ai/samyama-graph",
+      "meta": "204 ★",
+      "body": "<p>מסד נתונים של גרפים ווקטורים ב־Rust, עם שאילתות Cypher וחיפוש וקטורי.</p>\n<p><b>למה מדברים:</b> היוצרים הראו שאילתה שמוצאת אילו קרנות חשופות כשחברה מקבלת הורדת דירוג.</p>"
+    },
+    {
+      "key": "gh:sverweij/dependency-cruiser",
+      "section": "mention",
+      "title": "sverweij/dependency-cruiser",
+      "url": "https://github.com/sverweij/dependency-cruiser",
+      "meta": "7.5k ★",
+      "body": "<p>בודק תלויות בקוד JavaScript ו־TypeScript לפי כללים שלך, ומצייר גרף שלהן.</p>\n<p><b>למה מדברים:</b> תיקון קטן לשורה ריקה מיותרת בפלט השגיאות.</p>"
+    },
+    {
+      "key": "gh:twidi/twicc",
+      "section": "mention",
+      "title": "twidi/twicc",
+      "url": "https://github.com/twidi/twicc",
+      "meta": "46 ★",
+      "body": "<p>ממשק ווב שמריצים אצלך כדי לעיין בשיחות של Claude Code ו־Codex, לראות עלויות ומכסות ולהפעיל סוכנים מהדפדפן.</p>\n<p><b>למה מדברים:</b> המחבר הציג מסך בית חדש.</p>\n<p><b>לשים לב:</b> 46 כוכבים, וה־README אומר שהוא “כמעט כולו vibe-coded” ובלי תמיכה מובטחת.</p>"
+    },
+    {
+      "key": "gh:sqlfluff/sqlfluff",
+      "section": "mention",
+      "title": "sqlfluff/sqlfluff",
+      "url": "https://github.com/sqlfluff/sqlfluff",
+      "meta": "10k ★",
+      "body": "<p>בודק ומסדר קוד SQL, עם תמיכה בהרבה דיאלקטים וב־dbt.</p>\n<p><b>למה מדברים:</b> תורם הוסיף תמיכה ב־<code>WITH ROLLUP</code> ו־<code>WITH CUBE</code> של Hive.</p>"
+    },
+    {
+      "key": "gh:chromedevtools/chrome-devtools-mcp",
+      "section": "mention",
+      "title": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "meta": "62.4k ★",
+      "body": "<p>שרת MCP שנותן לסוכן קוד לשלוט ב־Chrome אמיתי ולקרוא את כלי המפתחים: רשת, קונסול ומדידות ביצועים.</p>\n<p><b>למה מדברים:</b> מישהו שבר דף בכוונה, והסוכן מצא לבד ששגיאת JSON באה מתשובת 500, והסביר למה הטעינה לקחה 2.8 שניות.</p>\n<p><b>לשים לב:</b> לפי ה־README, הסוכן רואה את כל מה שפתוח בדפדפן.</p>"
+    },
+    {
+      "key": "gh:kunkundi/crossdesk",
+      "section": "mention",
+      "title": "kunkundi/crossdesk",
+      "url": "https://github.com/kunkundi/crossdesk",
+      "meta": "12.9k ★",
+      "body": "<p>תוכנת שליטה מרחוק קלה וחינמית, ל־Windows, ‏Mac, ‏Linux, טלפון ודפדפן, עם אפשרות לשרת משלך.</p>\n<p><b>למה מדברים:</b> הוזכרה בפוסט בסינית.</p>"
+    },
+    {
+      "key": "rd:1yg3zid",
+      "section": "reddit",
+      "title": "אם הייתם מתחילים עם Claude מאפס היום",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yg3zid/",
+      "meta": "r/ClaudeAI · 89 הצבעות, 62 תגובות",
+      "body": "<p>שאלה פתוחה: מה לקח לכם חודשים להבין, ומה הייתם בונים כבר מהיום הראשון. בלי טיפים לפרומפטים. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yg3zid/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> העצה הכי נפוצה: לא לסמוך עליו בעיניים עצומות, ולתת למודל של חברה אחרת לסקור את הקוד. מגיב שמריץ עסק ייעוץ עם Claude: רק מחברים שבאמת צריך, כי כל מחבר נטען לכל שיחה ומבלבל את המודל. אחרים: לבנות את CLAUDE.md לאט, שיעור אחרי שיעור, ולהשקיע בהרגלי פיתוח טובים במקום באוסף סקילים, כי עדכון אחד שובר אותם.</p>"
+    },
+    {
+      "key": "rd:1yg3kil",
+      "section": "reddit",
+      "title": "מפתח עיוור בנה מכ״ם מזג אוויר שאפשר “לראות” במגע",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yg3kil/",
+      "meta": "r/ClaudeAI · 53 הצבעות, 6 תגובות",
+      "body": "<p>‏Severe WeatherGuardian לאייפון: מכ״ם חי שמזיזים עליו אצבע, ו־VoiceOver מתאר מה יש שם. יש מאמן שמלמד לקרוא את המכ״ם והתרעות חירום רשמיות. בגרסה 6.0 נוסף מצב שומר, שמראה על מסך הנעילה מרחק וכיוון לסופה. המפתח, Justin, בנה אותה עם Claude. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yg3kil/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מעט תגובות. שאלו על גרסת Android ומאיפה מגיעים נתוני המכ״ם.</p>"
+    },
+    {
+      "key": "rd:1ygcymg",
+      "section": "reddit",
+      "title": "‏7,000 שחקנים מדומים במשחק רשת בן 20",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1ygcymg/",
+      "meta": "r/ClaudeAI · 48 הצבעות, 20 תגובות",
+      "body": "<p>המחבר בנה במשך חצי שנה עם Claude Code גרסה לשחקן יחיד של Lineage 2, עם 7,000 בוטים וכלכלה מדומה. הבוטים דטרמיניסטיים, בלי מודל שפה בזמן ריצה. המשימות נולדו מהקלטות קוליות, והמנוע בנוי כך שיתאים לכל משחק. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1ygcymg/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> אזהרה טובה: הוא מחבר סורק Discord לעדכונים אוטומטיים שבועיים, אז דיווח באג של טרול יכול להיכנס ישר למשחק. איש QA ותיק שאל איך זה נבדק.</p>"
+    },
+    {
+      "key": "rd:1ygjqh6",
+      "section": "reddit",
+      "title": "‏Qwen4 35B: מה למדו מאלפי שעות של סוכני קוד",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygjqh6/",
+      "meta": "r/LocalLLaMA · 29 הצבעות, 14 תגובות",
+      "body": "<p>מפעיל של 16 עד 32 סוכנים במקביל ניתח את הלוגים שלו. הממצאים שלו: ‏Q4 של Unsloth לא שונה מ־Q6 ו־Q8 מעבר לטעות סטטיסטית. רמת חשיבה גבוהה גורמת לחשיבת־יתר ולקוד גרוע יותר, אז עדיף Low עם תקרה של 3,072 טוקנים לחשיבה, ו־6,144 למשימות קשות. ו־Qwen4 35B טוב בבירור מ־Qwen3.8 27B, עם פחות קריאות כלים שנכשלות. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1ygjqh6/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> ביקשו לראות את הנתונים עצמם, לא רק מסקנות. מגיב אחר מדווח על לולאות אינסופיות של קריאות כלים בכימות נמוך יותר.</p>"
+    },
+    {
+      "key": "rd:1ygf86y",
+      "section": "reddit",
+      "title": "‏Qwen4 35B על לפטופ עם 8GB זיכרון גרפי",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygf86y/",
+      "meta": "r/LocalLLaMA · 15 הצבעות, 11 תגובות",
+      "body": "<p>על RTX 5060 נייד עם 8GB ו־32GB זיכרון: כימות IQ3_XXS, מנוע PolyStrata והקשר של 262 אלף טוקנים. 64 עד 79 טוקנים בשנייה בכתיבה, וכ־1,200 עד 1,350 בקריאת הקלט. משימה אמיתית עם 111 אלף טוקני הקשר לקחה 22 דקות. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1ygf86y/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מנגד: שכפול עיצוב של דף ווב מסתיר אובדן איכות, כי צילום המסך תמיד טרי בהקשר. בשינויים על כמה קבצים, כשהסוכן צריך שמות מדויקים מלפני 80 אלף טוקנים, הכימות הזה נשבר. המלצה אחרת: בכרטיס מסדרה 50 עדיף Basalt עם כימות NVFP4.</p>"
+    },
+    {
+      "key": "rd:1yg3b1v",
+      "section": "reddit",
+      "title": "‏BBC: “AI נתן הוראות להכנת פצצה”",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yg3b1v/",
+      "meta": "r/LocalLLaMA · 203 הצבעות, 90 תגובות",
+      "body": "<p>תחקיר של ה־BBC עקף את מנגנוני הבטיחות של Grok ו־Gemini בטכניקות מוכרות וקיבל הוראות להכנת מטען. שרת התרבות הבריטית קראה לזה “מזעזע”, וחוקרי בטיחות קוראים לחקיקה. כותב הפוסט טוען שזו פאניקה, כי המידע הזה בכל ספרייה, וחושש שהמודלים המקומיים הם הבאים בתור. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yg3b1v/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> רוב המגיבים מסכימים: “זה כתוב בספרייה”, ו“תאסרו את הכנת הפצצות, לא את המידע”. מגיב אחר הדגיש שה־BBC עקף את ההגנות בעצמו.</p>"
+    },
+    {
+      "key": "rd:1yg6eef",
+      "section": "reddit",
+      "title": "למה מכסים לנו את החשיבה אם רק 20% מהמחשוב הולך ללקוחות?",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yg6eef/",
+      "meta": "r/ClaudeCode · 141 הצבעות, 68 תגובות",
+      "body": "<p>לפי הפוסט, Anthropic אמרה שרק כ־20% מתקציב המחשוב שלה משמש לשימוש של לקוחות, והשאר לשימוש פנימי ולאימון. הכותב שואל למה לא להאט קצת את האימון במקום לקצץ ב־Opus 5.5. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yg6eef/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> התשובה המובילה: אימון והרצה לא רצים על אותה חומרה, אז אי אפשר פשוט להעביר. אחר: מי שמוביל באיכות המודל מנצח בשוק, אז לא יאטו את האימון. חלק ביקשו הוכחה שהמודל באמת נחלש, ומגיב אחד לא רואה שינוי ב־Opus 5.5.</p>"
+    },
+    {
+      "key": "rd:1yg20qs",
+      "section": "reddit",
+      "title": "הידרוגרף בנה משחק חופים בלי לפתוח כמעט את Unity",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yg20qs/",
+      "meta": "r/ClaudeCode · 152 הצבעות, 21 תגובות",
+      "body": "<p>מומחה למיפוי קרקעית הים, בלי רקע בפיתוח משחקים, בנה עם Claude Code משחק ארגז חול שמדמה חופים, גאות ותנועת חול. 13 שבועות, 3,303 קומיטים וכ־700 שעות של סשנים. ההדגמה עלתה ל־Steam. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yg20qs/\">לפוסט</a> · <a href=\"https://store.steampowered.com/app/5634550/Tide_Table_A_Coastal_Sandbox/\">ל־Steam</a></p>\n<p><b>מהתגובות:</b> הצעה: להשתמש בו ככלי לימוד ולפנות למענקים סביבתיים. מנגד: הוא צריך כרטיס גרפי חזק.</p>"
+    },
+    {
+      "key": "rd:1ygc87q",
+      "section": "reddit",
+      "title": "איך גרם לסוכן בדיקות להפסיק לדווח על באגים שלא קיימים",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1ygc87q/",
+      "meta": "r/AI_Agents · 9 הצבעות, 11 תגובות",
+      "body": "<p>סוכן שבודק משחקי RPG Maker דיווח בהתחלה על הרבה רעש. התיקון: קודם מריצים כל קרב הרבה פעמים בלי גרפיקה ומסמנים חשודים, ואז מריצים כל חשוד שוב עם אותו seed ועם לחיצות מקשים אמיתיות. מה שלא חוזר, לא נכנס לדוח. מתוך 9 באגים מוסתרים, כולל אחד שמופיע רק פעם בארבע, הוא מצא את כל התשעה. בדיקה ידנית מצאה שלושה. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1ygc87q/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> ביקורת חכמה: אותו seed נותן אותה הטלה, אז הרצה חוזרת מוכיחה שהבאג קורה, לא שהוא באמת שגוי. עדיף לחייב את הסוכן לכתוב מראש מה הערך הצפוי, לפני שהוא קובע שמשהו שבור.</p>"
+    },
+    {
+      "key": "rd:1yfzaog",
+      "section": "reddit",
+      "title": "מפה של 13,000 חברות תקליטים לפי האמנים המשותפים",
+      "url": "https://www.reddit.com/r/SideProject/comments/1yfzaog/",
+      "meta": "r/SideProject · 30 הצבעות, 16 תגובות",
+      "body": "<p>‏Tracknack ממפה כ־13 אלף לייבלים, וקרובים זה לזה מי שחולקים אמנים. כפתור “Take me somewhere” קופץ למקום אקראי במפה. חינם ובלי פרסומות. <a href=\"https://www.reddit.com/r/SideProject/comments/1yfzaog/\">לפוסט</a> · <a href=\"https://tracknack.com/label-map\">למפה</a></p>\n<p><b>מהתגובות:</b> בקשה: להראות את שמות האמנים על הלייבלים השכנים. שאלה טובה: איך מבדילים בין שני אמנים שונים עם אותו שם, שאחרת “מדביקים” לייבלים שאין ביניהם קשר.</p>"
+    },
+    {
+      "key": "hn:50808749",
+      "section": "hn",
+      "title": "‏Ask HN: “אני שחוק”",
+      "url": "https://news.ycombinator.com/item?id=50808749",
+      "meta": "Hacker News · 831 נקודות, 453 תגובות",
+      "body": "<p>מפתח כותב שהוא מתלהב מסוכני קוד וממודלים חדשים, ובכל זאת שחוק יותר מתמיד. הוא לא מצליח לעמוד בקצב, והקשב שלו מפוזר. לבנות נהיה קל, אבל להשיג תשומת לב ומשתמשים נהיה קשה מתמיד, אז הכול מרגיש חסר טעם.</p>\n<p><b>מהדיון:</b> התשובה הבולטת: שחיקה היא כשהאנרגיה שמשקיעים גדולה ממה שמקבלים בחזרה. עם AI העבודה קטנה, אבל גם מתגמלת פחות, אז כדאי למצוא אילו חלקים עוד מספקים. אחרים הציעו לבנות לאנשים שאתה מכיר, או לעצמך, ולא לקשור את הזהות שלך לקוד. מגיב אחד כתב שבנייה בלי הפסקה כמעט עלתה לו בנישואים.</p>\n<p class=\"links\"><a href=\"https://news.ycombinator.com/item?id=50808749\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50812260",
+      "section": "hn",
+      "title": "‏Carmack: “אני סקרן מה מניע את מתנגדי ה־AI”",
+      "url": "https://news.ycombinator.com/item?id=50812260",
+      "meta": "X · 109 נקודות, 244 תגובות",
+      "body": "<p>‏John Carmack כתב שלדעתו רוב ההתנגדות נובעת מאיום כלכלי, וש השווה לסוקרטס נגד הכתב, לציירים נגד הצילום ולמתכנתי אסמבלי נגד שפות עיליות, וטען שאיכות תנצח בעבודה מקצועית ושיצירה זולה יותר היא דבר טוב.</p>\n<p><b>מהדיון:</b> תובנה: תוכנה בנויה מ“גזע” ארוך חיים ומ“עלים” חד־פעמיים. ברור ש־AI בונה עלים, ועוד שנים לא נדע אם הוא בונה גזע. מנגד: הפעם הקצב כל כך מהיר שגם המיומנויות החדשות מוחלפות. ואיכות לא תמיד מנצחת: ‏CGI ואופנה זולה הם דוגמאות למה שקורה כשחוסכים.</p>\n<p class=\"links\"><a href=\"https://news.ycombinator.com/item?id=50812260\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50816582",
+      "section": "hn",
+      "title": "שלוש חברות ענן מחזיקות יותר כתובות IPv4 מצבא ארה״ב",
+      "url": "https://ipinfo.io/blog/state-of-the-internet-2026",
+      "image": "https://storage.ghost.io/c/b1/57/b157bf7f-0fe2-447f-a945-12d7951755b3/content/images/2026/12/ipinfo-soti-2026-social-share-d-open-globe-2400x1256-1.png",
+      "meta": "IPinfo · 72 נקודות, 34 תגובות",
+      "body": "<p>הדוח השנתי של IPinfo: נכון ל־1 בנובמבר, Amazon, ‏Microsoft ו־Google מחזיקות 305.6 מיליון כתובות מול 299 מיליון. ‏T-Mobile מכרה ל־Amazon יותר מ־9 מיליון כתובות. עוד ממצאים: 62% משרתי SSH תומכים בהצפנה עמידה למחשב קוונטי, לעומת 44% לפני שנה. ו־12.5% מהבקשות שמזדהות כסוכן AI הגיעו מכתובות שהחברה לא מפרסמת כשלה, כלומר מתחזים. ו־42 מ־50 ה־VPN הגדולים מציעים לפחות מדינה אחת שהתעבורה לא באמת יוצאת ממנה.</p>\n<p><b>מהדיון:</b> רוב המגיבים לא הופתעו מהכותרת. הדיון גלש לתסכול מכך ש־IPv6 עדיין לא תפס, גם אצל ספקי הענן עצמם.</p>\n<p class=\"links\"><a href=\"https://ipinfo.io/blog/state-of-the-internet-2026\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50816582\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50771154",
+      "section": "hn",
+      "title": "‏Chrome עבר לחתימה עמידה למחשב קוונטי",
+      "url": "https://twitter.com/paulmillr/status/2129049156719427881",
+      "meta": "X · 112 נקודות, 19 תגובות",
+      "body": "<p>‏Chrome מוריד מדי פעם קובץ הגדרות שקובע אילו ניסויים פעילים, ובודק את החתימה שלו. ב־21 בנובמבר Google החליפה את המפתח הישן, P-256, בחתימה כפולה שמשלבת ML-DSA העמיד למחשב קוונטי עם P-256, העדכון נדחף לכל הערוצים, כולל גרסאות התמיכה הארוכה.</p>\n<p><b>מהדיון:</b> תיקון: הכותרת המקורית רומזת שזו תגובה לאזהרה של ה־NSA, אבל השינוי נכנס 11 יום לפניה. ביקורת: מגיב תהה למה לא SLH-DSA, שיטה שמבוססת רק על פונקציות גיבוב ונחשבת שמרנית יותר, כשמאמר עדכני מכוון בדיוק לסוג ההצפנה של ML-DSA.</p>\n<p class=\"links\"><a href=\"https://twitter.com/paulmillr/status/2129049156719427881\">לציוץ</a><a href=\"https://news.ycombinator.com/item?id=50771154\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50818260",
+      "section": "hn",
+      "title": "‏Daemonless: יותר מ־160 קונטיינרים טבעיים ל־FreeBSD",
+      "url": "https://daemonless.io/",
+      "image": "https://daemonless.io/assets/images/social/index.png",
+      "meta": "daemonless.io · 42 נקודות, 3 תגובות",
+      "body": "<p>יותר מ־165 שירותים, כמו Immich, ‏Jellyfin, ‏Nextcloud ו־Grafana, כאימג'ים בפורמט OCI שנבנו ל־FreeBSD. הם רצים ב־jails בלי מכונה וירטואלית של Linux, בלי הרשאות כברירת מחדל, עם אימג'ים חתומים, רשימת רכיבים לכל חבילה ו־ZFS. על המחשב המארח עדיין צריך root.</p>\n<p><b>מהדיון:</b> מעט תגובות. ההסבר שהיה חסר בדף: ‏Podman על FreeBSD מריץ בדרך כלל אימג'ים של Linux דרך שכבת תאימות, וכאן האימג'ים נבנו ל־FreeBSD מלכתחילה. על התקורה לעומת Bastille אין עדיין נתונים.</p>\n<p class=\"links\"><a href=\"https://daemonless.io/\">לאתר</a><a href=\"https://news.ycombinator.com/item?id=50818260\">לדיון</a></p>"
+    }
+  ],
+  "time": "10:00"
+}
