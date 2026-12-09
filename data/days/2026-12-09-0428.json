@@ -1,0 +1,382 @@
+{
+  "id": "2026-12-09-0428",
+  "createdAt": "2026-12-09T04:17:44.954Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-09T04:17:44.954Z",
+  "date": "2026-12-09",
+  "title": "מה חדש מאז המהדורה הקודמת",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "שישה ריפו חדשים מהרשימה היומית של Trendshift. נבדקו בקוד וב־README. לחיצה על “לעומק” פותחת איך זה עובד, למה זה טוב, ממה להיזהר ואיך לנסות."
+    },
+    {
+      "section": "mention",
+      "heading": "מדברים עליהם עכשיו",
+      "intro": "הפרויקטים הראשונים בעמוד האזכורים החיים של Trendshift, לפי הסדר, בלי פרסומות ובלי מה שכבר הופיע כאן. effectcraft, ‏lemo-opuscar ו־rea-video מגיעים מאותו פוסט, רשימה של כלים לסרטונים שנבנים בקוד."
+    },
+    {
+      "section": "news",
+      "heading": "חדשות מהקוד",
+      "intro": "פריצה למערכות הבנייה של HashiCorp."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־Reddit",
+      "intro": "פוסטים חדשים משישה פורומים, ומה שהתגובות מוסיפות. הרבה תלונות על ירידה באיכות של Opus 5.5 ב־r/ClaudeCode, ובחרתי מהן את הפוסט עם הפרטים."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "מה שעלה לעמוד הראשי מאז המהדורה הקודמת, ומה הדיון מוסיף. HashiCorp נמצאת למעלה, ב“חדשות מהקוד”."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-09:0",
+      "section": "brief",
+      "title": "‏HashiCorp: פריצה למערכות הבנייה",
+      "body": "מישהו פרץ ב־5 בדצמבר למערכות ה־CI של החברה שמאחורי Terraform ו־Vault. עד עכשיו לא נמצאה גרסה פגועה, אבל החברה ממליצה לנעול גרסאות ולהשהות עדכונים אוטומטיים."
+    },
+    {
+      "key": "brief:2026-12-09:1",
+      "section": "brief",
+      "title": "‏Anthropic חוסמת שבירת הצפנה",
+      "body": "מדיניות השימוש החדשה אוסרת לפתח עם Claude דרכים חדשות לשבור הצפנה נפוצה. קריפטוגרפים חוששים שזה יפגע במחקר פתוח, ולא רק בתוקפים."
+    },
+    {
+      "key": "brief:2026-12-09:2",
+      "section": "brief",
+      "title": "‏Claude Code קיצץ 80% מהפרומפט",
+      "body": "לפי Anthropic, הם הורידו יותר מ־80% מפרומפט המערכת בלי ירידה מדידה במבחני קוד. במקביל יצא לו כלי שמחפש קוד ישן בסוכנים שלך שכבר לא נחוץ."
+    },
+    {
+      "key": "gh:google/anneal",
+      "section": "card",
+      "title": "anneal",
+      "url": "https://github.com/google/anneal",
+      "image": "https://opengraph.githubassets.com/1/google/anneal",
+      "imageAlt": "google/anneal",
+      "meta": "916 ★",
+      "verdict": "watch",
+      "verdictText": "שווה לעקוב",
+      "lede": "מוכיח שקוד Rust נכון, כולל קוד unsafe, עם הוכחות שנבדקות ב־Lean.",
+      "body": "<div><h4>איך זה עובד</h4><p>לוקח את הייצוג הפנימי של המהדר (MIR) והופך אותו לנתונים ב־Lean 4. כותבים מפרט והוכחה, והגרעין של Lean בודק אותם. בסוף מקבלים “קבלה”: מה הוכח, מה הונח ומה שגוי. אין צורך במודל AI כדי להריץ אותו.</p></div>\n<div><h4>למה זה טוב</h4><p>Kani בודק עד עומק מוגבל, ו־Miri מוצא באגים רק בזמן ריצה. כאן ההוכחה מלאה, ובסיס האמון קטן. ה־README לא משווה ישירות לכלים האחרים, אז זו טענה של המפתחים.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן שבועיים, ו־README אומר במפורש שהוא עוד לא “אורקל אמין”. הרבה מבנים של Rust עדיין לא נתמכים, והמפרטים נכתבים בקובצי Lean נפרדים. רוב הקומיטים של מפתח אחד. לא ברור אם זה מוצר רשמי של Google.</p></div>\n<div><h4>לנסות</h4><pre><code>cargo install --locked cargo-anneal@&lt;version&gt;</code></pre><p>אחר כך <code>cargo anneal setup</code> ו־<code>cargo anneal verify</code>, לפי מדריך האלפא.</p></div>",
+      "facts": [
+        "Apache-2.0",
+        "Rust · Lean 4",
+        "4 תורמים",
+        "v0.2.0-alpha.16"
+      ]
+    },
+    {
+      "key": "gh:project-hami/hami",
+      "section": "card",
+      "title": "HAMi",
+      "url": "https://github.com/Project-HAMi/HAMi",
+      "image": "https://raw.githubusercontent.com/Project-HAMi/HAMi/master/imgs/hami-architecture.png",
+      "imageAlt": "ארכיטקטורה של HAMi",
+      "meta": "5.4k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "כמה עומסים חולקים כרטיס GPU אחד ב־Kubernetes, כל אחד עם נתח זיכרון וחישוב משלו.",
+      "body": "<div><h4>איך זה עובד</h4><p>הרחבה למתזמן של Kubernetes ותוסף התקנים. פוד מבקש חלק מהזיכרון או מהחישוב של ה־GPU, בלי לשנות את הקוד שלו. עובד עם NVIDIA ועם מאיצים של יצרנים אחרים, ומתחבר ל־Volcano, ל־Kueue ול־Prometheus.</p></div>\n<div><h4>למה זה טוב</h4><p>חלוקת זמן של NVIDIA לא מבודדת זיכרון, ו־MIG עובד רק בכרטיסים מסוימים ובחלוקות קבועות. HAMi מציע חלוקה עדינה יותר ולא תלויה ביצרן. פרויקט בוגר מ־2021, בשלב Incubating ב־CNCF, עם כ־220 תורמים ועשרות קומיטים בשבוע.</p></div>\n<div><h4>ממה להיזהר</h4><p>חלוקה בתוכנה מבודדת פחות טוב מחלוקה בחומרה כמו MIG, והתקורה תלויה בעומס. ב־README אין מספרים, ולא בדקתי את המדידות שבתיעוד. צריך אשכול Kubernetes עם GPU.</p></div>\n<div><h4>לנסות</h4><pre><code>helm install hami hami-charts/hami -n kube-system</code></pre><p>לפני כן: <code>helm repo add hami-charts https://project-hami.github.io/HAMi/</code>, ולסמן צמתים עם <code>kubectl label nodes &lt;node-name&gt; gpu=on</code>.</p></div>",
+      "facts": [
+        "Apache-2.0",
+        "Go",
+        "כ־220 תורמים",
+        "v2.11.1"
+      ]
+    },
+    {
+      "key": "gh:givemotion/givemotion",
+      "section": "card",
+      "title": "givemotion",
+      "url": "https://github.com/givemotion/givemotion",
+      "image": "https://raw.githubusercontent.com/givemotion/givemotion/main/docs/media/styles/paper-cut.gif",
+      "imageAlt": "סרטון בסגנון נייר גזור שנבנה ב־givemotion",
+      "meta": "249 ★",
+      "verdict": "watch",
+      "verdictText": "שווה לעקוב",
+      "lede": "סוכן קוד כותב סרטון ב־HTML ו־CSS, צופה בפריימים של עצמו, מתקן ומרנדר ל־MP4.",
+      "body": "<div><h4>איך זה עובד</h4><p>הסרטון הוא קוד. Chrome מנגן אותו ומקליט פריים אחרי פריים, ו־ffmpeg מרכיב MP4. מגיע עם סקילים ל־Claude Code, ל־Codex ול־Cursor. אחרי עריכה מרנדרים מחדש רק את השנייה או השתיים שהשתנו. אין מודל וידאו.</p></div>\n<div><h4>למה זה טוב</h4><p>ה־README מציג אותו כחלופה ברישיון MIT ל־Remotion ול־HyperFrames. מול Sora או Runway: אותה תוצאה בכל הרצה, טקסט ולוגו מדויקים, ותיקון אחד בלי לייצר הכול מחדש. אלה טענות של המחבר.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן 6 שבועות, גרסה 0.1, ומפתח אחד עושה כמעט הכול. לא מתאים לצילומים מציאותיים. לפי ה־README, כל סרטון לדוגמה לקח 10 עד 45 דקות ו־150 עד 280 אלף טוקנים של הסוכן שלך.</p></div>\n<div><h4>לנסות</h4><pre><code>npx givemotion init my-video</code></pre><p>צריך Node 20 ומעלה ו־ffmpeg.</p></div>",
+      "facts": [
+        "MIT",
+        "JavaScript",
+        "2 תורמים",
+        "0.1.8 ב־npm"
+      ]
+    },
+    {
+      "key": "gh:dataelement/dsh-desktop",
+      "section": "card",
+      "title": "dsh-desktop",
+      "url": "https://github.com/dataelement/dsh-desktop",
+      "image": "https://raw.githubusercontent.com/dataelement/dsh-desktop/main/docs/images/dsh-desktop-hero-v021.png",
+      "imageAlt": "DSH Desktop",
+      "meta": "20k ★",
+      "verdict": "watch",
+      "verdictText": "שווה לעקוב",
+      "lede": "אפליקציית מחשב שעוטפת את DeepSeek Harness, עם הגדרת מודלים, תבניות Office וחיבור לטלפון.",
+      "body": "<div><h4>איך זה עובד</h4><p>אפליקציה ל־macOS ול־Windows שמריצה את מנוע הסוכנים מקומית. היא מוסיפה הגדרת ספקים ומודלים, יצירת Word, ‏Excel ו־PowerPoint, מצב בטוח שמכבה תוספים אחרי קריסה, וקובצי הגדרות לסוכנים שאפשר לשתף. מביאים מפתח API משלך.</p></div>\n<div><h4>למה זה טוב</h4><p>מול Cherry Studio או LobeChat, היתרון הוא עבודה משרדית מוכנה מהקופסה: 16 תבניות מצגת עם 192 פריסות. אלה טענות של היוצרים, בלי מדידות. הפיתוח פעיל: 29 תורמים וגרסה חדשה כל שבוע או שבועיים.</p></div>\n<div><h4>ממה להיזהר</h4><p>ההורדה מהאתר של החברה ולא מ־GitHub. החיבור לטלפון עובר דרך מנהרות ציבוריות כמו Cloudflare Quick Tunnel. התיעוד בעיקר בסינית. 20 אלף כוכבים בתוך 4 חודשים זה הרבה, אבל הקומיטים והתורמים נראים אמיתיים. אין גרסה ל־Linux.</p></div>\n<div><h4>לנסות</h4><p>אין פקודת התקנה ב־README. מורידים מ־<a href=\"https://www.dshdesktop.com/zh/\">dshdesktop.com</a>. לשחזור אחרי קריסה ב־Mac: <code>open -a \"DSH Desktop\" --args --safe-mode</code></p></div>",
+      "facts": [
+        "MIT",
+        "JavaScript",
+        "29 תורמים",
+        "v0.15.0"
+      ]
+    },
+    {
+      "key": "gh:google/artemis",
+      "section": "card",
+      "title": "artemis",
+      "url": "https://github.com/google/artemis",
+      "image": "https://raw.githubusercontent.com/google/artemis/main/docs/assets/demo.gif",
+      "imageAlt": "הדגמה של ARTEMIS על Android",
+      "meta": "18.7k ★",
+      "verdict": "warn",
+      "verdictText": "זהירות",
+      "lede": "הופך הוראה במילים לפעולות בטלפון Android אמיתי, וגם משמש שרת MCP ל־Claude Code ול־Codex.",
+      "body": "<div><h4>איך זה עובד</h4><p>Python עם ממשק ווב מקומי. מתחבר לטלפון דרך ADB ו־scrcpy, וקורא את המסך מעץ הממשק, מ־OCR וממודל ראייה. מצב Flash הוא לולאה של מודל אחד, 3 עד 5 שניות לצעד. מצב Pro מפעיל מתכנן, מבצע ובודק, 15 עד 40 שניות לצעד. צריך מפתח API ל־Gemini, ‏Claude, ‏GPT-4o או Qwen-VL.</p></div>\n<div><h4>למה זה טוב</h4><p>מול Droidrun, ‏Mobile-Agent או סקריפטים של Appium, ה־README טוען ליותר מ־99% ב־AndroidWorld. המספר מדווח על ידי היוצרים, ולא בדקתי אותו מול טבלת התוצאות הרשמית.</p></div>\n<div><h4>ממה להיזהר</h4><p>אין קומיט מאז סוף ספטמבר, ואין גרסאות. 18 אלף כוכבים מול כ־120 קומיטים ו־6 תורמים זה לא פרופורציונלי. סקריפט ההתקנה מתקין כלים במערכת ומציע לשנות הגדרות גלובליות של עורכי קוד, אז כדאי לקרוא אותו לפני שמריצים.</p></div>\n<div><h4>לנסות</h4><pre><code>git clone https://github.com/google/artemis.git &amp;&amp; cd artemis</code></pre><p>ואז <code>./start.sh</code>, או משורת הפקודה: <code>uv run artemis run \"Open Settings, find Battery and tell me current level\" --profile flash</code></p></div>",
+      "facts": [
+        "Apache-2.0",
+        "Python",
+        "6 תורמים",
+        "בלי גרסה"
+      ]
+    },
+    {
+      "key": "gh:deemo0666/pallas-agent",
+      "section": "card",
+      "title": "pallas-agent",
+      "url": "https://github.com/deemo0666/pallas-agent",
+      "image": "https://raw.githubusercontent.com/deemo0666/pallas-agent/main/assets/pallas-front.webp",
+      "imageAlt": "Pallas על iPhone",
+      "meta": "342 ★",
+      "verdict": "warn",
+      "verdictText": "זהירות",
+      "lede": "עוזר AI ל־iPhone, ‏iPad ו־Mac שמתקשר בטלפון, מפעיל אפליקציות ומריץ Linux על המכשיר.",
+      "body": "<div><h4>איך זה עובד</h4><p>אפליקציה ב־Swift עם גרסה ניידת של DeepSeek Harness. מכונה וירטואלית של Linux רצה על הטלפון דרך QEMU, עם Python ו־pandas. שליטה בטלפון: קורא את המסך, נוגע, גורר ומקליד. המודל עצמו בענן: חשבון ChatGPT, ‏DeepSeek או כל נקודת קצה תואמת OpenAI.</p></div>\n<div><h4>למה זה טוב</h4><p>הרעיון הוא סוכן אחד שעובר בין המכשירים שלך. ה־README לא משווה לאף כלי, והטענה שזה עובד רק על רשת סלולרית נבדקה במכשיר אחד.</p></div>\n<div><h4>ממה להיזהר</h4><p>הסוכן רואה את המסך, מקליד באפליקציות אחרות, ניגש ללוח השנה ולאנשי הקשר ומתקשר בשמך. האישור לפני פעולה חשובה הוא הגדרה שאפשר לכבות. שיחות טלפון דורשות מספר בתשלום ב־Twilio ומפתח OpenAI. בן 3 שבועות, מפתח אחד אנונימי, 15 קומיטים, והתקנה רק ב־TestFlight. ה־README עצמו אומר שמתקין השליטה עוד לא נבדק עד הסוף.</p></div>\n<div><h4>לנסות</h4><p>אין פקודה. ההתקנה דרך <a href=\"https://testflight.apple.com/join/73Pbt1su\">TestFlight</a>. לא הייתי נותן לו גישה לטלפון הראשי.</p></div>",
+      "facts": [
+        "Apache-2.0",
+        "Swift",
+        "תורם אחד",
+        "v0.5.4"
+      ]
+    },
+    {
+      "key": "gh:kolinhuang0427/open-math-results",
+      "section": "mention",
+      "title": "kolinhuang0427/open-math-results",
+      "url": "https://github.com/kolinhuang0427/open-math-results",
+      "meta": "4 ★",
+      "body": "<p>אוסף של 484 תוצאות מתמטיות עם בודקים ב־Python ו־65 הוכחות ב־Lean 4.</p>\n<p><b>למה מדברים:</b> המחבר הודיע שפתר בעיה פתוחה ממאמר בסיבוכיות הוכחות.</p>\n<p><b>לשים לב:</b> בן שבועיים, בלי רישיון. ה־README עצמו אומר שהבדיקות פנימיות ולא ביקורת עמיתים.</p>"
+    },
+    {
+      "key": "gh:mltframework/shotcut",
+      "section": "mention",
+      "title": "mltframework/shotcut",
+      "url": "https://github.com/mltframework/shotcut",
+      "meta": "15.9k ★",
+      "body": "<p>עורך וידאו חינמי ופתוח ל־Windows, ‏Mac ו־Linux.</p>\n<p><b>למה מדברים:</b> המלצה לעריכת 4K על מחשב ישן, עם עותקים קטנים של הקבצים לעריכה והחלפה למקור ביצוא.</p>"
+    },
+    {
+      "key": "gh:amietn/vcsi",
+      "section": "mention",
+      "title": "amietn/vcsi",
+      "url": "https://github.com/amietn/vcsi",
+      "meta": "648 ★",
+      "body": "<p>כלי שורת פקודה שיוצר מסרטון תמונה אחת עם רשת של פריימים וחותמות זמן.</p>\n<p><b>למה מדברים:</b> כדי למצוא רגע מסוים בסרטון ארוך במבט אחד, בלי לגרור את סרגל הזמן.</p>"
+    },
+    {
+      "key": "gh:vxcontrol/pentagi",
+      "section": "mention",
+      "title": "vxcontrol/pentagi",
+      "url": "https://github.com/vxcontrol/pentagi",
+      "meta": "35.9k ★",
+      "body": "<p>מערכת סוכנים שמריצה בדיקות חדירה בעצמה, עם כלים כמו nmap בתוך Docker.</p>\n<p><b>למה מדברים:</b> הוצגה כדוגמה להבדל בין צ'אטבוט שמדבר לסוכן שמריץ כלים, קורא את הפלט ובוחר את הצעד הבא.</p>\n<p><b>לשים לב:</b> צריך מפתח API של ספק מודלים, כנראה בתשלום.</p>"
+    },
+    {
+      "key": "gh:t8rin/imagetoolbox",
+      "section": "mention",
+      "title": "T8RIN/ImageToolbox",
+      "url": "https://github.com/T8RIN/ImageToolbox",
+      "meta": "16k ★",
+      "body": "<p>אפליקציית Android לעריכת תמונות: חיתוך, פילטרים, OCR ועוד.</p>\n<p><b>למה מדברים:</b> שינוי גודל ופורמט לעשרות תמונות בבת אחת, ומחיקת מידע EXIF כמו מיקום הצילום.</p>"
+    },
+    {
+      "key": "gh:ljrseals-dev/posttrain-agent-kit",
+      "section": "mention",
+      "title": "ljrseals-dev/posttrain-agent-kit",
+      "url": "https://github.com/ljrseals-dev/posttrain-agent-kit",
+      "meta": "0 ★",
+      "body": "<p>ערכה ב־Python לאימון המשך של מודלי שפה, ובנוסף סימולטור של טיל מחקר קטן.</p>\n<p><b>למה מדברים:</b> המחבר הראה שבסימולטור, הרוח אחראית לכ־95% מהפיזור בנקודת הנחיתה.</p>\n<p><b>לשים לב:</b> נפתח היום, בלי כוכבים, מפתח אחד. ה־README אומר שהמודלים זעירים והטיל להמחשה.</p>"
+    },
+    {
+      "key": "gh:allenai/asta-theorizer",
+      "section": "mention",
+      "title": "allenai/asta-theorizer",
+      "url": "https://github.com/allenai/asta-theorizer",
+      "meta": "199 ★",
+      "body": "<p>‏Theorizer של Ai2: מערכת שמנסחת תיאוריות מדעיות מתוך כ־13.7 אלף מאמרים.</p>\n<p><b>למה מדברים:</b> לפי הפוסט, מנהל מחלקת סרטן בדק אותה על גידולי ריאה לא מוסברים, והיא העלתה השערה שלקח לו 15 שנה להגיע אליה. לא בדקתי את הסיפור.</p>"
+    },
+    {
+      "key": "gh:storytold/effectcraft",
+      "section": "mention",
+      "title": "storytold/effectcraft",
+      "url": "https://github.com/storytold/effectcraft",
+      "meta": "9.7k ★",
+      "body": "<p>כלי לגרפיקה בתנועה ולקומפוזיטינג, כתוב מאפס ב־Rust, עם 308 אפקטים ותלת־ממד.</p>\n<p><b>למה מדברים:</b> ברשימה של כלים שבהם סוכן עורך וידאו פריים אחרי פריים, בלי לייצר הכול מחדש.</p>"
+    },
+    {
+      "key": "gh:lemomo-ai/lemo-opuscar",
+      "section": "mention",
+      "title": "lemomo-ai/lemo-opuscar",
+      "url": "https://github.com/lemomo-ai/lemo-opuscar",
+      "meta": "27.2k ★",
+      "body": "<p>99 סגנונות קולנועיים ש־Claude Code משתמש בהם כדי לבנות סרט קצר כולו בקוד, בלי מודל וידאו.</p>\n<p><b>למה מדברים:</b> באותה רשימה. בפוסט הזהירו שהטקסט נוטה להסתיר את התמונה, ושכדאי לבדוק פריימים.</p>\n<p><b>לשים לב:</b> GitHub לא מזהה את הרישיון. בנוי ל־Claude, אז צריך חשבון.</p>"
+    },
+    {
+      "key": "gh:juneyaooo/rea-video",
+      "section": "mention",
+      "title": "JuneYaooo/rea-video",
+      "url": "https://github.com/JuneYaooo/rea-video",
+      "meta": "17.3k ★",
+      "body": "<p>מפרק סרטון שוט אחרי שוט, מזהה אם צולם, נוצר ב־AI או נבנה בקוד, ומסביר איך לשחזר אותו.</p>\n<p><b>למה מדברים:</b> באותה רשימה. העצה שם: ללמוד ממנו את המבנה, לא להעתיק את החומרים.</p>"
+    },
+    {
+      "key": "u:discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+      "section": "alert",
+      "title": "‏HashiCorp: פריצה למערכות ה־CI",
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+      "body": "<p>ב־5 בדצמבר HashiCorp מצאה פעילות זדונית במערכות ה־CI שלה. היא עדיין בודקת אם נגעו במפתחות של בנייה, חתימה והפצה, עצרה גרסאות חדשות ומחליפה מפתחות. עד 8 בדצמבר: מפתח החתימה שנחשף לא נגנב, לא נמצאה חתימה לא מורשית, ו־Vault עבר בדיקת שלמות. הבדיקה של ספקי Terraform עוד לא נגמרה. <b>מה לעשות:</b> לנעול גרסאות של Terraform עם קובץ lock, להוריד ספקים רק מה־Registry הרשמי, להשהות עדכונים אוטומטיים של כלי HashiCorp, ולחפש בלוגים את הדומיין <code>euploading[.]com</code> ואת שאר הסימנים בהודעה. <b>מהדיון ב־HN:</b> מנהל של Gigasheet כתב שאותו תוקף פגע בהם בחג ההודיה. <a href=\"https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844\">להודעה</a> · <a href=\"https://news.ycombinator.com/item?id=50807594\">לדיון</a> (764 נקודות, 330 תגובות)</p>\n</div>"
+    },
+    {
+      "key": "rd:1yg8vq6",
+      "section": "reddit",
+      "title": "‏Claude מצא כוכב לכת ננסי חדש בנתונים בני 12 שנה",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yg8vq6/",
+      "meta": "r/ClaudeAI · 794 הצבעות, 68 תגובות",
+      "body": "<p>‏Anthropic פרסמה ש־Claude מצא מועמד לכוכב לכת ננסי בנתוני טלסקופ ציבוריים מלפני 12 שנה. לפי הסיכום בתגובות: קוטר של 700 עד 900 ק״מ, כשליש מפלוטו, ובנקודה הרחוקה שלו כמעט פי שניים רחוק מפלוטו. הוא נשלח ל־Minor Planet Center, אז זה עדיין מועמד. Claude כתב בעצמו את קוד ההזזה והערימה של התמונות, ורוב העבודה הלכה על ניקוי אור הכוכבים בשביל החלב. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yg8vq6/\">לפוסט</a> · <a href=\"https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data\">למחקר</a></p>\n<p><b>מהתגובות:</b> התגובה המובילה ציטטה את הפרומפט: “Please find Planet 9. Work only in your directory”, עם בקשה להישאר מתחת ל־100GB כי השרת משותף. תובנה: החלק הקשה לא היה האינטליגנציה, אלא הסבלנות לעבור על הנתונים.</p>"
+    },
+    {
+      "key": "rd:1ygajmw",
+      "section": "reddit",
+      "title": "‏Claude Code: ‏80% פחות פרומפט, בלי ירידה בציונים",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1ygajmw/",
+      "meta": "r/ClaudeCode · 236 הצבעות, 29 תגובות",
+      "body": "<p>לפי The New Stack, ‏Lance Martin מ־Anthropic כתב שעבור Opus 5 ו־Fable 5 הם הורידו יותר מ־80% מפרומפט המערכת, כולל הרבה כללים קבועים, בלי ירידה מדידה במבחני קוד. בגרסה 2.1.335 נוספה הפקודה <code>/claude-api harness-audit</code>, שמחפשת בקוד הסוכנים שלך דברים שנכתבו למודלים ישנים: מגבלות לולאה, תת־סוכנים, תזכורות, וקוד בתחילת סשן. ומציעה diff. במבחן לדוגמה של Anthropic, בדיקה של כל קריאה לכלי הוסיפה כ־89% לעלות בלי תועלת. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1ygajmw/\">לפוסט</a> · <a href=\"https://thenewstack.io/anthropic-claude-harness-audit/\">לכתבה</a></p>\n<p><b>מהתגובות:</b> “המודלים חכמים, לא צריך להסביר להם איך להיות מהנדסים טובים”. טיפ: בתור הראשון של כל סשן, השדה <code>message.usage</code> מראה כמה טוקנים נטענו לפני שכתבת מילה. כולל CLAUDE.md, שרתי MCP וסקילים. מנגד: “זול יותר, וגם עצלן יותר”.</p>"
+    },
+    {
+      "key": "rd:1yg3w6b",
+      "section": "reddit",
+      "title": "האם אתה בניסוי? מזהים של ניסויים בסשנים של Claude Code",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yg3w6b/",
+      "meta": "r/ClaudeCode · 224 הצבעות, 75 תגובות",
+      "body": "<p>פוסט כועס, אבל עם פרטים. הכותב טוען שבסשנים שלו עם מזהה <code>atis-latch</code> בתמליל התוצאות היו גרועות בהרבה, ופרסם רשימת מזהים לפי תאריכים וגרסאות. הוא ממליץ לחפש בקובץ <code>~/.claude.json</code> תחת <code>cachedExperimentData</code> ניסויים של GrowthBook שמתחילים ב־<code>tengu</code>. הטענה שמוצג Opus 5.5 High אבל עונה מודל חלש יותר היא שלו, ולא בדקתי אותה. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yg3w6b/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מגיב הפנה לדיווח ב־GitHub שדגל ניסוי אחד דורס הגדרת <code>effortLevel: max</code> שהמשתמש קבע. אחר הסביר איך לנעול דגלים כאלה. מנגד: יש מאות דגלים שמתחילים ב־tengu, אז החיפוש הזה לבדו לא אומר הרבה.</p>"
+    },
+    {
+      "key": "rd:1yg5qzr",
+      "section": "reddit",
+      "title": "דפדפן שלם ב־Rust עם Claude Code: ‏2.5 מיליון בדיקות עוברות",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yg5qzr/",
+      "meta": "r/ClaudeCode · 638 הצבעות, 423 תגובות",
+      "body": "<p>מפתח יחיד בונה את Tab., מנוע דפדפן עצמאי: מנוע JavaScript, ‏JIT, ‏DOM, ‏CSS ורינדור, בלי Chromium או WebKit. ‏Claude ו־GPT כותבים את רוב הקוד. לדבריו: 97.94% ב־WPT, ‏100% ב־Test262, ועלייה ראשונה של 11.9ms מול 295.9ms ב־Chrome, ו־69MB לסשן מול 231.6MB. כל המספרים שלו, במדידה שלו. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yg5qzr/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הביקורת המובילה (699 הצבעות): הקוד סגור, ובלי קוד פתוח אין סיבה לסמוך על דפדפן של אדם לא מוכר. “אף אחד לא מתקין דפדפן סגור של מישהו אקראי” קיבלה 300.</p>"
+    },
+    {
+      "key": "rd:1yg0ct2",
+      "section": "reddit",
+      "title": "‏llama.cpp מזרים מומחים של MoE מהדיסק",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yg0ct2/",
+      "meta": "r/LocalLLaMA · 706 הצבעות, 149 תגובות",
+      "body": "<p>‏llama.cpp יכול עכשיו להריץ מודלי MoE גדולים מהזיכרון: חלק ב־VRAM, חלק ב־RAM, והשאר מהדיסק. המטמון למומחים נכנס באוקטובר, והשכבה של הדיסק, למודלים שגדולים מה־RAM, נוספה השבוע. הכותב הוא היוצר של BigMoeOnEdge, פורק שעשה את זה קודם, והוא שמח שזה עבר לפרויקט הראשי. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yg0ct2/\">לפוסט</a> · <a href=\"https://llama.app/docs/moe-cache\">לתיעוד</a></p>\n<p><b>מהתגובות:</b> המתחזק הראשי של המטמון כתב שעוד יש שיפורים בדרך, ושהחלשים כרגע הם עיבוד הפרומפט וההגדרות. שאלה פתוחה: האם זה עובד עם כרטיסים מיצרנים שונים דרך Vulkan.</p>"
+    },
+    {
+      "key": "rd:1yg5f7l",
+      "section": "reddit",
+      "title": "בוטים מנפחים את המודלים החמים ב־Hugging Face",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yg5f7l/",
+      "meta": "r/LocalLLaMA · 120 הצבעות, 36 תגובות",
+      "body": "<p>משתמש שעוקב חודשים אחרי רשימת המודלים החמים טוען ש־35% עד 60% מהלייקים בכל מודל חם הם של בוטים. כדי לא להיראות חשודים, הבוטים עושים לייק לכל המודלים החמים, דוחפים את המודל שלהם, ואחר כך מסירים לייקים. דיווחים לצוות הבטיחות לא קיבלו תשובה. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yg5f7l/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> עצה מעשית: מספר ההורדות השבועי של קובצי GGUF הוא סימן נקי יותר, כי בוטים לא מורידים קבצים של 20GB. מנגד: שמות משתמש דומים לא מוכיחים שאלה בוטים.</p>"
+    },
+    {
+      "key": "rd:1yfyt51",
+      "section": "reddit",
+      "title": "‏Theta: מודל שלומד משקלים של רשתות אחרות",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yfyt51/",
+      "meta": "r/LocalLLaMA · 185 הצבעות, 60 תגובות",
+      "body": "<p>‏Weightspace Labs הציגה את Theta, מודל שאומן על משקלים של רשתות נוירונים, מ־3,600 פרמטרים ועד עשרות מיליארדים. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yfyt51/\">לפוסט</a> · <a href=\"https://weightspacelabs.ai/theta/\">לאתר</a></p>\n<p><b>מהתגובות:</b> לפי מגיב שקרא, הוא משחזר כ־55% מ־ResNet-50 של 108MB, אז אין לצפות לנסים. מגיב אחר מבקר את השיטה: הוא לומד סטטיסטיקה של מספרים גולמיים ולא פונקציה משותפת. השימוש המעשי: לנבא משקלי פתיחה או LoRA במעבר אחד.</p>"
+    },
+    {
+      "key": "rd:1yg8jww",
+      "section": "reddit",
+      "title": "חודשיים של Claude Code במחירון: ‏28,268 דולר",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1yg8jww/",
+      "meta": "r/AI_Agents · 11 הצבעות, 8 תגובות, גם ב־r/ChatGPTCoding",
+      "body": "<p>משתמש תמחר את כל הסשנים שלו לפי מחירי ה־API: ‏215,472 תורות ו־13,267 משימות. 51% מהעלות הם קריאה חוזרת של השיחה מהמטמון, 34% כתיבה למטמון, ורק 15% פלט. בדיקות חוזרות זהות עלו 26 דולר בלבד. חצי מהסכום הגיע מ־6% מהמשימות. ‏2,225 תורות הגיעו יותר מ־5 דקות אחרי התור הקודם, המטמון פג, וזה עלה 4,686 דולר נוספים. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1yg8jww/\">לפוסט</a> · <a href=\"https://github.com/AstrowareAI/taskreceipt\">לסקריפט</a></p>\n<p><b>מהתגובות:</b> המסקנה: לא לחסוך בבדיקות, אלא להקטין את ההקשר. לדחוס מוקדם בסשנים ארוכים, ולא להשאיר סשן פתוח שעות. אחר: אחרי כ־50 תורות זול וטוב יותר לסכם ולפתוח שיחה חדשה.</p>"
+    },
+    {
+      "key": "rd:1yfypbk",
+      "section": "reddit",
+      "title": "‏1,070 הרצות של סוכנים בפרויקט אחד: מה נשבר",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1yfypbk/",
+      "meta": "r/AI_Agents · 20 הצבעות, 18 תגובות",
+      "body": "<p>במשך 6 שבועות סשן מתאם אחד חילק עבודה לתת־סוכנים: בונים, מתקנים, בודקים וצלמי מסך. מה נשבר: שני סוכנים השתמשו באותו קובץ זמני, ו־PR יצא עם תיאור של אחר. ניקוי של סוכן אחד מחק תיקייה חיה של סוכן שלישי. התיקון: לכל סוכן checkout ותיקיות משלו, וכל כתיבה ומחיקה בנתיב מלא למשהו שהוא יצר. בנוסף, פרומפט קבוע לכל תפקיד בקובץ, עם כללי הבטיחות מילה במילה בכל פעם. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1yfypbk/\">לפוסט</a> · <a href=\"https://github.com/anefzaoui/ai-rulebook\">לכללים</a></p>\n<p><b>מהתגובות:</b> הבעיה שכולם מכירים: סוכן כותב “Verified” על בדיקה שלא רצה. מה עוזר: לבדוק את הלוג הגולמי לפני שמקבלים “סיימתי”. ושאלה טובה שלא נענתה: האם כלל הנתיבים נאכף ב־hook, או רק כתוב בהנחיות.</p>"
+    },
+    {
+      "key": "rd:1yfs1qb",
+      "section": "reddit",
+      "title": "מחברת e-ink קטנה שנטענת מהשמש",
+      "url": "https://www.reddit.com/r/SideProject/comments/1yfs1qb/",
+      "meta": "r/SideProject · 201 הצבעות, 39 תגובות",
+      "body": "<p>אב־טיפוס עם לוח סולארי בצד אחד ומסך e-ink בצד השני, כדי לבלות זמן הרחק מהטלפון ומההתראות. הבונה עוד לא בטוח למה בדיוק הוא מיועד. <a href=\"https://www.reddit.com/r/SideProject/comments/1yfs1qb/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> עצה טובה: להשאיל אותו לכמה אנשים בלי להגיד להם למה, ולראות מה הם עושים איתו אחרי שבוע. אחר מציע להפוך אותו למכשיר עם מטרה אחת, איטי ורגוע. שאלה פתוחה: האם אור החדר מספיק לטעינה.</p>"
+    },
+    {
+      "key": "hn:50811208",
+      "section": "hn",
+      "title": "‏Anthropic אוסרת לפתח עם Claude שבירה של הצפנה",
+      "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+      "image": "https://assets.claude.com/7284704a25ab92d2f45c2614f21f3f8f4c9b70af.png?w=2400&amp;h=1260&amp;fit=crop",
+      "meta": "claude.com · 132 נקודות, 82 תגובות, וגם ב־r/ClaudeAI",
+      "body": "<p>מ־8 בדצמבר מדיניות השימוש אוסרת לפתח עם Claude שיטות חדשות לשבור הצפנה נפוצה, או לפתור את הבעיות המתמטיות שהיא נשענת עליהן, כולל ההצפנות הפוסט־קוונטיות. זה פעיל ב־Opus 5.5, ‏Fable 5.2 ו־Mythos 5.2, לכל הלקוחות. ‏Anthropic מעריכה שזה ייגע בפחות מ־0.006% מהסשנים. הוספת הצפנה לאפליקציה ותיקון באגים בהצפנה מותרים. חסימה שגויה מדווחים ב־<code>/feedback</code>. ‏Paul Grubbs, קריפטוגרף מאוניברסיטת מישיגן, כתב במקביל מסה נגד: לדבריו ה־NSA דחפה בשבוע שעבר לעבור מיד להצפנה פוסט־קוונטית בגלל תגליות לא מפורסמות של מעבדות AI, וההגבלות יפגעו בחוקרים ובסטארטאפים ולא בחברות הגדולות.</p>\n<p><b>מהדיון:</b> בעד: אם יש מתקפה מעשית שלא פורסמה, גילוי מחדש ופרסום פומבי יהיו אסון. נגד: “זה יפגע רק במגינים”, ומי שרוצה יריץ מודל פתוח בלי מגבלות על GPU שכור. מגיב בדק דרגות של עקומים אליפטיים וגרפי איזוגניה ב־Opus 5.5, ושום דבר לא נחסם.</p>\n<p class=\"links\"><a href=\"https://claude.com/changelog/cyber-safeguards-cryptanalysis\">להודעה</a><a href=\"https://web.eecs.umich.edu/~paulgrub/essay.html\">למסה</a><a href=\"https://news.ycombinator.com/item?id=50811208\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50809071",
+      "section": "hn",
+      "title": "‏Knuth: ‏“קשה לי להבדיל בינו לבין הסטודנט הכי טוב שהיה לי”",
+      "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+      "image": "https://res.cloudinary.com/lesswrong-2-0/image/upload/c_limit,w_1200,q_auto,f_jpg/f_auto,q_auto/v1/mirroredImages/g4fRpj6S9joAhSkWk/ixccckfgnh5jxzcsdxbi",
+      "meta": "LessWrong · 732 נקודות, 511 תגובות",
+      "body": "<p>רשמים מהרצאת חג המולד השנתית של Donald Knuth, בן 89, בשם “Claude ו־The Art of Computer Programming”. מאז מאי הוא מקבל דיווחי שגיאות בכמויות: מייל אחד עם 17 שגיאות, אחר עם 91, ואחר עם יותר מ־200. הוא השהה את הפרס של 2.56 דולר לשגיאה. הדיווחים התחילו גם לפתור את תרגילי “מחקר עתידי” שבסוף הפרקים. סוכן מצא שגיאה עמוקה באחת ההוכחות שלו. לפי הערות מסוף ההרצאה: “מאז 1 בספטמבר קשה לי להבדיל בין העבודה לבין הסטודנט הכי טוב שהיה לי”. הוא עצמו לא משתמש ב־AI לבעיות: “אני לא רוצה שהמוח שלי ירקיב”.</p>\n<p><b>מהדיון:</b> תובנה: מה שהסוכנים עושים הוא מה שמומחים בכירים עושים, לוודא שהעבודה עומדת בכללים ובמטרות. מגיב אחר מציע שהשלב הבא הוא מפרט פורמלי ב־Lean, והמודל יכתוב קוד והוכחה. מנגד: הרבה פטליזם על סוף התכנות האנושי.</p>\n<p class=\"links\"><a href=\"https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50809071\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50810966",
+      "section": "hn",
+      "title": "‏Nano Banana 3: עריכת תמונה בשכבות",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/nano-banana__blog-header__light__16-9.width-1300.png",
+      "meta": "Google · 908 נקודות, 460 תגובות",
+      "body": "<p>מודל התמונות החדש של Google. בוחרים אובייקט בנגיעה, בשרבוט או במילים ועורכים רק אותו. הוא מפרק תמונה שטוחה לשכבות, רקע, אובייקטים וטקסט, וממלא מה שהיה מוסתר. צבע לפי קוד hex, גופן לפי שם, רקע שקוף, ופלט SVG עם טקסט שאפשר לערוך. 1K או 2K, עם הגדלה עד 8K. זמין באפליקציית Gemini, ב־AI Studio וב־API בתשלום, וגם ב־Adobe וב־Figma.</p>\n<p><b>מהדיון:</b> מגיב בנה אפליקציית הצבעה מול גרסה 2.1: אחרי כ־7,000 קולות, 3 מנצח בכ־60% מהמקרים. מחיר ב־API לפי מגיב: 0.0336 דולר לתמונה ב־1K, כמו 2.1. מנגד: הוא עדיין מצייר 4 תפוזים כשמבקשים שלושה, ונכשל בקשרי מפרש.</p>\n<p class=\"links\"><a href=\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50810966\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50811663",
+      "section": "hn",
+      "title": "‏Copilot Fusion: בוחר מודל לכל תור, בשליש מהמחיר",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "image": "https://blog.github.com/media/blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/header.png",
+      "meta": "GitHub Blog · 170 נקודות, 105 תגובות",
+      "body": "<p>‏Copilot בוחר עכשיו לכל תור במשימה את המודל ואת רמת המאמץ. שלוש שיטות: מודל אחד, מודל זול עם שופט שמעביר למודל חזק כשהציון נמוך, או מבקרים ממשפחת מודלים אחרת. לפי GitHub, ‏Fusion Max ראשון מבין 17 סוכנים במדד של Artificial Analysis, עם ציון 60 ו־4.13 דולר למשימה, מול Claude Code עם Opus 5.5 בציון 58 ו־12.61 דולר. מודל אחד מחזיק את השיחה כדי לשמור על המטמון, עם 95% פגיעות. GitHub מודה שבשיחות מרובות תורות אף שיטה לא ניצחה את המודל הטוב ביותר לבד.</p>\n<p><b>מהדיון:</b> מגיב שההנהלה שלו אמרה “להגדיר ולשכוח” מרוצה, כי לא צריך לעקוב אחרי עלויות. מנגד: אחרים מוצאים אותו לא עקבי ועצלן, ונותב לא יכול לדעת מראש כמה משימה מסובכת, וכל החלפת מודל שוברת את המטמון.</p>\n<p class=\"links\"><a href=\"https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50811663\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50810899",
+      "section": "hn",
+      "title": "‏OpenRouter: ‏79% מהטוקנים כבר של סוכנים",
+      "url": "https://openrouter.ai/state-of-ai/2026",
+      "image": "https://openrouter.ai/images/data/state-of-ai-2026/card-launch.png?v=2",
+      "meta": "OpenRouter · 359 נקודות, 126 תגובות",
+      "body": "<p>דוח שנתי על 3.13 קוודריליון טוקנים, פי 25 משנה שעברה. סוכנים עברו מ־19% מהטוקנים בדצמבר 2025 ל־79% בנובמבר, ובקשה של סוכן גדולה בערך פי 24 מבקשה של אדם. מודלים פתוחים מטפלים ב־73% עד 78% מהטוקנים, אבל רק ב־10% עד 30% מהכסף. DeepSeek מוביל בין הפתוחים, ו־Llama ירד מתחת ל־0.1%. בין הסגורים, החלק של Anthropic בהוצאה ירד ל־40% בספטמבר וחזר ל־52% אחרי Opus 5.5. רק Opus 5.5 ו־Sonnet 5.5 מעשרת המובילים במבחנים קיבלו יותר מ־1% מהשימוש.</p>\n<p><b>מהדיון:</b> מנגד: OpenRouter לא מייצג, כי רוב השימוש במודלים סגורים הולך ישר למעבדות. עצה: לנעול ספק ולכבות גיבויים, כי החלפת ספקים שוברת את המטמון ומייקרת.</p>\n<p class=\"links\"><a href=\"https://openrouter.ai/state-of-ai/2026\">לדוח</a><a href=\"https://news.ycombinator.com/item?id=50810899\">לדיון</a></p>"
+    }
+  ],
+  "time": "04:28"
+}
