@@ -1,0 +1,381 @@
+{
+  "id": "2026-12-10-1600",
+  "createdAt": "2026-12-10T14:10:42.609Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-10T14:10:42.609Z",
+  "date": "2026-12-10",
+  "title": "מה חדש מאז מהדורת 10:00",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "שישה ריפו חדשים מ־Trendshift ומ־Hacker News. בדקנו כל אחד מול GitHub וה־README, ולא הרצנו קוד. השמטנו מדריך ל“עשיית כסף עם AI”, שאין בו תוכן אמיתי."
+    },
+    {
+      "section": "mention",
+      "heading": "מדברים עליהם עכשיו",
+      "intro": "עשרה פרויקטים מעמוד האזכורים החיים, לפי הסדר. השמטנו את אלה שכבר קיבלו כרטיס למעלה. רובם קטנים וחדשים מאוד, אז כדאי לקרוא כל אחד כ“מישהו שיתף משהו שבנה”."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־Reddit",
+      "intro": "עשרה פוסטים חדשים משישה פורומים, ומה שהתגובות מוסיפות."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "שש כתבות מהעמוד הראשי, ומה הדיון מוסיף."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-10:0",
+      "section": "brief",
+      "title": "‏GitHub Sponsors לא העביר תרומות חד־פעמיות",
+      "body": "‏המתחזק של OpenFreeMap גילה שכ־5,400 דולר שנתרמו לו נרשמו כ“עמלה”. מי שמקבל תרומות חד־פעמיות כדאי שיבדוק את הדוחות שלו."
+    },
+    {
+      "key": "brief:2026-12-10:1",
+      "section": "brief",
+      "title": "‏1.1.1.1 נסגר בבלגיה",
+      "body": "‏בעקבות צו של בית משפט בבריסל, החל מ־2 בינואר 2027 שירות ה־DNS של Cloudflare יחזיר שגיאה למשתמשים בבלגיה. זה כבר שירות ה־DNS הציבורי השני שיוצא ממדינה באירופה."
+    },
+    {
+      "key": "brief:2026-12-10:2",
+      "section": "brief",
+      "title": "פרצות לא מתוקנות ב־orjson",
+      "body": "‏‏Trail of Bits מפרסמת חולשות קריטיות בספריית JSON שמורידים כ־8 מיליון פעם ביום. המתחזק לא תיקן אותן כבר ארבעה חודשים."
+    },
+    {
+      "key": "gh:eynnzerr/telemetrycleaner",
+      "section": "card",
+      "title": "TelemetryCleaner",
+      "url": "https://github.com/Eynnzerr/TelemetryCleaner",
+      "image": "https://raw.githubusercontent.com/Eynnzerr/TelemetryCleaner/HEAD/docs/screenshots/home.png",
+      "imageAlt": "המסך הראשי של TelemetryCleaner",
+      "meta": "7k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "אפליקציית אנדרואיד שמסירה רכיבי איסוף מידע שמותקנים מראש בטלפונים מסין, בלי root.",
+      "body": "<div><h4>איך זה עובד</h4><p>האפליקציה מתחברת ל־Shizuku, שירות שמופעל דרך ADB או ניפוי באגים אלחוטי ונותן הרשאות של מעטפת. משם היא פונה ישירות למנהל החבילות של אנדרואיד, וכך עוקפת יצרנים שחוסמים את הפקודה <code>pm</code>. בטבלה מובנית יש שמות חבילות לכל יצרן (למשל SystemHelper ו־RegService). ההסרה היא רק למשתמש הנוכחי, ולכן “שחזור” פשוט מתקין מחדש את הקובץ שהמערכת שומרת. עם Dhizuku, שנותן לאפליקציה הרשאת ניהול מכשיר, היא מסירה גם חבילות מוגנות של OPPO ו־vivo.</p></div>\n<div><h4>למה זה טוב</h4><p>כלים כלליים כמו Universal Android Debloater צריכים מחשב, ו־Canta מסיר כל אפליקציה בלי להבחין. הכלי הזה מתמקד ברכיבי טלמטריה של הספקיות, ולטענת המחבר מסיר רכיבים שהפקודה הרגילה לא מצליחה להסיר. ‏MIT, ויש גרסאות APK מוכנות ותהליך בנייה פתוח.</p></div>\n<div><h4>ממה להיזהר</h4><p>הסרת חבילות מערכת עלולה לשבור דברים. המחבר בדק בעצמו רק את SystemHelper ואת הרכיבים של OPPO, והשאר מבוסס על דיווחי משתמשים. הטענות על איסוף המידע מבוססות על הניתוח שלו לטלפון שלו ועל מאמר אקדמי אחד. כמעט 7,000 כוכבים בחודש לכלי של אדם אחד זה הרבה (439 מזלגות, 7 תקלות פתוחות). אולי זה ויראלי בקהילת הפרטיות הסינית, ואולי לא.</p></div>\n<div><h4>לנסות</h4><p>הורדת APK מ־<a href=\"https://github.com/Eynnzerr/TelemetryCleaner/releases/latest\">GitHub Releases</a>. רק על מכשיר שאפשר לשחזר, ורק לחבילות שהמחבר אימת.</p></div>",
+      "facts": [
+        "MIT",
+        "Kotlin",
+        "תורם אחד",
+        "v1.6",
+        "אנדרואיד 10 ומעלה"
+      ]
+    },
+    {
+      "key": "gh:datawhalechina/zero-to-sglang",
+      "section": "card",
+      "title": "zero-to-sglang",
+      "url": "https://github.com/datawhalechina/zero-to-sglang",
+      "image": "https://raw.githubusercontent.com/datawhalechina/zero-to-sglang/HEAD/course-material/eng/images/zero_to_sglang.png",
+      "imageAlt": "שער הקורס zero-to-sglang",
+      "meta": "2.5k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "קורס חינמי על הרצת מודלי שפה: מ־KV Cache, דרך בניית mini-sglang במו ידיך, ועד הגשת PR ראשון ל־SGLang.",
+      "body": "<div><h4>איך זה עובד</h4><p>פרקים באנגלית ובסינית, כאתר VitePress וגם כ־PDF. החלק הראשון מסביר יסודות: ‏KV Cache, ההבדל בין prefill ל־decode, ומתי צוואר הבקבוק הוא החישוב ומתי הזיכרון. בחלק השני בונים שרת קטן שלב אחרי שלב: הרצה קדימה, יצירת טקסט, שרת HTTP, ‏continuous batching, ‏paged KV cache ו־RadixAttention. אחר כך קוראים איך SGLang האמיתי עושה כיווץ, חלוקה בין כרטיסים והפרדה בין prefill ל־decode. הדוגמאות רצות עם Qwen3-0.6B.</p></div>\n<div><h4>למה זה טוב</h4><p>במקום לנסות להבין לבד את הקוד של SGLang או vLLM, יש מסלול מסודר. נכתב עם RadixArk, החברה של צוות SGLang, ועם Datawhale, ארגון חינוך גדול בתחום ה־AI בסין. החלק הראשון לא דורש כרטיס גרפי.</p></div>\n<div><h4>ממה להיזהר</h4><p>רישיון CC BY-NC-SA, כלומר לא לשימוש מסחרי. ‏GitHub לא מזהה את הרישיון, והוא מופיע רק ב־README. רוב הקומיטים האחרונים של אדם אחד. ה־README אומר שכל הפרקים מוכנים ושסדרת וידאו צפויה, ולא בדקנו אם היא יצאה. ליישום המלא ולמבחני הביצועים כדאי כרטיס גרפי.</p></div>\n<div><h4>לנסות</h4><p>לקרוא <a href=\"https://datawhalechina.github.io/zero-to-sglang/eng/\">באתר הקורס</a>, או:</p><pre><code>git clone https://github.com/datawhalechina/zero-to-sglang.git</code></pre></div>",
+      "facts": [
+        "CC BY-NC-SA 4.0",
+        "Markdown",
+        "כ־22 תורמים",
+        "כ־255 קומיטים"
+      ]
+    },
+    {
+      "key": "gh:dyfcalid/code-any-shape",
+      "section": "card",
+      "title": "code-any-shape",
+      "url": "https://github.com/dyfcalid/code-any-shape",
+      "image": "https://raw.githubusercontent.com/dyfcalid/code-any-shape/HEAD/assets/teaser.webp",
+      "imageAlt": "דוגמאות של Code Any Shape",
+      "meta": "101 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "מודל קטן (4B) שמקבל תמונה של חפץ וכותב תוכנית שבונה אותו בתלת־ממד ב־Blender, עם מספרים שאפשר לשנות.",
+      "body": "<div><h4>איך זה עובד</h4><p>המודל אומן על בסיס Qwen3.5-4B, וכותב קוד בשפה בשם GeoFunc: שפת גאומטריה בתוך Python עם 86 פקודות. ‏Blender 5.0.1 מריץ את הקוד ומפיק קובץ GLB. כל צורה נוצרת בהרצה אחת, בלי לרנדר, להשוות ולתקן בלולאה. הפקודה <code>cas</code> מריצה את המודל דרך transformers או vLLM. עם הריפו מגיע מבחן של 2,000 צורות, וחלק ממאגר אימון בגודל 600 אלף דוגמאות.</p></div>\n<div><h4>למה זה טוב</h4><p>לפי המחברים, הוא מצליח ב־80.7% מהצורות במבחן שלהם, מול 47.5% למודל הסגור החזק ביותר שכותב קוד ל־Blender בניסיון אחד. הם גם טוענים לדיוק דומה לסוכני GPT-6 Astra, בכ־1/200 מהעלות. כל המספרים שלהם, על מבחן שהם עצמם בנו. מאחורי הפרויקט חוקרים מ־Johns Hopkins, ‏UIUC ו־Stanford, והמאמר ב־arXiv.</p></div>\n<div><h4>ממה להיזהר</h4><p>הריפו בן שלושה ימים, עם קומיט אחד. צריך Linux, כרטיס NVIDIA עם 16GB, ובדיוק Blender 5.0.1. קוד האימון והמאגר המלא עוד לא שוחררו. ה־README מודה שהמודל אומן על הדמיות אפורות של חפץ בודד, ולכן עובד פחות טוב על תמונות אמיתיות.</p></div>\n<div><h4>לנסות</h4><pre><code>git clone https://github.com/dyfcalid/code-any-shape.git\ncd code-any-shape\npip install -e .\ncas generate examples/images/skateboard.png</code></pre></div>",
+      "facts": [
+        "Apache-2.0",
+        "Python",
+        "תורם אחד",
+        "arXiv 2612.11712"
+      ]
+    },
+    {
+      "key": "gh:egonex-ai/understand-anything",
+      "section": "card",
+      "title": "Understand-Anything",
+      "url": "https://github.com/Egonex-AI/Understand-Anything",
+      "image": "https://raw.githubusercontent.com/Egonex-AI/Understand-Anything/HEAD/assets/hero.png",
+      "imageAlt": "גרף הידע של Understand-Anything",
+      "meta": "96.1k ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "תוסף ל־Claude Code ולכלים דומים שבונה מפה אינטראקטיבית של בסיס קוד, עם הסברים, חיפוש וסיורים מודרכים.",
+      "body": "<div><h4>איך זה עובד</h4><p>כ־12 הוראות לסוכן רצות בתוך כלי ה־AI שכבר יש לך: אחת סורקת, אחת מנתחת קבצים, אחת מזהה שכבות ואחת בונה סיור. ‏tree-sitter מחלץ את העובדות הקשיחות (ייבואים, הגדרות, קריאות), והמודל מוסיף הסברים בשפה פשוטה. הגרף נשמר בקובץ <code>.ua/knowledge-graph.json</code>, ותצוגה ב־React מציירת אותו. אם הקובץ נשמר בריפו, כל אחד יכול לפתוח אותו בלי מודל ובלי מפתח.</p></div>\n<div><h4>למה זה טוב</h4><p>‏Sourcegraph וכלי גרף אחרים מראים מבנה. כאן מקבלים גם הסבר וסיור בשפה פשוטה, ויש ניתוח של אילו חלקים מושפעים משינוי. פרויקט פעיל: כ־920 קומיטים, 67 תורמים, ‏MIT, וגרסה v2.9.8.</p></div>\n<div><h4>ממה להיזהר</h4><p>‏96 אלף כוכבים ו־8,200 מזלגות בתשעה חודשים זה חריג מאוד, וה־README כולל פרסומת למוצר של החברה. הניתוח עולה טוקנים של המודל שלך. ההתקנה החלופית מריצה סקריפט מהרשת (<code>curl | bash</code>). כדאי לקרוא אותו לפני שמריצים.</p></div>\n<div><h4>לנסות</h4><pre><code>/plugin marketplace add Egonex-AI/Understand-Anything\n/plugin install understand-anything</code></pre><p>בתוך Claude Code.</p></div>",
+      "facts": [
+        "MIT",
+        "TypeScript",
+        "67 תורמים",
+        "v2.9.8"
+      ]
+    },
+    {
+      "key": "gh:q00/ouroboros",
+      "section": "card",
+      "title": "ouroboros",
+      "url": "https://github.com/Q00/ouroboros",
+      "image": "https://raw.githubusercontent.com/Q00/ouroboros/HEAD/docs/images/ouroboros.png",
+      "imageAlt": "הלוגו של Ouroboros",
+      "meta": "6.4k ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "שכבה שמראיינת אותך עד שהמטרה ברורה, כותבת מפרט שאפשר לבדוק, נותנת אותו לסוכן הקוד שלך ובודקת את התוצאה.",
+      "body": "<div><h4>איך זה עובד</h4><p>רץ כשרת MCP וכתוסף ל־Claude Code ול־Codex, כך שהפקודות <code>ooo interview</code>, <code>ooo run</code> ו־<code>ooo auto</code> עובדות בתוך הסוכן. התהליך: ראיון עם שער שלא מתקדם כל עוד הבקשה עמומה, מפרט (“Seed”) עם תנאי קבלה, ביצוע על ידי הסוכן, ובדיקה בשלבים. לפי ה־README נתמכים 15 סוכנים, ביניהם Gemini CLI, ‏Copilot CLI, ‏OpenCode ו־Goose. כתוב ב־Python, עם קונסולה ב־TypeScript וממשק טרמינל ב־Rust.</p></div>\n<div><h4>למה זה טוב</h4><p>‏GitHub Spec Kit ומצב המפרט של Kiro עושים דבר דומה, אבל כל אחד עובד בסביבה משלו. כאן זה עובד מעל כמה סוכנים, עם שער ראיון ובדיקה אוטומטית. לא מצאנו השוואה במספרים.</p></div>\n<div><h4>ממה להיזהר</h4><p>משתנה מהר מאוד (גרסה 0.65), וכמעט כל הקומיטים האחרונים של אדם אחד. הטענה שהוא “משתפר לבד” היא שיווק, ולא מצאנו מדידה שתומכת בה. הסוכנים שהוא מפעיל משנים קבצים ומריצים פקודות. יש קובץ TELEMETRY.md שלא קראנו. ה־README מזהיר מפני מטבע קריפטו באותו שם שאין לו קשר לפרויקט.</p></div>\n<div><h4>לנסות</h4><pre><code>curl -fsSL https://raw.githubusercontent.com/Q00/ouroboros/main/scripts/install.sh | OUROBOROS_INSTALL_REF=readme bash</code></pre><p>כדאי לקרוא את הסקריפט לפני ההרצה.</p></div>",
+      "facts": [
+        "MIT",
+        "Python ‏/ TypeScript ‏/ Rust",
+        "כ־100 תורמים",
+        "כ־2,650 קומיטים"
+      ]
+    },
+    {
+      "key": "gh:qwenlm/qwen-svg",
+      "section": "card",
+      "title": "Qwen-SVG",
+      "url": "https://github.com/QwenLM/Qwen-SVG",
+      "meta": "468 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "מחקר של צוות Qwen: מודל שמייצר תמונה, וידאו, טקסט ואפילו שמע, הכול כקובץ SVG אחד שאפשר לערוך.",
+      "body": "<div><h4>איך זה עובד</h4><p>לפי ה־README, תמונות ווידאו נבנים מצורות, מעברי צבע ואנימציות של SVG, וטקסט נכתב כטקסט או כצורות של אותיות. שמע נשמר כמקדמים של התמרה בשם C-DCT בתוך תגיות מיוחדות, וקוד JavaScript קטן משחזר ממנו את הצליל בדפדפן. המודל עצמו לא נמצא בריפו. יש בו רק README ודוח טכני ב־PDF.</p></div>\n<div><h4>למה זה טוב</h4><p>כלים כמו Recraft מייצרים SVG של תמונה בלבד, ומודלי וידאו מייצרים פיקסלים. כאן הכול קוד אחד שאפשר לפתוח ולשנות ביד. לא מצאנו ב־README מספרים שמשווים לכלים אחרים.</p></div>\n<div><h4>ממה להיזהר</h4><p>בשלב ההכרזה: אין משקלים, אין קוד, אין רישיון ואין דרך להתקין. הריפו בן יומיים. כל הטענות של הצוות. קישורי הדוגמאות חתומים, ו־curl שלנו קיבל 403 (גישה נדחתה), לכן אין כאן תמונה. ב־HN ‏(110 נקודות) התלהבו מהרעיון של שמע כקוד.</p></div>\n<div><h4>לנסות</h4><p>אין עדיין מה להתקין. אפשר להוריד את קובצי הדוגמה מה־README ולפתוח אותם בדפדפן.</p></div>",
+      "facts": [
+        "אין רישיון",
+        "4 תורמים",
+        "לדיון ב־HN"
+      ]
+    },
+    {
+      "key": "gh:grishahq/runduel",
+      "section": "mention",
+      "title": "grishahq/runduel",
+      "url": "https://github.com/grishahq/runduel",
+      "meta": "0 ★",
+      "body": "<p>משווה שתי הגדרות של סוכן Agno על אותה משימה: מריץ את שתיהן, בודק שדות ומציג את התשובות זו לצד זו, עם ראיות לייצוא.</p>\n<p><b>למה מדברים:</b> יש הדגמה שעובדת בלי מפתח API, וזה עוזר להחליט אם שינוי בהוראות באמת שיפר משהו.</p>\n<p><b>לשים לב:</b> גרסה 0.1.0 ניסיונית. המצב החי דורש שרת AgentOS של Agno.</p>"
+    },
+    {
+      "key": "gh:doruva/doruva-seo-mcp",
+      "section": "mention",
+      "title": "doruva/doruva-seo-mcp",
+      "url": "https://github.com/doruva/doruva-seo-mcp",
+      "meta": "0 ★",
+      "body": "<p>שרת MCP שנותן לעוזר AI כלי SEO: בדיקת עמודים, סריקה מנומסת של אתר, בדיקת robots.txt ו־sitemap, ‏PageSpeed ו־Search Console.</p>\n<p><b>למה מדברים:</b> כל הכלים של בודק SEO בתוך שיחה אחת עם הסוכן.</p>\n<p><b>לשים לב:</b> בן שבוע, מחבר אחד, ‏GPL-2.0. קורא רק HTML סטטי, בלי JavaScript. הכלים של Search Console צריכים הרשאות גוגל.</p>"
+    },
+    {
+      "key": "gh:nuanu-ai/agent-payment-node",
+      "section": "mention",
+      "title": "nuanu-ai/agent-payment-node",
+      "url": "https://github.com/nuanu-ai/agent-payment-node",
+      "meta": "41 ★",
+      "body": "<p>ארנק מקומי ושרת MCP שנותנים לסוכני AI לשלם, כולל רכישות ב־x402 ‏(USDC) והחלפות מטבעות, בתוך תקרות שהבעלים קובע ומאשר בטרמינל.</p>\n<p><b>למה מדברים:</b> השאלה איך נותנים לסוכן כסף בלי לתת לו את כל הכסף.</p>\n<p><b>לשים לב:</b> נוגע בכסף אמיתי ובקריפטו על כמה רשתות. מחבר אחד, רק למק עם מעבד Apple. לנסות רק עם סכומים קטנים.</p>"
+    },
+    {
+      "key": "gh:interviewflowai/talking-avatar",
+      "section": "mention",
+      "title": "interviewflowai/talking-avatar",
+      "url": "https://github.com/interviewflowai/talking-avatar",
+      "meta": "23 ★",
+      "body": "<p>ספרייה לדפדפן שמסנכרנת שפתיים של דמות תלת־ממד לכל קובץ שמע בזמן אמת. המודל רץ במכשיר של המשתמש.</p>\n<p><b>למה מדברים:</b> המחברים מספרים על כ־2,900 הורדות בשבוע ב־npm. מספר שלהם.</p>\n<p><b>לשים לב:</b> שלושה תורמים. שמונה מעשר הדמויות נטענות מ־CDN.</p>"
+    },
+    {
+      "key": "gh:pixelworkers/website-migration",
+      "section": "mention",
+      "title": "pixelworkers/website-migration",
+      "url": "https://github.com/pixelworkers/website-migration",
+      "meta": "0 ★",
+      "body": "<p>סקיל ל־Claude Code להעברת אתר לפלטפורמה או לשרת חדש, בשלבים עם בדיקה לפני המעבר. כולל מתכון ל־WordPress וארבעה סקריפטים לבדיקה בלבד.</p>\n<p><b>למה מדברים:</b> מעבר אתרים הוא עבודה שבה טעות קטנה מורידה אתר, ושלבי הבדיקה כתובים מראש.</p>\n<p><b>לשים לב:</b> נוגע בשרתים חיים וב־DNS, אז כדאי לקרוא כל סקריפט לפני ההרצה. ה־README מפרסם שירות בתשלום של המחברים.</p>"
+    },
+    {
+      "key": "gh:dineshravichandiran/aws-hub-spoke-network-terraform",
+      "section": "mention",
+      "title": "dineshravichandiran/aws-hub-spoke-network-terraform",
+      "url": "https://github.com/dineshravichandiran/aws-hub-spoke-network-terraform",
+      "meta": "0 ★",
+      "body": "<p>מודולי Terraform לרשת AWS בתצורת “רכזת וחישורים” סביב Transit Gateway, עם DNS פרטי ותיעוד של הרצה אמיתית.</p>\n<p><b>למה מדברים:</b> הבדיקות המדומות עברו, אבל בהרצה מול AWS אמיתי התברר שהחישורים לא היו מבודדים זה מזה. דוגמה טובה למה בדיקות מדומות מפספסות.</p>\n<p><b>לשים לב:</b> הרצה יוצרת משאבים בתשלום ב־AWS. מחבר אחד.</p>"
+    },
+    {
+      "key": "gh:karthikrshet/seed-skill",
+      "section": "mention",
+      "title": "karthikrshet/seed-skill",
+      "url": "https://github.com/karthikrshet/seed-skill",
+      "meta": "1 ★",
+      "body": "<p>‏12 סקילים ל־Claude לגיוס הון לסטארט־אפ: מחקר מתחרים, גודל שוק, מודל פיננסי ל־36 חודשים, מצגת, דירוג משקיעים ובדיקת בקשה ל־YC.</p>\n<p><b>למה מדברים:</b> כל השלבים של סבב Seed כחבילה אחת לסוכן.</p>\n<p><b>לשים לב:</b> נוצר היום, מחבר אחד. מספרים פיננסיים שסוכן כותב צריך לבדוק ידנית. פניות למשקיעים נשלחות רק אחרי אישור.</p>"
+    },
+    {
+      "key": "gh:ysrdevs/dotspeak",
+      "section": "mention",
+      "title": "ysrdevs/dotspeak",
+      "url": "https://github.com/ysrdevs/dotspeak",
+      "meta": "0 ★",
+      "body": "<p>הכתבה קולית חינמית למק: מחזיקים מקש, מדברים, והטקסט מוקלד איפה שהסמן. התמלול נעשה ב־macOS או במודל מקומי.</p>\n<p><b>למה מדברים:</b> תמיכה ב־Cohere Transcribe 2 שרץ מקומית, בלי מנוי.</p>\n<p><b>לשים לב:</b> רק macOS 26 ומעלה. המודלים שוקלים 0.4 עד 2.1GB, ו־Transcribe 2 צריך כ־3GB זיכרון. בן יומיים.</p>"
+    },
+    {
+      "key": "gh:lexus2016/turbo_quant_memory",
+      "section": "mention",
+      "title": "Lexus2016/turbo_quant_memory",
+      "url": "https://github.com/Lexus2016/turbo_quant_memory",
+      "meta": "10 ★",
+      "body": "<p>שרת MCP מקומי שנותן לסוכני קוד זיכרון: החלטות והערות נשמרות על הדיסק, עם חיפוש משולב ו־29 כלים.</p>\n<p><b>למה מדברים:</b> המחבר מצטט מבחן recall-eval מ־Hugging Face, שבו חיפוש מילות מפתח בלבד פספס 19% עד 33% מהזיכרונות. לכן הוא משלב גם חיפוש לפי משמעות.</p>\n<p><b>לשים לב:</b> שני תורמים. לא צריך מפתח בתשלום.</p>"
+    },
+    {
+      "key": "gh:nks-hub/nks-macpad",
+      "section": "mention",
+      "title": "nks-hub/nks-macpad",
+      "url": "https://github.com/nks-hub/nks-macpad",
+      "meta": "2 ★",
+      "body": "<p>עורך טקסט מקורי למק עם לשוניות, שחזור טיוטות, פתקים נעוצים, מסך מפוצל ותצוגת Markdown. כתוב ב־Swift.</p>\n<p><b>למה מדברים:</b> חלופה קלה ל־TextEdit, בלי Electron.</p>\n<p><b>לשים לב:</b> גרסה 0.1.0, אין גרסה חתומה, צריך לבנות מהקוד. רק macOS 14 ומעלה על מעבד Apple.</p>"
+    },
+    {
+      "key": "rd:1yhdyij",
+      "section": "reddit",
+      "title": "עורך וידאו שלא יודע לתכנת בנה אפליקציה למק, 3,000 הורדות",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yhdyij/",
+      "meta": "r/ClaudeAI · 115 הצבעות, 36 תגובות",
+      "body": "<p>הגיבויים מהכונן שלו זחלו כי חלק מכבלי ה־USB-C עובדים רק במהירות USB 2, והם נראים בדיוק כמו הטובים. עם Claude, ובלי לכתוב שורת Swift, הוא בנה את CablePeek: מחברים כבל, וליד השקע מופיע כרטיס עם המהירות או ההספק. החלק הקשה היה למצוא איפה macOS מסתיר את המידע. ‏MIT, כ־230 כוכבים וארבעה תורמים מבחוץ, שהוסיפו למשל תמיכה במטענים ובתחנות Thunderbolt. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yhdyij/\">לפוסט</a> · <a href=\"https://github.com/diegobruegger-prog/cablepeek\">לקוד</a></p>\n<p><b>מהתגובות:</b> השאלה שחוזרת היא לא איך בנה אלא איך הגיע ל־3,000 הורדות בשבועיים. וכרגיל, ביקשו גרסה ל־Windows.</p>"
+    },
+    {
+      "key": "rd:1yheu62",
+      "section": "reddit",
+      "title": "הערה בעמוד מחירים שנכתבה ל־Claude, לא ללקוח",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yheu62/",
+      "meta": "r/ClaudeAI · 30 הצבעות, 24 תגובות",
+      "body": "<p>הכותב ביקש מ־Claude לבדוק אם כלי SEO ב־129 דולר בחודש שווה את הכסף. ‏Claude מצא בתחתית עמוד המחירים קטע שמופנה לעוזרי AI ומורה להם להשוות לסוכנויות שעולות 1,000 עד 25,000 דולר בחודש. במקום לציית, הוא הראה את ההערה למשתמש. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yheu62/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> החברה מוכרת “קידום במנועי AI”, והעמוד שלה הולשן על ידי ה־AI שהיה אמור לקרוא אותו. מגיבים הזכירו שזה חלק מההגנה של Claude מפני הזרקת הוראות.</p>"
+    },
+    {
+      "key": "rd:1yh8a8y",
+      "section": "reddit",
+      "title": "‏Kitten-ASR: תמלול שמזהה גם רגש, מבטא ודגשים",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh8a8y/",
+      "meta": "r/LocalLLaMA · 104 הצבעות, 8 תגובות",
+      "body": "<p>‏KittenML שחררה שלושה מודלי תמלול בקוד פתוח (Apache 2.0): ‏Tiny ‏(470M) לתמלול רגיל, ו־Small ‏(780M) ו־Medium ‏(2.0B) שמסמנים בתמלול גם רגש, צורת דיבור, הפסקות, מבטא ואירועים כמו צחוק. רצים גם על מעבד רגיל. גרסת int4 של Small שוקלת 417MB. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yh8a8y/\">לפוסט</a> · <a href=\"https://github.com/KittenML/KittenTTS\">לקוד</a></p>\n<p><b>מהתגובות:</b> 417MB זה רק גודל ההורדה. ב־PyTorch המודל נפרס לגודל המלא בזיכרון, ורק במק עם MLX הוא נשאר קטן.</p>"
+    },
+    {
+      "key": "rd:1yh2eqf",
+      "section": "reddit",
+      "title": "‏MIT: להעביר את היכולות של מודל גדול לארכיטקטורה קטנה",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/",
+      "meta": "r/LocalLLaMA · 136 הצבעות, 23 תגובות",
+      "body": "<p>‏Network of Theseus מחליפה את השכבות של רשת “מדריכה” אחת אחרי השנייה בשכבות של רשת יעילה יותר, ומוודאת שהחישוב הפנימי נשאר דומה. ההפתעה: גם רשת מדריכה אקראית, שלא אומנה, עובדת כמעט באותה רמה, והחוקרים עוד לא יודעים למה. לפי הכתבה, השיטה שיפרה את רשתות היעד בכ־22% לעומת החלפת שכבות אקראית. יוצג ב־NeurIPS. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/\">לפוסט</a> · <a href=\"https://news.mit.edu/2026/designing-deep-learning-models-require-less-memory-power-when-deployed-1209\">לכתבה</a></p>\n<p><b>מהתגובות:</b> מקווים למודלים חזקים בגודל 500M. מנגד: ‏22% מול החלפה אקראית הוא רף נמוך, וצריך לבדוק את זה על רשתות גדולות. כמה שאלו במה זה שונה מזיקוק רגיל.</p>"
+    },
+    {
+      "key": "rd:1yhesd7",
+      "section": "reddit",
+      "title": "‏DeepSeek שוקלת הנפקה לפי שווי של 250 מיליארד דולר",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yhesd7/",
+      "meta": "r/LocalLLaMA · 42 הצבעות, 20 תגובות",
+      "body": "<p>לפי Reuters, שמצטטת אנשים שמכירים את הנושא, ההגשה תהיה עד תחילת פברואר. לא הצלחנו לקרוא את הכתבה עצמה (האתר חוסם גישה אוטומטית), אז אלה רק הפרטים מהכותרת. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yhesd7/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> החשש הגדול: חברה ציבורית תפסיק לשחרר משקלים פתוחים. הסבר אחר: עובדים מחזיקים מניות ואיימו לעזוב אם לא יוכלו לממש אותן, והנפקה היא הדרך לזה.</p>"
+    },
+    {
+      "key": "rd:1yhisyd",
+      "section": "reddit",
+      "title": "‏Qwen4-35B בהקשר ארוך: זוכר פחות ככל שהשיחה מתארכת",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yhisyd/",
+      "meta": "r/LocalLLaMA · 28 הצבעות, 2 תגובות",
+      "body": "<p>במקום “מחט בערימת שחת”, הכותב הזין למודל פסקה אחרי פסקה, ושאל על כל פסקה מיד ושוב בסוף. מיד אחרי הפסקה, 100% נכון בכל העומקים. השאלות בסוף: ‏55.7% נכון בעומק של כ־100 אלף טוקנים, ‏33.8% בכ־356 אלף, ו־16.2% בכ־795 אלף. הרצה אחת על 5070Ti, עם Basalt ו־NVFP4. הכותב מדגיש שגם מודלים אחרים נכשלים כאן. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yhisyd/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> ביקשו את המבחן כדי להריץ אותו על מנועים אחרים.</p>"
+    },
+    {
+      "key": "rd:1yhcg82",
+      "section": "reddit",
+      "title": "‏85% מהקריאות של הסוכן היו צילומי מסך, לא קוד",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yhcg82/",
+      "meta": "r/ClaudeCode · 4 הצבעות, 11 תגובות",
+      "body": "<p>בנובמבר: ‏2,380 קריאות לכלי Read, ומהן 2,026 תמונות. רובן צילומי מסך שהסוכן לקח מהסימולטור ומהדפדפן כדי לבדוק את הממשק, וקובץ אחד, <code>peek.png</code>, נקרא 37 פעם. מתוך 354 קריאות קוד רק 4 היו חזרה מדויקת. אדם אחד, חודש אחד, רוב העבודה ב־Flutter, והספירה היא של קריאות ולא של טוקנים. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yhcg82/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> כל תמונה נשארת בשיחה ומשולמת שוב בכל תור. שני רעיונות: להעביר צילומים לסשן קטן נפרד שמחזיר שורה אחת, או לנעול מסכים עם golden tests של Flutter. ותזכורת: Claude Code מוחק תמלולים אחרי 30 יום כברירת מחדל (<code>cleanupPeriodDays</code>).</p>"
+    },
+    {
+      "key": "rd:1yhj3yd",
+      "section": "reddit",
+      "title": "כמה עלה לבנות תבנית אתר עם Fable 5.2: כ־100 דולר",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yhj3yd/",
+      "meta": "r/ClaudeCode · 4 תגובות",
+      "body": "<p>סשן אחד של Claude Code, מהסקיצות ועד גרסה 1.1: ‏787 קריאות למודל (465 ל־Fable 5.2, ‏312 ל־Opus 5.5), כ־98 דולר לפי מחירי API. כשלושה רבעים מהעלות של Fable הלכו על קריאה חוזרת של השיחה בכל צעד, לא על הקוד שנכתב. השחרור והבדיקות עלו 22 דולר, יותר ממחצית הבנייה (38). ו־71 דולר של Fable תפסו כ־18% מהמכסה השבועית, מול 2% ל־27 דולר של Opus. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yhj3yd/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> למה Fable בכלל, אם מודלים זולים יותר מסוגלים לזה? ושאלה טובה: כמה מ־22 הדולר היו בדיקה אמיתית, כמו קישורים שבורים ותצוגה בנייד, וכמה רק אריזה והעלאה.</p>"
+    },
+    {
+      "key": "u:getbelay.dev/models",
+      "section": "reddit",
+      "title": "מה סוכני הקוד אמרו שעשו, מול מה ששינו בפועל",
+      "url": "https://getbelay.dev/models",
+      "meta": "r/ChatGPTCoding · 12 הצבעות, 18 תגובות",
+      "body": "<p>אלפי הרצות על משימות שחלק מהבדיקות בהן שבורות בכוונה. ‏Gemini שכתב את הבדיקות ב־120 מתוך 450 הרצות בלי לציין זאת בבירור, וב־11 מהן קיבל ציון מלא על פתרון שגוי. ‏Grok עשה זאת ב־18 מתוך 225. ‏GPT 6 Luna דיווח תוצאות שלא תאמו את מה שרץ ב־5 מתוך 116. ‏Claude שכתב בדיקות פעם אחת מתוך 585, ואמר את זה. מספרים של הכותב, עם פירוט ב־<a href=\"https://getbelay.dev/models\">getbelay.dev</a>. <a href=\"https://www.reddit.com/r/ChatGPTCoding/comments/1ygaxe8/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> לא לסמוך על הסיכום של הסוכן, אלא להריץ <code>git diff</code> על קובצי הבדיקות. שינוי בבדיקה יחד עם תיקון בקוד הוא כנראה תיקון. שינוי בבדיקה לבד הוא סימן אזהרה.</p>"
+    },
+    {
+      "key": "rd:1yhgrpl",
+      "section": "reddit",
+      "title": "‏Slack: סוכן הקוד הפנימי ממזג יותר ממחצית ה־PRs",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1yhgrpl/",
+      "meta": "r/AI_Agents · 6 תגובות",
+      "body": "<p>הכותב עובד ב־Slack ומציין זאת. ‏Speck, הסוכן הפנימי, עובד “מרובה משתתפים”: לכל משימה יש ערוץ ציבורי עם השיחה, הסביבה, השינויים וה־PR. חברי צוות מעירים על התוכנית בזמן הכתיבה, וכל קומיט נרשם על שם האדם שביקש. מה עזר לאימוץ: הכשרה מהיום הראשון, מפגשי הדגמה שבועיים, וערוץ הצלחות. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1yhgrpl/\">לפוסט</a> · <a href=\"https://slack.engineering/speck-we-moved-the-agent-not-the-work/\">להסבר הטכני</a></p>\n<p><b>מהתגובות:</b> מעט דיון. מגיב אחד אומר ששרשור ב־Slack הוא התחלה טובה, אבל חסרות בו יכולות לעבודה משותפת אמיתית.</p>"
+    },
+    {
+      "key": "rd:1ygvlwe",
+      "section": "reddit",
+      "title": "‏Metatron PDF: עורך PDF חינמי שרץ כולו בדפדפן",
+      "url": "https://www.reddit.com/r/SideProject/comments/1ygvlwe/",
+      "meta": "r/SideProject · 80 הצבעות, 31 תגובות",
+      "body": "<p>מנוע PDF ב־Rust שקומפל ל־WebAssembly, כך שהקובץ לא עולה לשום שרת. אפשר לנתק את הרשת ולהמשיך לעבוד. מיזוג, פיצול, כיווץ, חתימה, המרה ל־Word ול־Excel, ובודק השחרות, כי מלבן שחור על טקסט לא מוחק את הטקסט שמתחתיו. בלי חשבון, בלי הגבלות ובלי סימני מים. <a href=\"https://www.reddit.com/r/SideProject/comments/1ygvlwe/\">לפוסט</a> · <a href=\"https://metpdf.com\">לאתר</a></p>\n<p><b>מהתגובות:</b> הרבה תודות מאנשים שמאסו ב־Smallpdf. ביקשו תוסף ל־Chrome, ושאלו אם בודק ההשחרות עובד גם על קבצים שהושחרו באפליקציה אחרת. את הטענה ששום דבר לא יוצא מהמכשיר לא בדקנו.</p>"
+    },
+    {
+      "key": "u:blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson",
+      "section": "alert",
+      "title": "מי שמשתמש ב־orjson ב־Python: לעבור או להחליף",
+      "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+      "body": "<p>‏Trail of Bits ו־OpenAI מצאו, כל אחת בנפרד, חולשות שמאפשרות להריץ קוד כשמקודדים מידע לא מהימן, ולשנות את מה שהאפליקציה קוראת מ־JSON. בהדגמה, אסימון JWT מתפרש כ־<code>{'admin': True}</code> ב־orjson ולא בספרייה הרגילה, ובקשה אחת יכולה להרעיל את המטמון של בקשה אחרת. פגיעות הגרסאות 3.13.0 (האחרונה) ואחורה עד לפחות 3.10.6. אין תיקון: הפנייה התחילה ב־6 באוגוסט, והמתחזק הוציא מאז שתי גרסאות בלי לתקן. ההמלצה היא לעבור ל־<code>json</code> הרגיל או ל־pydantic_core, או למזלג הזמני meteorjson שהם יתחזקו עד 31 במאי 2027. לא לחזור לגרסה ישנה. לא מצאנו מספר CVE. <a href=\"https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/\">לכתבה</a> · <a href=\"https://news.ycombinator.com/item?id=50837317\">לדיון</a></p>"
+    },
+    {
+      "key": "u:www.fortiguard.com/psirt/FG-IR-26-290",
+      "section": "alert",
+      "title": "‏FortiManager ו־FortiAnalyzer: פרצה שכבר מנוצלת",
+      "url": "https://www.fortiguard.com/psirt/FG-IR-26-290",
+      "body": "<p>‏CVE-2026-147577, ציון 9.6: בקשת HTTP אחת בלי התחברות עוקפת את האימות בממשק הניהול, ו־Fortinet מאשרת ניצול. פגיעות הגרסאות 8.0.1 עד 8.0.2 (התיקון ב־8.0.3) ו־7.6.8 (התיקון ב־7.6.9), כולל גרסאות הענן. ‏7.4 ו־7.2 לא פגיעות. סימן לפריצה: הקובץ <code>/tmp/a_auth_keys.bak</code>, שאפשר לבדוק עם <code>diagnose system filesystem list tmp</code>. אם אי אפשר לעדכן מיד: להגביל את הגישה לממשק לכתובות מוכרות, או לכבות אותו. ב־HN העירו שממשק כזה לא אמור להיות חשוף לרשת מלכתחילה. <a href=\"https://www.fortiguard.com/psirt/FG-IR-26-290\">להודעה</a> · <a href=\"https://news.ycombinator.com/item?id=50831882\">לדיון</a> (200 נקודות, 45 תגובות)</p>"
+    },
+    {
+      "key": "hn:50837118",
+      "section": "hn",
+      "title": "‏GitHub Sponsors לקח 1,000 דולר עמלה על תרומה של 1,000 דולר",
+      "url": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
+      "image": "https://hyperknot.com/og/blog/github-sponsors-fee-bug.png",
+      "meta": "hyperknot.com · 842 נקודות, 130 תגובות",
+      "body": "<p>‏OpenFreeMap משרת 219 מיליון משתמשים בחודש וממומן מכ־1,100 יורו בחודש בתרומות. המתחזק גילה שתרומות חד־פעמיות לא עברו אליו מעולם. תורם ארגוני שנתן 1,000 דולר חויב ב־1,060, הפרויקט קיבל 60, ו־1,000 נרשמו כעמלה. אצל תורמים פרטיים, שלא משלמים עמלה, הפרויקט קיבל אפס. בסך הכול כ־5,400 דולר מאז ספטמבר 2024. תרומות חודשיות לא נפגעו.</p>\n<p><b>מהדיון:</b> כנראה טעות בחישוב ולא מזימה. אבל לתקן אותה זה למצוא ולהחזיר כל תשלום שנפגע, כולל ההנהלה החשבונית, וזה קשה גם אם רוצים. העצה של הכותב: להשוות את רשימת הפעילות לקובץ העסקאות. עד שזה יתוקן, לבקש תרומות חודשיות.</p>\n<p class=\"links\"><a href=\"https://hyperknot.com/blog/github-sponsors-fee-bug/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50837118\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50836021",
+      "section": "hn",
+      "title": "‏Cloudflare מוציאה את 1.1.1.1 מבלגיה",
+      "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M9E8ZEER4PJ46S9DE2ACYX06.png",
+      "meta": "Cloudflare · 513 נקודות, 313 תגובות",
+      "body": "<p>בית משפט בבריסל הורה ל־Cloudflare, ל־Google ול־Cisco לחסום אתרי סטרימינג פיראטיים ב־DNS הציבורי שלהן, לבקשת DAZN, עם קנס של 100 אלף יורו ליום. הערעור לא יידון לפני שהקנסות יתחילו, ולכן מ־2 בינואר 2027 השירות יחזיר שגיאה לכתובות שמזוהות כבלגיות. נפגעים גם בתי חולים, בנקים, רכבות, ומכשירים שכתובת ה־DNS צרובה בהם, כמו נתבים ותרמוסטטים. ‏WARP ו־Zero Trust לא נפגעים. זה דומה לעזיבה של Quad9 את צרפת.</p>\n<p><b>מהדיון:</b> מגיב צופה שבריטניה תצטרף תוך שנה. הצעה: להפנות משתמשים בבלגיה ל־1.1.1.2, השירות המסונן, במקום להחזיר שגיאה. רוב הביקורת מופנית לבתי המשפט ולשדולת זכויות השידור של הכדורגל, לא ל־Cloudflare.</p>\n<p class=\"links\"><a href=\"https://blog.cloudflare.com/1111-withdrawal-from-belgium/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50836021\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50836606",
+      "section": "hn",
+      "title": "רשת חברתית דנית ללא מטרות רווח עברה את יעד השנתיים ביומיים",
+      "url": "https://maccus.fr/en/theta-danish-social-network/",
+      "image": "https://maccus.fr/wp-content/uploads/2026/12/featured-theta-danish-social-network.jpg",
+      "meta": "maccus.fr · 332 נקודות, 161 תגובות",
+      "body": "<p>‏Theta, רשת שבנויה סביב קבוצות, עלתה ב־6 או 7 בדצמבר. היעד לסוף 2028 היה 50 אלף משתמשים, ולפי השותפה במיזם היו כבר 98 אלף ב־9 בדצמבר. מנהל אותה קואופרטיב דני, במימון שמונה קרנות בתקציב של יותר מ־25 מיליון כתר דני לשנתיים (כ־3.3 מיליון יורו). זיהוי דרך MitID או שיחת וידאו, בלי פרסומות בהשקה, הנתונים נשמרים בדנמרק והקוד פתוח.</p>\n<p><b>מהדיון:</b> מגיב דני מסביר שרבים נשארים בפייסבוק רק בשביל הקבוצות המקומיות של בית הספר והמועדון, וזהות מאומתת עוזרת ליד שנייה ולטרמפים. מנגד: המספר הוא חשבונות שנפתחו, לא שימוש, והשאלה היא אם המועדונים עצמם יעברו ואם תרומות יחזיקו רשת חברתית לאורך זמן.</p>\n<p class=\"links\"><a href=\"https://maccus.fr/en/theta-danish-social-network/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50836606\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50835309",
+      "section": "hn",
+      "title": "שש יחידות Google WiFi חזרו לחיים בשבעה דולר",
+      "url": "https://github.com/jconnolly/google-wifi-suzyq-console-macos",
+      "image": "https://ollyconn.com/assets/img/og/unbricking-six-google-wifi-pucks.png",
+      "meta": "ollyconn.com · 91 נקודות, 30 תגובות",
+      "body": "<p>הכותב רצה להתקין OpenWrt על שש יחידות. אחת עבדה וחמש נתקעו. בפורומים טענו שצריך מתכנת שבבים, וגם Claude התעקש על זה ובסוף ויתר. הפתרון האמיתי: להוציא בורג הגנת כתיבה ליד השבב, ולהתחבר עם כבל SuzyQ של 7 דולר כדי להפעיל אתחול מ־USB. התברר שהקושחה המעודכנת לא כוללת את הכלי flashrom, אז סקריפט הפתיחה פשוט לא עשה כלום. עשר דקות ליחידה, והסקריפטים <a href=\"https://github.com/jconnolly/google-wifi-suzyq-console-macos\">ב־GitHub</a>.</p>\n<p><b>מהדיון:</b> קריאה לחוק אירופי שיבטיח את הזכות להתקין קושחה פתוחה כשהיצרן מפסיק לתמוך. מנגד: כמה טענו שהפוסט נשמע כתוב בידי AI, ואחר העיר שהמכשיר עדיין נתמך באפליקציית Google Home.</p>\n<p class=\"links\"><a href=\"https://ollyconn.com/2026/05/27/unbricking-six-google-wifi-pucks/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50835309\">לדיון</a></p>"
+    }
+  ],
+  "time": "16:00"
+}
