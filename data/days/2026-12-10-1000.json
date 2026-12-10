@@ -1,0 +1,347 @@
+{
+  "id": "2026-12-10-1000",
+  "createdAt": "2026-12-10T08:10:52.662Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-10T08:10:52.662Z",
+  "date": "2026-12-10",
+  "title": "מה חדש מאז מהדורת הבוקר",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "חמישה ריפו חדשים מ־Trendshift ומ־Hacker News, שנבדקו מול GitHub וה־README. השמטתי כלי להורדת קובצי IPA של אפליקציות iOS, כי השימוש הנפוץ בו עוקף את ה־App Store."
+    },
+    {
+      "section": "mention",
+      "heading": "מדברים עליהם עכשיו",
+      "intro": "עשרה פרויקטים מראש עמוד האזכורים החיים, לפי הסדר. חמישה מהם הגיעו מציוץ אחד, “הצוותים מאחורי כלי וידאו בתשלום שמו אותם ב־GitHub בחינם”: ‏hyperframes, ‏video-use, ‏postiz, ‏MoneyPrinterTurbo ו־remotion. השמטתי פרויקטים של הימורים ומטבעות, שיר נושא של אנימה שהועתק, ומנוע שנוצר היום עם אפס כוכבים."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־Reddit",
+      "intro": "עשרה פוסטים חדשים מחמישה פורומים, ומה שהתגובות מוסיפות. ב־r/ChatGPTCoding לא היה הפעם משהו חדש שווה. הפוסט על הצעות החוק נגד מודלים פתוחים מופיע למטה, ליד הכתבה מ־Hacker News."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "ארבע כתבות מהעמוד הראשי, ומה הדיון מוסיף. ‏Theta, המודל שמתאמן על משקלים של רשתות, כבר הופיע כאן אתמול."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-10:0",
+      "section": "brief",
+      "title": "לחץ על המודלים הפתוחים בארה״ב",
+      "body": "‏הצעת חוק בת 108 עמודים שמטילה אחריות על מי שמפרסם משקלים של מודלים ענקיים, ובאותו שבוע Nvidia מזהירה בדוח הרבעוני שרגולציה עלולה לפגוע ב־Hugging Face שהיא קונה."
+    },
+    {
+      "key": "brief:2026-12-10:1",
+      "section": "brief",
+      "title": "פרצה קריטית ב־.NET Framework",
+      "body": "‏בקשה אחת בלי התחברות מריצה קוד על שרתי IIS. ‏Microsoft תיקנה ב־8 בדצמבר, ומגיבים ב־Hacker News כבר מדווחים על ניצול."
+    },
+    {
+      "key": "brief:2026-12-10:2",
+      "section": "brief",
+      "title": "‏Meta משחררת מודל אחד לכל סוגי סריקות המוח",
+      "body": "‏universal-brain לומד מ־EEG, ‏MEG, ‏fMRI ועוד, עם 113 אלף שעות הקלטה. הקוד פתוח, המשקלים לשימוש לא מסחרי."
+    },
+    {
+      "key": "gh:facebookresearch/universal-brain",
+      "section": "card",
+      "title": "universal-brain",
+      "url": "https://github.com/facebookresearch/universal-brain",
+      "image": "https://raw.githubusercontent.com/facebookresearch/universal-brain/main/assets/hero_paper.webp",
+      "imageAlt": "תרשים המודל של universal-brain",
+      "meta": "717 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "מודל אחד של Meta שמבין הקלטות מוח מחמישה סוגי מכשירים: ‏EEG, ‏MEG, ‏iEEG, ‏fMRI ו־fNIRS.",
+      "body": "<div><h4>איך זה עובד</h4><p>מקודד transformer אחד, עם שכבת קלט נפרדת לכל סוג מכשיר. ההקלטה נחתכת לחתיכות קטנות (למשל חצי שנייה מערוץ EEG אחד). הוא אומן על 113 אלף שעות: להשלים קטעים מוסתרים, ולנבא מה האדם ראה או שמע לפי Llama-3.2-3B, ‏w2v-BERT ו־DINOv2. נכנס קובץ הקלטה, יוצא ייצוג מספרי שאפשר לבנות עליו מסווג. גדלים מ־1.6 מיליון עד 85 מיליון פרמטרים, והמדריכים רצים על מעבד רגיל.</p></div>\n<div><h4>למה זה טוב</h4><p>עד היום כל מכשיר דרש מודל משלו. לפי Meta, זה מקום ראשון בכל המכשירים ב־NeuralBench, ‏74 משימות מול 60 מודלים. זו מדידה שלהם, על מבחן שהם עצמם בנו. המשקלים יורדים מ־Hugging Face בלי הרשמה ובלי מפתח בתשלום.</p></div>\n<div><h4>ממה להיזהר</h4><p>המשקלים ברישיון CC BY-NC, כלומר לא לשימוש מסחרי. הריפו בן יום, עם קומיט אחד ותורם אחד, אז אין היסטוריה לבדוק. המודל הגדול עוד לא שוחרר, והגרסה הנוכחית אומנה רק על חלק מהנתונים. ב־HN (191 נקודות) דנו בכמה זה רחוק מ“קריאת מחשבות”.</p></div>\n<div><h4>לנסות</h4><pre><code>pip install universal-brain</code></pre></div>",
+      "facts": [
+        "MIT ‏/ CC BY-NC 4.0",
+        "Python",
+        "v0.1.1",
+        "לדיון ב־HN"
+      ]
+    },
+    {
+      "key": "gh:githubnext/projections",
+      "section": "card",
+      "title": "projections",
+      "url": "https://github.com/githubnext/projections",
+      "image": "https://raw.githubusercontent.com/githubnext/projections/main/docs/images/readme/api-light.png",
+      "imageAlt": "תצוגת שינויי API ב־Projections",
+      "meta": "545 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "ניסוי של GitHub Next: לבדוק שינוי בקוד דרך תמונה של מה שהשתנה, בלי לקרוא את הקוד.",
+      "body": "<div><h4>איך זה עובד</h4><p>“הקרנה” בנויה משלושה חלקים. סקריפט שרץ אצלך או ב־CI ושומר תמונת מצב של המערכת בקובץ JSON. משווה שמראה מה השתנה בין שתי תמונות כאלה. ותצוגה ב־React שמציירת את ההבדל. יש מוכנות ל־API, ל־CI, לסכמות של מסד נתונים, לתשתית ולמדיניות אבטחה. ההתקנה המומלצת: מדביקים לסוכן הקוד הוראה, והוא בונה הקרנות שמתאימות לקוד שלך.</p></div>\n<div><h4>למה זה טוב</h4><p>כשסוכנים כותבים הרבה קוד, קשה לקרוא כל שורה. כאן רואים שינוי ב־API או בסכמה כתמונה שחוזרת על עצמה אותו דבר בכל פעם. פעיל מאוד: כ־746 קומיטים בשלושה וחצי שבועות, ‏MIT.</p></div>\n<div><h4>ממה להיזהר</h4><p>אב טיפוס לפני גרסה 1.0, והם עצמם כותבים ששינויים שוברים “כמעט מובטחים”. כמעט כל הקומיטים של אדם אחד, ונראה שהרבה מהם נכתבו בעזרת סוכנים. הכלי מגיע כבינארי מוכן (אפשר גם לבנות מהקוד ב־Rust), וסוכן מריץ אותו על הריפו שלך, אז כדאי לקרוא את הוראות ההתקנה לפני שמפעילים על קוד פרטי.</p></div>\n<div><h4>לנסות</h4><pre><code>gh release download --repo githubnext/projections --pattern 'gh-projections-darwin-arm64*'</code></pre><p>מתוך מדריך ההתחלה המהירה, למק עם מעבד Apple.</p></div>",
+      "facts": [
+        "MIT",
+        "Rust ‏/ TypeScript",
+        "שני תורמים",
+        "v0.4.0"
+      ]
+    },
+    {
+      "key": "gh:apple-aiml-research/ml-simplefold",
+      "section": "card",
+      "title": "ml-simplefold",
+      "url": "https://github.com/apple-aiml-research/ml-simplefold",
+      "image": "https://raw.githubusercontent.com/apple-aiml-research/ml-simplefold/main/assets/fig1_overview.png",
+      "imageAlt": "תרשים של SimpleFold2",
+      "meta": "1.1k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "‏SimpleFold2 של Apple: חיזוי מבנה של חלבונים, ‏DNA, ‏RNA ותרופות, רק עם בלוקים רגילים של transformer.",
+      "body": "<div><h4>איך זה עובד</h4><p>מודל flow matching בלי הרכיבים המיוחדים של AlphaFold (אין ייצוג זוגות, אין עדכוני משולשים ואין חובת MSA). נכנס קובץ FASTA או JSON עם חלבונים, ‏DNA, ‏RNA ומולקולות קטנות, ויוצא מבנה בקובץ mmCIF. ארבעה גדלים, מ־155 מיליון עד 3.3 מיליארד פרמטרים. רץ על כרטיס גרפי עם PyTorch או על Mac עם MLX.</p></div>\n<div><h4>למה זה טוב</h4><p>ארכיטקטורה פשוטה שמרוויחה מכל השיפורים של transformers רגילים. לפי Apple, דוגמה רצה בכ־85 שניות על M2 Max עם 64GB, מספר שלהם. אפשר להריץ בלי MSA, אבל ה־README מודה שזה בדרך כלל פחות מדויק לחלבונים.</p></div>\n<div><h4>ממה להיזהר</h4><p>הקוד MIT, אבל המשקלים ברישיון נפרד “למטרות מחקר מדעי בלבד”. לא מצאנו ב־README השוואה במספרים מול AlphaFold3 או Boltz, צריך לבדוק במאמר. מצב MSA מהשרת של ColabFold שולח את הרצפים לצד שלישי. אין עדיין גרסה רשמית בעמוד ה־Releases.</p></div>\n<div><h4>לנסות</h4><pre><code>simplefold2 predict --input examples/kinase_atp_mg.json --model simplefold2_3b --out predictions --num-samples 1</code></pre><p>אחרי התקנה לפי ה־README.</p></div>",
+      "facts": [
+        "MIT ‏/ רישיון מחקר למשקלים",
+        "Python",
+        "8 תורמים",
+        "לדיון ב־HN"
+      ]
+    },
+    {
+      "key": "gh:spin311/epic-free-games-claim",
+      "section": "card",
+      "title": "epic-free-games-claim",
+      "url": "https://github.com/spin311/epic-free-games-claim",
+      "image": "https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/banner.png",
+      "imageAlt": "הבאנר של Free Game Claimer",
+      "meta": "359 ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "תוסף לדפדפן שאוסף לבד את המשחקים החינמיים ב־Epic, ‏Steam, ‏GOG, ‏IndieGala ו־Prime Gaming.",
+      "body": "<div><h4>איך זה עובד</h4><p>בודק את החנויות לפי לוח זמנים (בפתיחת הדפדפן, כל 1, ‏6 או 12 שעות, או פעם ביום), ולוקח את המשחקים בחשבונות שכבר מחוברים בדפדפן. הוא לא נוגע בסיסמאות. הרשאות החובה הן רק ל־Steam ול־Epic, ושאר החנויות מבקשות הרשאה רק כשמפעילים אותן.</p></div>\n<div><h4>למה זה טוב</h4><p>החלופה המוכרת, free-games-claimer, רצה ב־Node או ב־Docker. כאן אין שרת, ויש גם Steam ו־IndieGala. ‏GPL-3.0, כ־149 קומיטים מאז יוני 2025, ובדיקות שמתריעות כשאתר של חנות משתנה.</p></div>\n<div><h4>ממה להיזהר</h4><p>איסוף אוטומטי עלול להפר את תנאי השימוש של החנויות, וזה סיכון לחשבון. הריפו לא מזכיר את זה. התוסף לוחץ בשמך בתוך החשבונות המחוברים. בהסרה נפתח עמוד משוב באתר של המחבר עם הגרסה וסוג הדפדפן. הרבה בקשות תרומה. למעשה מחבר אחד.</p></div>\n<div><h4>לנסות</h4><p>התקנה מ־<a href=\"https://chromewebstore.google.com/detail/free-game-claimer-for-ste/mndghaafpgiinfecbbbcppppiblmjepk\">Chrome Web Store</a> או מ־<a href=\"https://addons.mozilla.org/firefox/addon/free-game-claime-steam-epic/\">Firefox Add-ons</a>.</p></div>",
+      "facts": [
+        "GPL-3.0",
+        "TypeScript",
+        "שני תורמים",
+        "v4.1.0"
+      ]
+    },
+    {
+      "key": "gh:misakago/langcore-live2d-studio",
+      "section": "card",
+      "title": "langcore-live2d-studio",
+      "url": "https://github.com/Misakago/langcore-live2d-studio",
+      "image": "https://raw.githubusercontent.com/Misakago/langcore-live2d-studio/main/docs/studio-desktop.png",
+      "imageAlt": "מסך הסטודיו של LangCore Live2D",
+      "meta": "868 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "סטודיו בדפדפן לדמות מונפשת בסגנון Live2D שעוקבת אחרי הפנים שלך במצלמה, בלי ה־SDK הסגור של Cubism.",
+      "body": "<div><h4>איך זה עובד</h4><p>מנוע WebGL2 משלהם. הדמות פוצלה ל־47 שכבות בעזרת מודל התמונות Nano Banana 3, והשכבות זזות עם עיוות רשת ופיזיקה של מטוטלות. מעקב הפנים הוא MediaPipe שרץ מקומית, ויש מצב פרטיות שמסתיר את הווידאו. תורמים הוסיפו דיבור עם סנכרון שפתיים וחיבור ל־VTube Studio באייפון. כלול גם סקיל שמלמד סוכן קוד לחזור על התהליך עם דמות חדשה.</p></div>\n<div><h4>למה זה טוב</h4><p>קוד פתוח, רץ בדפדפן, ומעקב הפנים לא יוצא מהמחשב. יש <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev\">הדגמה חיה</a> לשפוט בה את האיכות.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן יום, עם 868 כוכבים ו־88 מזלגות, קצב מהיר מאוד. הקוד ב־AGPL, אבל הדמות עצמה ב־CC BY-NC-ND, אז אי אפשר לשנות אותה או להשתמש בה מסחרית. ה־README מבקש כוכב ומכיל קישורי הפניה לחברה של המחבר. יצירת דמות חדשה דורשת מודל תמונות, כנראה בתשלום. לא קראנו את קריאות הרשת בקוד, אף שה־README טוען שאין תלות חיצונית.</p></div>\n<div><h4>לנסות</h4><pre><code>npm install\nnpm run dev</code></pre><p>מתוך עותק של הריפו.</p></div>",
+      "facts": [
+        "AGPL-3.0 ‏/ CC BY-NC-ND",
+        "TypeScript",
+        "7 תורמים",
+        "v1.0.0"
+      ]
+    },
+    {
+      "key": "gh:harnesstax/harnesstax",
+      "section": "mention",
+      "title": "HarnessTax/harnesstax",
+      "url": "https://github.com/HarnessTax/harnesstax",
+      "meta": "15 ★",
+      "body": "<p>כלי מקומי שמפרק לאן הולכים הטוקנים של סוכן קוד, מתוך הלוגים ש־Claude Code, ‏Codex ו־Pi כבר שומרים.</p>\n<p><b>למה מדברים:</b> לפי חוקרים מ־Berkeley ו־Arena, אותו מודל מצליח בערך באותה מידה בכל אחד מהסוכנים, אבל עלול לעלות עד פי 5 יותר. טענה שלהם.</p>\n<p><b>לשים לב:</b> בן יומיים, מחבר אחד.</p>"
+    },
+    {
+      "key": "gh:deepbeepmeep/wangp",
+      "section": "mention",
+      "title": "deepbeepmeep/WanGP",
+      "url": "https://github.com/deepbeepmeep/WanGP",
+      "meta": "12.9k ★",
+      "body": "<p>אפליקציה להרצת מודלים פתוחים של תמונה, וידאו, שמע ותלת־ממד על כרטיסים חלשים, מ־4GB זיכרון גרפי.</p>\n<p><b>למה מדברים:</b> ציוץ על יצירת וידאו מקומית עם 6GB בלבד.</p>\n<p><b>לשים לב:</b> ‏GitHub לא מזהה את הרישיון, כדאי לקרוא את קובץ הרישיון.</p>"
+    },
+    {
+      "key": "gh:heygen-com/hyperframes",
+      "section": "mention",
+      "title": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "meta": "98.1k ★",
+      "body": "<p>הופך HTML, ‏CSS ו־JavaScript לסרטון MP4, משורת הפקודה או דרך סוכן קוד.</p>\n<p><b>למה מדברים:</b> הראשון ברשימת כלי הווידאו מהציוץ.</p>\n<p><b>לשים לב:</b> הליבה חינמית. הסטודיו המתארח של HeyGen עולה 25 דולר בחודש בגרסת Pro.</p>"
+    },
+    {
+      "key": "gh:browser-use/video-use",
+      "section": "mention",
+      "title": "browser-use/video-use",
+      "url": "https://github.com/browser-use/video-use",
+      "meta": "32.2k ★",
+      "body": "<p>סקיל לסוכני קוד שעורך צילומים גולמיים לסרטון: חותך מילות מילוי, מתקן צבע ומוסיף כתוביות.</p>\n<p><b>למה מדברים:</b> אותו ציוץ.</p>\n<p><b>לשים לב:</b> ההתקנה דורשת מפתח ElevenLabs בתשלום. עדכון אחרון לפני כחודשיים.</p>"
+    },
+    {
+      "key": "gh:gitroomhq/postiz-app",
+      "section": "mention",
+      "title": "gitroomhq/postiz-app",
+      "url": "https://github.com/gitroomhq/postiz-app",
+      "meta": "43.5k ★",
+      "body": "<p>כלי לתזמון פוסטים ברשתות חברתיות ולמעקב אחריהם, שאפשר להריץ על שרת משלך.</p>\n<p><b>למה מדברים:</b> אותו ציוץ.</p>\n<p><b>לשים לב:</b> רישיון AGPL. גרסת הענן בתשלום.</p>"
+    },
+    {
+      "key": "gh:harry0703/moneyprinterturbo",
+      "section": "mention",
+      "title": "harry0703/MoneyPrinterTurbo",
+      "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+      "meta": "148.6k ★",
+      "body": "<p>מייצר סרטון קצר מנושא אחד: תסריט, קטעי וידאו מוכנים, כתוביות ומוזיקה.</p>\n<p><b>למה מדברים:</b> אותו ציוץ.</p>\n<p><b>לשים לב:</b> ה־README מקדם ספקי AI בתשלום. לא אימתנו אם חייבים מפתח למודל שפה.</p>"
+    },
+    {
+      "key": "gh:remotion-dev/remotion",
+      "section": "mention",
+      "title": "remotion-dev/remotion",
+      "url": "https://github.com/remotion-dev/remotion",
+      "meta": "78.7k ★",
+      "body": "<p>ספרייה ליצירת סרטונים בקוד React.</p>\n<p><b>למה מדברים:</b> האחרון ברשימה מהציוץ.</p>\n<p><b>לשים לב:</b> רישיון משלהם, לא קוד פתוח רגיל. כדאי לבדוק בקובץ הרישיון מתי חברה צריכה רישיון בתשלום.</p>"
+    },
+    {
+      "key": "gh:mistralai/mistral-vibe",
+      "section": "mention",
+      "title": "mistralai/mistral-vibe",
+      "url": "https://github.com/mistralai/mistral-vibe",
+      "meta": "5.6k ★",
+      "body": "<p>סוכן קוד מינימלי של Mistral לטרמינל: קורא קוד, עורך קבצים ומריץ פקודות.</p>\n<p><b>למה מדברים:</b> ב־HN מבקשים מ־Mistral לפתוח גם את גרסת הדסקטופ.</p>\n<p><b>לשים לב:</b> צריך חשבון או מפתח של Mistral.</p>"
+    },
+    {
+      "key": "gh:mksglu/context-mode",
+      "section": "mention",
+      "title": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "meta": "35.6k ★",
+      "body": "<p>תוסף ל־11 סוכני קוד ששומר את הפלט של הכלים בצד, במאגר SQLite, כדי שלא ימלא את ההקשר של הסוכן.</p>\n<p><b>למה מדברים:</b> אנשים מספרים שהסשנים נשארים ארוכים יותר לפני שהסוכן “שוכח”.</p>\n<p><b>לשים לב:</b> רישיון Elastic 2.0, זמין לקריאה אבל לא קוד פתוח רשמי. יש לצדו שירות מתארח בתשלום.</p>"
+    },
+    {
+      "key": "gh:indexable-inc/blaze",
+      "section": "mention",
+      "title": "indexable-inc/blaze",
+      "url": "https://github.com/indexable-inc/blaze",
+      "meta": "3.2k ★",
+      "body": "<p>בנייה מצטברת של קוד Rust, לפי הצוות עד פי 92 מהר יותר מ־cargo.</p>\n<p><b>למה מדברים:</b> השקה ב־Hacker News, חברה מ־Y Combinator.</p>\n<p><b>לשים לב:</b> ‏“פי 92” זה המספר שלהם, במקרה הטוב. ‏Apache-2.0, ‏30 תורמים.</p>"
+    },
+    {
+      "key": "rd:1yh4tp3",
+      "section": "reddit",
+      "title": "‏Claude Profiles: עמוד ציבורי ושם משתמש",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yh4tp3/",
+      "meta": "r/ClaudeAI · 262 הצבעות, 38 תגובות",
+      "body": "<p>‏Anthropic פתחה למנויי Ultra עמוד פרופיל ציבורי עם שם משתמש, שבו מציגים ארטיפקטים ושיחות. זה ההמשך של Explore, עמוד שיתוף הארטיפקטים מהמהדורה הקודמת. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yh4tp3/\">לפוסט</a> · <a href=\"https://support.claude.com/en/articles/18519800-create-a-claude-profile-and-choose-a-username\">להסבר הרשמי</a></p>\n<p><b>מהתגובות:</b> “סוף סוף אוכל לשתף את כל הסודות של החברה”. רבים שואלים מה התועלת, ואחרים ממליצים לתפוס שם משתמש לפני שייגמרו.</p>"
+    },
+    {
+      "key": "u:store.steampowered.com/app/5634550/Tide_Table_A_Coastal_Sandbox",
+      "section": "reddit",
+      "title": "הידרוגרף בנה משחק חוף ב־Unity בלי לפתוח את Unity",
+      "url": "https://store.steampowered.com/app/5634550/Tide_Table_A_Coastal_Sandbox/",
+      "meta": "r/ClaudeAI · 415 הצבעות, 51 תגובות",
+      "body": "<p>מומחה למיפוי קרקעית ים בנה עם Claude Code משחק ארגז חול שמדמה גלים, זרמים וסחף חול. ‏13 שבועות, ‏3,303 קומיטים וכ־700 שעות של סשנים, והדמו כבר ב־<a href=\"https://store.steampowered.com/app/5634550/Tide_Table_A_Coastal_Sandbox/\">Steam</a>. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yguixo/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> גם מי ששונא משחקי AI התרשם. הנימוק החוזר: הידע בתחום הוא מה שעושה את ההבדל. והבקשה הפופולרית: לייבא נתוני סריקה של חוף אמיתי.</p>"
+    },
+    {
+      "key": "rd:1yhd0r5",
+      "section": "reddit",
+      "title": "ארבעה מודלים, שמונה משימות DevOps, כולם 8 מתוך 8",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yhd0r5/",
+      "meta": "r/ClaudeAI · 5 הצבעות, 5 תגובות",
+      "body": "<p>הכותב נתן ל־Fable 5.2, ‏Opus 5.5, ‏Sonnet 5.5 ו־Haiku 5.5 משימות כמו מסנן jq, לוח זמנים של CronJob וחישובי CIDR, ובדק כל תשובה בקוד. כולם הצליחו בשתי ההרצות. ‏Fable עלה 0.24 דולר ו־Haiku פחות מחצי סנט, פי 66. יותר ממחצית העלות של Fable הלכה על הקלט בלבד. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yhd0r5/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מבחן שאף אחד לא נכשל בו לא מדרג כלום. צריך משימות קשות יותר והרבה יותר הרצות, כי הפיזור בתוצאות של מודלים גדול.</p>"
+    },
+    {
+      "key": "rd:1yh96h8",
+      "section": "reddit",
+      "title": "‏Nvidia מזהירה: רגולציה עלולה לפגוע ב־Hugging Face",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh96h8/",
+      "meta": "r/LocalLLaMA · 457 הצבעות, 160 תגובות",
+      "body": "<p>בדוח הרבעוני (10-Q) ‏Nvidia כותבת שהסכם הרכישה של Hugging Face מספטמבר עדיין מחכה לאישורים, ושגורמים אחרים לוחצים על הממשל להגביל מודלים פתוחים. היא מציינת שרבים מהמודלים הפתוחים הפופולריים ביותר הגיעו מסין. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yh96h8/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מגיב צירף את TRACE Act, הצעת חוק דו־מפלגתית שתחייב את Hugging Face ו־GitHub לזהות את מי שמוריד מודלים. על זה יש גם <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yhasq6/\">פוסט נפרד</a> (109 הצבעות) שקורא לפנות לנציגים בקונגרס. העצה הנפוצה: להוריד עכשיו את מה שאפשר.</p>"
+    },
+    {
+      "key": "rd:1yh7vzy",
+      "section": "reddit",
+      "title": "מחירי NAND ירדו לראשונה מזה כשנתיים",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh7vzy/",
+      "meta": "r/LocalLLaMA · 272 הצבעות, 23 תגובות",
+      "body": "<p>לפי TechSpot, מחירי שבבי הזיכרון למחסנים (NAND, מה שיש בכונני SSD) התחילו לרדת, ואנליסטים מעריכים שהמחסור יסתיים מוקדם מהצפוי. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yh7vzy/\">לפוסט</a> · <a href=\"https://www.techspot.com/news/114889-memory-chip-prices-begin-fall-questions-mount-over.html\">לכתבה</a></p>\n<p><b>מהתגובות:</b> “אאמין כשאראה”, כי חנויות לא ממהרות להוריד מחירים. מישהו שמוכר ציוד לארגונים מספר שהצעות מחיר לא מחזיקות שבוע. ותזכורת: זה SSD, לא זיכרון RAM.</p>"
+    },
+    {
+      "key": "rd:1yh08r0",
+      "section": "reddit",
+      "title": "עדכון: איזו גרסה של Qwen4-35B להריץ, סיבוב שני",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh08r0/",
+      "meta": "r/LocalLLaMA · 89 הצבעות, 30 תגובות",
+      "body": "<p>שש גרסאות של אותו מודל על RTX PRO 6000 אחד. ‏Basalt (NVFP4) כתב 576 מילים בשנייה, יותר מפי שניים מכל השאר (241 עד 300), עם 29.8GB זיכרון גרפי. בשימוש בכלים כולם קרובים, בין 65.2% ל־66.8%. מספרים של הכותב, הרצה אחת לכל מבחן. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yh08r0/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> גרסת BF16 השתמשה בהרבה פחות מילים מהגרסאות המכווצות ל־4 ביט. אולי “Qwen חושב יותר מדי” נובע בעיקר מהכיווץ. ביקשו לבדוק גם את Basalt MXFP8 ואת צריכת החשמל.</p>"
+    },
+    {
+      "key": "rd:1yh0vfl",
+      "section": "reddit",
+      "title": "‏Celesketch: מפת תלת־ממד של הארכיטקטורה, בזמן שהסוכן קורא",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yh0vfl/",
+      "meta": "r/ClaudeCode · 41 הצבעות, 7 תגובות",
+      "body": "<p>מדביקים הוראה לסוכן, והוא קורא את הריפו ומצייר בדפדפן מפה של החלקים והחיבורים ביניהם. בנוי על Cloudflare Workers ו־three.js, עם שרת MCP. חינמי לפי הכותב, ודורש חשבון באתר שלו. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yh0vfl/\">לפוסט</a> · <a href=\"https://www.celesketch.com/\">לאתר</a></p>\n<p><b>מהתגובות:</b> מבחן טוב: לשים ב־README תלות מזויפת ולראות אם המפה מציירת אותה כעובדה. אם לחיצה על חץ תוביל לשורת הקוד שמוכיחה אותו, אפשר יהיה לבדוק איתה שינויים.</p>"
+    },
+    {
+      "key": "rd:1ygo4i8",
+      "section": "reddit",
+      "title": "מתי מותר לסוכן לפעול לבד?",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1ygo4i8/",
+      "meta": "r/AI_Agents · 35 הצבעות, 65 תגובות",
+      "body": "<p>רשימת תנאים: להראות מקור לכל תשובה, להגביל פעולות בכללים ולא בניסוח ההוראה, להעביר לאדם כל דבר מעל סף, להריץ קודם במצב צפייה בלבד, ולשמור יומן עם כפתור עצירה. לדברי הכותב, רוב מי שהוא מכיר מדלגים על מצב הצפייה. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1ygo4i8/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> למיין פעולות לפי האם אפשר לבטל אותן, לא לפי כמה הסוכן בטוח בעצמו. לתת הרשאות בהדרגה: קריאה, המלצה, פעולות הפיכות, ורק בסוף פעולות שאי אפשר להחזיר. ולהריץ שוב את מצב הצפייה אחרי כל החלפת מודל.</p>"
+    },
+    {
+      "key": "rd:1yguyh1",
+      "section": "reddit",
+      "title": "אקווריום על שולחן העבודה, שבו כל אפליקציה היא דג",
+      "url": "https://www.reddit.com/r/SideProject/comments/1yguyh1/",
+      "meta": "r/SideProject · 322 הצבעות, 40 תגובות",
+      "body": "<p>‏PC Aquarium הוא רקע חי ל־Windows: כל אפליקציה היא דג, וככל שהיא תופסת יותר זיכרון היא גדלה, עד לווייתן. המהירות לפי המעבד, ודגלים על הבועות מראים לאילו מדינות היא מתחברת. קוד פתוח ב־Rust. לפי הכותב, הוא לא שולח כלום לרשת. <a href=\"https://www.reddit.com/r/SideProject/comments/1yguyh1/\">לפוסט</a> · <a href=\"https://github.com/ahmtsahin/pc-aquarium\">לקוד</a></p>\n<p><b>מהתגובות:</b> “האפליקציה הכי זוללת: האקווריום”. לפי הכותב הוא תופס כ־470MB. ומגיב העיר שחיבור זיכרון של כל התהליכים סופר ספריות משותפות כמה פעמים, אז Chrome ייראה גדול מבמנהל המשימות.</p>"
+    },
+    {
+      "key": "rd:1yh0nc7",
+      "section": "reddit",
+      "title": "‏Stale: בודק שה־README לא משקר",
+      "url": "https://www.reddit.com/r/SideProject/comments/1yh0nc7/",
+      "meta": "r/SideProject · 10 הצבעות, 16 תגובות",
+      "body": "<p>כלי שורת פקודה ל־JS ו־TS שמזהה כשהתיעוד מזכיר סקריפט שנמחק, קישור שבור או ייבוא שכבר לא קיים, ומצביע על השורה. בלי AI: אם אי אפשר להוכיח שמשהו נשבר, הוא לא מסמן אותו. <a href=\"https://www.reddit.com/r/SideProject/comments/1yh0nc7/\">לפוסט</a> · <a href=\"https://github.com/0xque/stale\">לקוד</a></p>\n<p><b>מהתגובות:</b> מגיב שקרא את הקוד מצא שבדיקת הסקריפטים תופסת רק שורות של <code>npm run</code>, אז README עם pnpm, ‏yarn או bun עובר בלי בדיקה ובלי שזה יירשם בכלל.</p>"
+    },
+    {
+      "key": "alert:2026-12-10:0",
+      "section": "alert",
+      "title": "מי שמריץ IIS עם .NET Framework: לעדכן עכשיו",
+      "body": "<p>‏CVE-2026-142748, ציון 9.8: בקשה אחת בלי התחברות מריצה קוד בהרשאות של אפליקציית הווב. פגיעות הגרסאות 3.5 ו־4.6.2 עד 4.8.1 על Windows Server 2016 עד 2025, כולל מוצרים כמו Exchange ו־SharePoint. ‏.NET 5 ומעלה לא פגיעות. התיקון יצא ב־8 בדצמבר (למשל <code>KB5137282</code> ל־Server 2025), ואין דרך לעקוף בלי לעדכן. ‏Microsoft לא דיווחה על ניצול, אבל מגיבים ב־HN כותבים שהמרכז הבריטי לאבטחת סייבר מדווח על ניצול פעיל. לא אימתנו את זה בעצמנו. אתר ברירת המחדל של IIS מפעיל .NET Framework גם כשכל האפליקציות ב־.NET Core.</p>"
+    },
+    {
+      "key": "hn:50833479",
+      "section": "hn",
+      "title": "הצעת חוק שעלולה להגביל פרסום משקלים של מודלים",
+      "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+      "meta": "בית הנבחרים, PDF · 268 נקודות, 170 תגובות",
+      "body": "<p>‏SAFE AI Act, ‏108 עמודים. חלה על “מודלי חזית”, שאומנו ביותר מ־10<sup>26</sup> פעולות או שעומדים בקריטריונים שייקבעו. מקימה מרכז פדרלי בשם CAISI לבדיקות לפני הפצה ולדיווח על תקריות. אחרי מכתב ממצאים אסור לפרסם משקלים עד שתוכנית תיקון מאושרת, וכל הגבלה צריכה להתבסס על יכולת בתחום סיכון מוגדר. קנסות מ־100 אלף ועד 10 מיליון דולר ליום. סעיף 802 מטיל על המפתח אחריות לנזק צפוי מצד שלישי.</p>\n<p><b>מהדיון:</b> החשש הגדול הוא סעיף 802: אחריות של המפתח המקורי גם על גרסאות מכווננות של אחרים, מה שעלול להפוך פרסום פתוח לבלתי אפשרי, ולעזור למעבדות בסין. מנגד, מגיב העיר שהכותרת ב־HN מגזימה, כי שם החוק עוסק בפיקוח על מודלים גדולים. זה מתחבר לפוסט על Nvidia ו־Hugging Face ב־Reddit למעלה.</p>\n<p class=\"links\"><a href=\"https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf\">להצעה</a><a href=\"https://news.ycombinator.com/item?id=50833479\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50828804",
+      "section": "hn",
+      "title": "פרצה ב־.NET Framework: קוד רץ בלי התחברות",
+      "url": "https://radar.cloudflare.com/zero-wire/dotnet-framework-aspnet-iis-rce",
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/dotnet-framework-aspnet-iis-rce",
+      "meta": "Cloudflare Radar · 215 נקודות, 88 תגובות",
+      "body": "<p>החולשה בשלב שבו ASP.NET מהדר קוד בזמן ריצה. ‏Cloudflare הוסיפה שני כללי חסימה ב־8 וב־9 בדצמבר, ומדגישה שזה פתרון ביניים ולא תיקון. הפרטים המלאים בתיבה שלמעלה.</p>\n<p><b>מהדיון:</b> מגיב אחד מספר שהחברה שלו כבר קיבלה ניסיון חדירה. אחרים מזכירים שאפליקציות ישנות עם WCF ו־Razor קשות להעברה, ולכן הן עוד באוויר.</p>\n<p class=\"links\"><a href=\"https://radar.cloudflare.com/zero-wire/dotnet-framework-aspnet-iis-rce\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50828804\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50829167",
+      "section": "hn",
+      "title": "‏Olo: שולחן עבודה ל־Linux ברוח BeOS",
+      "url": "https://olo-desktop.com/",
+      "image": "https://olo-desktop.com/assets/img/desktop-1280.webp",
+      "meta": "olo-desktop.com · 372 נקודות, 182 תגובות",
+      "body": "<p>שרת חלונות ל־Wayland ו־24 אפליקציות, הכול ב־Rust על אותה ספרייה. לשוניות חלון צהובות, ‏Deskbar ומנהל קבצים Tracker כמו ב־BeOS, ועוד שבע פריסות ריצוף. כל חלון חושף עץ של הפקדים בשמם, וכלי <code>olo-screen</code> נותן לסוכנים להפעיל אותם במסך נפרד. בטא, ‏Fedora 44 ו־45, ‏MIT, ומותקן לצד GNOME.</p>\n<p><b>מהדיון:</b> המחבר אומר שזה שולחן העבודה היומיומי שלו, ושסוכנים מתקנים אותו כשמשהו נתקע. הביקורת: טקסט שיווקי שנשמע כמו AI פוגע באמון, ויש חשש לתמיכה לאורך זמן בתוכנה שנכתבה בעיקר על ידי סוכנים. הזכירו גם את Haiku, ההמשך הפתוח של BeOS.</p>\n<p class=\"links\"><a href=\"https://olo-desktop.com/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50829167\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50827884",
+      "section": "hn",
+      "title": "‏LibreOffice: זינוק בהורדות באירופה",
+      "url": "https://www.theregister.com/software/2026/12/08/libreoffice-downloads-and-donations-surge-as-europe-grows-wary-of-us-tech/5315394",
+      "image": "https://image.theregister.com/233237.jpg?imageId=233237&amp;x=0&amp;y=0&amp;cropw=100&amp;croph=100&amp;panox=0&amp;panoy=0&amp;panow=100&amp;panoh=100&amp;width=1200&amp;height=683",
+      "meta": "The Register · 530 נקודות, 202 תגובות",
+      "body": "<p>לפי The Document Foundation, ההורדות החודשיות עלו מכ־4 מיליון ביולי ובאוגוסט לכמעט 6 מיליון בנובמבר, יותר מ־45% ברבעון. גם התרומות עלו, בלי מספר. הרקע: חבילת הריבונות הטכנולוגית של האיחוד מיוני, וגופים כמו צבא אוסטריה ומדינת שלזוויג־הולשטיין שעוברים לתוכנה פתוחה.</p>\n<p><b>מהדיון:</b> החלפת Office היא לא רק האפליקציות: אחסון, עבודה משותפת, מייל ויומן הם הנעילה האמיתית. מנגד: רוב ההורדות של אנשים פרטיים, ואין דרך לדעת שהמניע פוליטי.</p>\n<p class=\"links\"><a href=\"https://www.theregister.com/software/2026/12/08/libreoffice-downloads-and-donations-surge-as-europe-grows-wary-of-us-tech/5315394\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50827884\">לדיון</a></p>"
+    }
+  ],
+  "time": "10:00"
+}
