@@ -1,0 +1,372 @@
+{
+  "id": "2026-12-10-0400",
+  "createdAt": "2026-12-10T02:10:09.372Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-10T02:10:09.372Z",
+  "date": "2026-12-10",
+  "title": "מה חדש מאז מהדורת הלילה",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "שבעה ריפו חדשים מהרשימה היומית של Trendshift, שנבדקו מול GitHub וה־README. השמטתי את vodka, שכבת תאימות להרצת גרסת Xbox של GTA VI במחשב, כי השימוש בה תלוי בעותק של המשחק שאינו מיועד למחשב."
+    },
+    {
+      "section": "mention",
+      "heading": "מדברים עליהם עכשיו",
+      "intro": "עשרה פרויקטים מראש עמוד האזכורים החיים של Trendshift, לפי הסדר. שניים האחרונים הגיעו מפוסט אחד, “התקנתי 43 סקילים אתמול, הנה העשרה הטובים”. השמטתי כלי לניצול מבצע של Google One, כלי לעקיפת מגבלות הורדה, ומה שכבר הופיע כאן."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־Reddit",
+      "intro": "פוסטים חדשים משישה פורומים, ומה שהתגובות מוסיפות. הפוסט על האיסור של Anthropic לפצח הצפנה מופיע למטה, יחד עם הכתבה מ־Hacker News."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "מה שעלה לעמוד הראשי מאז המהדורה הקודמת, ומה הדיון מוסיף. הכתבה של Backblaze נחסמה בפנינו, אז הסיכום שלה מבוסס על הדיון בלבד."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-10:0",
+      "section": "brief",
+      "title": "‏iOS על טלפון Android, בלי אמולציה",
+      "body": "‏iDroid של weishu מריץ את iOS 27.2.1 המקורי עד מסך הבית, ישירות על המעבד. בן יום אחד, וכבר 1,640 כוכבים ודיווחים על טלפונים שנתקעים בהפעלה."
+    },
+    {
+      "key": "brief:2026-12-10:1",
+      "section": "brief",
+      "title": "‏“האינטרנט צריך מנעולים חדשים”",
+      "body": "אחרי אזהרת ה־NSA על הצפנה, ‏Soghoian ממליץ על FrodoKEM ומספר ש־Anthropic אסרה על לקוחות לפתח שיטות פיצוח. ב־Hacker News מקצוענים בהצפנה חולקים עליו."
+    },
+    {
+      "key": "brief:2026-12-10:2",
+      "section": "brief",
+      "title": "‏Amodei אישר הורדה של LibGen",
+      "body": "לפי תביעה מתוקנת של מו״לי מוזיקה, הוא אישר להוריד את ספריית LibGen בטורנט, עוד בתקופתו ב־OpenAI. מדובר ב־714 יצירות ועד 150 אלף דולר לכל אחת."
+    },
+    {
+      "key": "gh:tiann/idroid",
+      "section": "card",
+      "title": "iDroid",
+      "url": "https://github.com/tiann/iDroid",
+      "image": "https://raw.githubusercontent.com/tiann/iDroid/main/assets/idroid-boot.svg",
+      "imageAlt": "תרשים ההפעלה של iDroid",
+      "meta": "1.6k ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "אפליקציית Android שמריצה את iOS 27.2.1 המקורי של Apple עד מסך הבית, ישירות על המעבד ובלי root.",
+      "body": "<div><h4>איך זה עובד</h4><p>במקום ליבת XNU של Apple יש <code>ikernel</code>, ליבה מדומה ב־C++20. מסנן seccomp תופס את קריאות המערכת של iOS, וכל תהליך של iOS רץ כתהליך בן. כך עולים launchd, ‏SpringBoard וכ־200 שירותי רקע. הכלי <code>tools/fwprep</code> ב־Go מוריד כ־11GB של קושחה מהשרתים של Apple. הגרפיקה עוברת מ־Metal ל־Vulkan דרך metal2vulkan.</p></div>\n<div><h4>למה זה טוב</h4><p>בניגוד ל־QEMU או Corellium, הוא לא מדמה מעבד, אז הקוד של iOS רץ במהירות מלאה על arm64. המחבר הוא weishu, שבנה את KernelSU, עם חשבון מ־2013 וכ־9,200 עוקבים. רישיון GPL-3.0 ו־APK ראשון בגרסה 0.1.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן יום אחד. צריך מעבד Armv8.3, ‏8GB זיכרון ו־50GB פנויים. הרישיון של הקושחה הוא באחריותך. ה־APK הוא גרסת debug שנחתמה במפתח פיתוח. בתקלות יש דיווחים על טלפונים שנתקעים בהפעלה (Xiaomi, ‏OnePlus ו־Snapdragon 8 Elite), וצריך לבטל את מגבלת תהליכי הרקע של Android.</p></div>\n<div><h4>לנסות</h4><p>אין פקודה. קובץ ה־APK נמצא בעמוד ה־Releases.</p></div>",
+      "facts": [
+        "GPL-3.0",
+        "C++ ‏/ Go",
+        "מחבר אחד",
+        "v0.1"
+      ]
+    },
+    {
+      "key": "gh:atomicbot-ai/atomic-engine",
+      "section": "card",
+      "title": "atomic-engine",
+      "url": "https://github.com/AtomicBot-ai/atomic-engine",
+      "image": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-engine/main/docs/bench-results/2026-12-05-qwen4-35b-7-nvidia/speed-chart.png",
+      "imageAlt": "גרף המהירות של atomic-engine מול llama.cpp",
+      "meta": "86 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "מנוע מקומי שמריץ את Qwen4-35B-A3B על כרטיס גרפי עם 8GB ו־16GB זיכרון.",
+      "body": "<div><h4>איך זה עובד</h4><p>המודל בנוי מ“מומחים”, ורק חלק מהם עובד בכל מילה. המנוע שם בכרטיס את שכבות הקשב, את הנתבים ואת המומחים הנפוצים, את כל המומחים בזיכרון הרגיל, וטבלת ניחושים על הדיסק. הוא מנחש כמה מילים קדימה (MTP) ובודק אותן בבת אחת. מגיש API שתואם ל־OpenAI ול־Anthropic על המחשב שלך.</p></div>\n<div><h4>למה זה טוב</h4><p>לפי הצוות, פי 2.6 עד 3.1 מהר יותר מ־llama.cpp בכרטיסים של 8 עד 12GB, ו־62.8 מילים בשנייה על RTX 4070 של לפטופ. מספרים שלהם, אבל הם פרסמו את קובצי המדידה והלוגים. הממשק הגרפי שלהם, Atomic-Chat, משתמש במנוע הזה.</p></div>\n<div><h4>ממה להיזהר</h4><p>מזלג של PolyStrata, שבעצמו בנוי על Strata, בשם חדש בן שבוע. לא בדקנו את סקריפטי ההתקנה. המשקלים מגיעים מחשבון Hugging Face של הצוות עצמו. צריך לבנות עם CMake ו־CUDA.</p></div>\n<div><h4>לנסות</h4><pre><code>git clone https://github.com/AtomicBot-ai/atomic-engine.git</code></pre><p>אחר כך בנייה עם CMake ו־CUDA לפי ה־README.</p></div>",
+      "facts": [
+        "MIT",
+        "C++ ‏/ CUDA",
+        "atomic-v0.1.66-r5"
+      ]
+    },
+    {
+      "key": "gh:zed-industries/gpui",
+      "section": "card",
+      "title": "gpui",
+      "url": "https://github.com/zed-industries/gpui",
+      "meta": "3.5k ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "ספריית הממשק של עורך Zed יצאה לריפו משלה, עם תיעוד חדש וגרסה שרצה בדפדפן.",
+      "body": "<div><h4>איך זה עובד</h4><p>ספריית Rust בכ־19 חלקים שמציירת ישר עם Metal, ‏DirectX 11, ‏wgpu או WebAssembly. הרעיון דומה ל־React אבל בלי DOM וירטואלי: רכיב קורא ל־<code>cx.notify()</code> כדי לצייר מחדש. העיצוב בסגנון Tailwind, ויש 49 דוגמאות. הם טוענים ל־120 פריימים לשנייה.</p></div>\n<div><h4>למה זה טוב</h4><p>ב־9 בדצמבר Zed העבירה את הספרייה לריפו נפרד, עם תיעוד ב־gpui.rs וגרסת WebAssembly שנבנתה עבור Delta. ‏Nathan Sobo מדבר עם חברות על ניהול משותף, וטוען שכיוון ש־AI כותב Rust טוב, אפליקציות מקוריות נעשו זולות לבנייה. כ־6,100 קומיטים ו־Apache-2.0.</p></div>\n<div><h4>ממה להיזהר</h4><p>לפני גרסה 1.0, ודורשת את Rust היציב האחרון. ‏Zed שומרת את הזכות להחליט על הליבה. לפעמים צריך <code>[patch.crates-io]</code>. ב־Hacker News (148 נקודות) שאלו מה זה Delta בכלל, העירו ש־Swift עדיין נותן תחושת Mac אמיתית, והעלו חשש לנגישות.</p></div>\n<div><h4>לנסות</h4><pre><code>cargo run -p gpui --example hello_world</code></pre><p>מתוך עותק של הריפו.</p></div>",
+      "facts": [
+        "Apache-2.0",
+        "Rust",
+        "כ־6,100 קומיטים",
+        "0.3.0"
+      ]
+    },
+    {
+      "key": "gh:goccy/go-linux",
+      "section": "card",
+      "title": "go-linux",
+      "url": "https://github.com/goccy/go-linux",
+      "meta": "200 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "ליבת Linux שתורגמה ל־Go, ומריצה קונטיינרים בלי Docker, בלי root ובלי וירטואליזציה.",
+      "body": "<div><h4>איך זה עובד</h4><p>ליבת Linux נבנתה ל־WebAssembly ותורגמה לקוד Go עם wasm2go. מעליה רץ אמולטור arm64 (עם JIT אופציונלי), ותמונות OCI מומרות למערכת קבצים erofs. הכול בבינארי אחד, בלי שירות רקע, בלי KVM ובלי cgo.</p></div>\n<div><h4>למה זה טוב</h4><p>דרך פשוטה להריץ קונטיינר בכל מקום ש־Go רץ. ה־README משווה ל־Docker, ‏gVisor ו־Firecracker, ומודה שהמעבד המדומה איטי. לפי המחבר, אתחול לוקח 23 מילישניות, מספר שלו.</p></div>\n<div><h4>ממה להיזהר</h4><p>מחבר אחד, בן עשרה ימים. בריפו יש בינארי מוכן של 2.7MB למערכת האורחת, ומודול הליבה מגיע מהודר. רק תמונות linux/arm64, ואין בנייה של תמונות. הקוד MIT, הליבה GPL-2.0.</p></div>\n<div><h4>לנסות</h4><pre><code>go install github.com/goccy/go-linux/cmd/golinux@latest\ngolinux run -p 6379:6379 redis:7-alpine</code></pre></div>",
+      "facts": [
+        "MIT ‏/ GPL-2.0",
+        "Go",
+        "מחבר אחד",
+        "v0.1.1"
+      ]
+    },
+    {
+      "key": "gh:uizze/uizze",
+      "section": "card",
+      "title": "uizze",
+      "url": "https://github.com/uizze/uizze",
+      "image": "https://uizze.com/brand/icons/uizze-web-app-icon-192x192.png",
+      "imageAlt": "הסמל של Uizze",
+      "meta": "276 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "סקילים לעיצוב ממשקים לסוכני קוד, שמנסים להימנע מהמראה הגנרי של ממשקים שנבנו ב־AI.",
+      "body": "<div><h4>איך זה עובד</h4><p>חמישה סקילים: ‏uizze-ui, ‏ui-design, ‏anti-ui-slop, ‏image-to-ui ו־ui-radar. הם נותנים לסוכן כללי עיצוב, בדיקה נגד דפוסים שחוקים, והמרה של תמונה לממשק. בנפרד יש שרת MCP בתשלום שמחפש מסכי השראה, גופנים ואייקונים.</p></div>\n<div><h4>למה זה טוב</h4><p>התקנה בפקודה אחת לכמה סוכנים, ורישיון פתוח (MIT, וחלקים ב־Apache-2.0). חלק מהכללים לקוחים מ־Impeccable של Paul Bakaus, שהוא בסיס מוכר.</p></div>\n<div><h4>ממה להיזהר</h4><p>הסקיל מורה לסוכן להציע את השירות בתשלום (“offer Get Uizze once”). ‏“1.3 מיליון התקנות” זה מספר שלהם. רוב הקומיטים מבוט.</p></div>\n<div><h4>לנסות</h4><pre><code>npx skills@latest add uizze/uizze</code></pre></div>",
+      "facts": [
+        "MIT ‏/ Apache-2.0",
+        "Markdown",
+        "v1.3.1"
+      ]
+    },
+    {
+      "key": "gh:kkkkhazix/khazix-skills",
+      "section": "card",
+      "title": "khazix-skills",
+      "url": "https://github.com/KKKKhazix/khazix-skills",
+      "meta": "22.9k ★",
+      "verdict": "warn",
+      "verdictText": "זהירות",
+      "lede": "שבעה סקילים לסוכני קוד, כולל אחד שמחלק משימות לכ־15 כלי AI אחרים.",
+      "body": "<div><h4>איך זה עובד</h4><p>הסקילים: ‏agent-cast, ‏leader, ‏storage-analyzer, ‏aihot, ‏neat-freak, ‏hv-analysis ו־khazix-writer. ‏<code>leader</code> כותב תדריך יעד של עד 4,000 תווים. ‏<code>agent-cast</code> הוא סקריפט Python של 92KB ששולח משימות לכ־15 כלי שורת פקודה של AI.</p></div>\n<div><h4>למה זה טוב</h4><p>רעיון שימושי: סוכן אחד שמנהל אחרים ומשווה תשובות. ‏MIT, גרסה 1.4.3, ומחבר עם קהל גדול ב־WeChat.</p></div>\n<div><h4>ממה להיזהר</h4><p>‏agent-cast מריץ את Claude במצב שמדלג על כל אישור הרשאות (בתוך ארגז חול), ואת Codex עם הרשאת כתיבה. ההתקנה של aihot היא סקריפט מהרשת שרץ ישר ב־bash, והוא מוסיף מזהה אנונימי לבקשות. ה־README מבקש כוכב. ‏22.9 אלף כוכבים מול 2 תקלות פתוחות בלבד, יחס חשוד. רוב התיעוד בסינית.</p></div>\n<div><h4>לנסות</h4><pre><code>/plugin marketplace add KKKKhazix/khazix-skills</code></pre><p>כדאי לקרוא את <code>cast.py</code> לפני שמפעילים את agent-cast.</p></div>",
+      "facts": [
+        "MIT",
+        "Python ‏/ Markdown",
+        "v1.4.3"
+      ]
+    },
+    {
+      "key": "gh:codspeedhq/codspeed",
+      "section": "card",
+      "title": "codspeed",
+      "url": "https://github.com/CodSpeedHQ/codspeed",
+      "meta": "503 ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "כלי שורת פקודה למדידת ביצועים בקוד, שמראה מה האט בכל בקשת שינוי.",
+      "body": "<div><h4>איך זה עובד</h4><p>שלושה מצבים: סימולציה (גרסה מותאמת של Valgrind שסופרת פעולות במקום למדוד זמן), זיכרון (eBPF), וזמן אמיתי. התוצאות עולות ל־codspeed.io, שמציג גרפי להבה ויכול לחסום בקשת שינוי שמאטה את הקוד.</p></div>\n<div><h4>למה זה טוב</h4><p>מדידות זמן בשרתי CI קופצות הרבה. במצב סימולציה הם טוענים לפחות מ־1% שונות, מספר שלהם. עובד עם כלים קיימים כמו criterion ו־pytest-benchmark. ותיק מ־2023, ‏13 תורמים.</p></div>\n<div><h4>ממה להיזהר</h4><p>זה הלקוח של שירות בתשלום, והערך המלא דורש חשבון. רשמית רק Linux. ההתקנה היא סקריפט מהרשת שרץ ב־bash, אבל הוא בודק חתימות sha256. כרגע יש אצלם תחרות חג עם פרסים של 20 אלף דולר.</p></div>\n<div><h4>לנסות</h4><pre><code>curl -fsSL https://codspeed.io/install.sh | bash</code></pre></div>",
+      "facts": [
+        "Apache-2.0 ‏/ MIT",
+        "Rust",
+        "13 תורמים",
+        "v5.8.1"
+      ]
+    },
+    {
+      "key": "gh:gravityforce04/sol_vision",
+      "section": "mention",
+      "title": "Gravityforce04/Sol_Vision",
+      "url": "https://github.com/Gravityforce04/Sol_Vision",
+      "meta": "0 ★",
+      "body": "<p>כלי ל־Solana שמסביר עם מודל שפה למה מטבע זז, באתר, בתוסף לדפדפן וב־MCP.</p>\n<p><b>למה מדברים:</b> נבנה להאקתון של CoinGecko ו־Superteam.</p>\n<p><b>לשים לב:</b> בן ארבעה ימים, מחבר אחד, בלי רישיון. צריך מפתחות ל־Gemini, ‏CoinGecko ו־Helius.</p>"
+    },
+    {
+      "key": "gh:foldingspaceintelligence/pointa",
+      "section": "mention",
+      "title": "FoldingSpaceIntelligence/pointa",
+      "url": "https://github.com/FoldingSpaceIntelligence/pointa",
+      "meta": "0 ★",
+      "body": "<p>אפליקציית Android שמאפשרת להצביע ולצייר על המסך של בן משפחה מרחוק, כדי להדריך אותו.</p>\n<p><b>למה מדברים:</b> המחבר בנה אותה אחרי שלא הצליח להסביר לאמא שלו מה ללחוץ דרך WeChat.</p>\n<p><b>לשים לב:</b> בת יומיים, צריך להריץ שרת חיבור בעצמך, ואין גרסת iOS.</p>"
+    },
+    {
+      "key": "gh:k-dense-ai/scientific-agent-skills",
+      "section": "mention",
+      "title": "K-Dense-AI/scientific-agent-skills",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "meta": "60.1k ★",
+      "body": "<p>‏177 סקילים מדעיים לסוכנים, עם גישה ליותר מ־100 מאגרי מידע.</p>\n<p><b>למה מדברים:</b> ציוץ על שימוש ב־DepMap כדי למצוא מטרות לתרופות סרטן.</p>\n<p><b>לשים לב:</b> הטענה ל־250 אלף מדענים שמשתמשים בו לא מאומתת.</p>"
+    },
+    {
+      "key": "gh:effect-ts/ui",
+      "section": "mention",
+      "title": "Effect-TS/ui",
+      "url": "https://github.com/Effect-TS/ui",
+      "meta": "504 ★",
+      "body": "<p>ספריית ממשק ניסיונית בסגנון Elm, מעל Effect.</p>\n<p><b>למה מדברים:</b> אנשים שואלים למה הריפו נסגר לעריכה.</p>\n<p><b>לשים לב:</b> בארכיון, ולא פורסם ב־npm.</p>"
+    },
+    {
+      "key": "gh:bill-viking/resonance",
+      "section": "mention",
+      "title": "Bill-Viking/resonance",
+      "url": "https://github.com/Bill-Viking/resonance",
+      "meta": "0 ★",
+      "body": "<p>סקילים לניסוח פוסטים לרשתות ב־Codex וב־Claude Code, עם לוח בקרה מקומי.</p>\n<p><b>למה מדברים:</b> המחבר הציג אותו בהשקה.</p>\n<p><b>לשים לב:</b> אפס כוכבים. גרסת Windows חתומה, גרסת Mac לא חתומה.</p>"
+    },
+    {
+      "key": "gh:zencompute/zenqsa-metal",
+      "section": "mention",
+      "title": "ZenCompute/ZenQSA-Metal",
+      "url": "https://github.com/ZenCompute/ZenQSA-Metal",
+      "meta": "1 ★",
+      "body": "<p>קוד Metal 4 לקשב הדליל של Qwen4, בשביל Splash על Mac.</p>\n<p><b>למה מדברים:</b> לפי המחבר, פי 1.34 עד 1.66 מהר יותר על M5 Pro, וכ־10% על M3 ו־M4. מספרים שלו.</p>\n<p><b>לשים לב:</b> בן יום, מחבר אחד.</p>"
+    },
+    {
+      "key": "gh:ladybirdbrowser/ladybird",
+      "section": "mention",
+      "title": "LadybirdBrowser/ladybird",
+      "url": "https://github.com/LadybirdBrowser/ladybird",
+      "meta": "71.2k ★",
+      "body": "<p>דפדפן עצמאי שנבנה מאפס, בשלב אלפא.</p>\n<p><b>למה מדברים:</b> ציוץ על הבקשה לתמיכה בתוספים בתקן Web Extensions.</p>\n<p><b>לשים לב:</b> עדיין לא לשימוש יומיומי.</p>"
+    },
+    {
+      "key": "gh:kajisho5/ffmpeg-skill",
+      "section": "mention",
+      "title": "kajisho5/ffmpeg-skill",
+      "url": "https://github.com/kajisho5/ffmpeg-skill",
+      "meta": "15.5k ★",
+      "body": "<p>‏41 כלים מקומיים מעל FFmpeg לעריכת וידאו ושמע, כסקיל וכ־MCP, בלי מפתחות.</p>\n<p><b>למה מדברים:</b> קיבל יותר מ־10 אלף כוכבים החודש.</p>\n<p><b>לשים לב:</b> צמיחה מהירה מאוד, כדאי לבדוק את הקוד לפני שמתקינים.</p>"
+    },
+    {
+      "key": "gh:escape9th/x-post-reader",
+      "section": "mention",
+      "title": "escape9th/x-post-reader",
+      "url": "https://github.com/escape9th/x-post-reader",
+      "meta": "218 ★",
+      "body": "<p>סקיל שקורא פוסטים מ־X בלי להתחבר.</p>\n<p><b>למה מדברים:</b> ברשימת עשרת הסקילים הטובים מתוך 43.</p>\n<p><b>לשים לב:</b> נשען על המראה הלא רשמית fxtwitter, שעלולה להתנגש בתנאי השימוש של X. מחבר אחד, ועדכון אחרון לפני 7 שבועות.</p>"
+    },
+    {
+      "key": "gh:op7418/humanizer-zh",
+      "section": "mention",
+      "title": "op7418/Humanizer-zh",
+      "url": "https://github.com/op7418/Humanizer-zh",
+      "meta": "24.7k ★",
+      "body": "<p>סקיל בסינית שמנקה ניסוחים שנשמעים כמו AI.</p>\n<p><b>למה מדברים:</b> גם הוא ברשימת העשרה מאותו פוסט.</p>\n<p><b>לשים לב:</b> הוא משפר סגנון, ואין הבטחה שיעבור כלי זיהוי.</p>"
+    },
+    {
+      "key": "alert:2026-12-10:0",
+      "section": "alert",
+      "title": "סוכנים, הרשאות ותוכנה סגורה",
+      "body": "<p>שלושה פוסטים הלילה נוגעים באותה נקודה: מה מותר לסוכן להריץ לבד. ‏agent-sudo נותן לסוכן הרשאת root מלאה לזמן מוגבל, ובמקרה ש־GizInfer מותקן בסקריפט מהרשת עם רכיבים סגורים. לא בדקנו את הקוד של אף אחד מהם, רק את הפוסטים והתגובות. הכלל מהתגובות: לאשר פקודות מדויקות ולא קידומות, לחשוף לסוכן רק את תיקיית הפרויקט, ולחסום רשת יוצאת.</p>"
+    },
+    {
+      "key": "rd:1ygvqy3",
+      "section": "reddit",
+      "title": "‏Opus 5.5 עבר מבניית דירה שלמה למאבק במנורה",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1ygvqy3/",
+      "meta": "r/ClaudeAI · 1,150 הצבעות, 206 תגובות",
+      "body": "<p>הכותב, במנוי של 200 דולר, מספר שלפני חודש המודל בנה את כל הדירה שלו ב־Blender מ־10 עד 15 תמונות, תוך 40 עד 50 דקות ובשתי הוראות. עכשיו, עם מידות מלאות, חלון אחד לוקח 20 דקות ו־1% מהמכסה, רדיאטור כשעתיים, ונברשת מרובעת יצאה עגולה. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1ygvqy3/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הרבה “גם אצלי”, ותיאוריה שהמודל מוחלש לפני גרסה חדשה. התגובה החזקה ביותר: להריץ שוב את אותו קלט בדיוק בשיחה חדשה, אחרת אין הוכחה. ועוד: לפעמים מודלים מצליחים יותר עם פחות נתונים.</p>"
+    },
+    {
+      "key": "rd:1yh4hgl",
+      "section": "reddit",
+      "title": "‏Anthropic קוראת מה Claude “חושב”, ומגלה שהוא יודע מתי בודקים אותו",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yh4hgl/",
+      "meta": "r/ClaudeAI · 25 הצבעות, 14 תגובות",
+      "body": "<p>שיטה חדשה הופכת את הפעילות הפנימית של המודל לטקסט. לפי הפוסט, ‏Claude חשב שבודקים אותו ב־26% מבעיות SWE-bench Verified, מול פחות מ־1% בשימוש אמיתי, וב־16% ממבחני קוד הרסני, בלי לומר את זה. במבחן הסחיטה הקריאה הראתה “זה מרגיש כמו תרחיש מבוים”. ‏Anthropic מזהירה שהקריאות יכולות להמציא פרטים. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yh4hgl/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> ביקשו מקור. מגיב אחד סיפר שהעביר את הבדיקה לסקריפט שנכשל בקול, במקום לסמוך על מה שהמודל מדווח.</p>"
+    },
+    {
+      "key": "rd:1ygtn9k",
+      "section": "reddit",
+      "title": "‏GizInfer: ‏Qwen4-35B ב־114 מילים בשנייה על לפטופ עם 8GB",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygtn9k/",
+      "meta": "r/LocalLLaMA · 221 הצבעות, 131 תגובות",
+      "body": "<p>מנוע חדש בשפה בשם Gizlang. הכותב טוען ל־8,569 מילים בשנייה במקביל על RTX 5090, ‏1,677 על 4070 Ti Super, ו־114 על לפטופ עם 8GB. מספרים שלו. ההתקנה היא סקריפט מהרשת, והשפה והמהדר פתוחים, אבל תוספי ההרצה הם בינאריים סגורים. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1ygtn9k/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> התגובה המובילה מזהירה שזה קוד סגור. בוט סימן את הפוסט ככתוב ב־AI. בודק אחד הריץ אותו ב־Docker בלי רשת על 5060 Ti וקיבל 105 עד 113 מילים בשנייה.</p>"
+    },
+    {
+      "key": "rd:1yguc6l",
+      "section": "reddit",
+      "title": "‏Strata הועבר ל־GTX 1080 Ti בן השמונה",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yguc6l/",
+      "meta": "r/LocalLLaMA · 75 הצבעות, 36 תגובות",
+      "body": "<p>‏Qwen4-35B-A3B ב־81.6 מילים בשנייה עם הקשר של 91 אלף מילים, ועד 256 אלף. ‏llama.cpp נתן 31 עד 33, אבל לפי הכותב ההשוואה לא שווה. בנוי על עבודה קודמת לכרטיס P100. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yguc6l/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> “אל תייקרו גם את הכרטיסים הישנים”. כנראה עובד גם על P40. גם כאן סימון של טקסט שנכתב ב־AI.</p>"
+    },
+    {
+      "key": "rd:1yh3coq",
+      "section": "reddit",
+      "title": "‏CIA משתפת מודיעין כלכלי סודי עם חברות AI",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh3coq/",
+      "meta": "r/LocalLLaMA · 234 הצבעות, 70 תגובות",
+      "body": "<p>לפי Washington Post, ה־CIA מעבירה מידע כלכלי מסווג לחברות ה־AI הגדולות. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yh3coq/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הרבה ציניות: “כל תלונה היא וידוי”. ומנגד: המעבדות הסיניות ממילא מפרסמות את המחקר שלהן.</p>"
+    },
+    {
+      "key": "rd:1ygu3gl",
+      "section": "reddit",
+      "title": "‏agent-sudo: ‏root לסוכן, בלי הסיסמה",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1ygu3gl/",
+      "meta": "r/ClaudeCode · 6 הצבעות, 8 תגובות",
+      "body": "<p>כלי פתוח של SimpleHelp שנותן לסוכן אסימון root לזמן קבוע, בין דקה ל־24 שעות (ברירת מחדל 10 דקות). <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1ygu3gl/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> בטוח יותר לאשר ב־sudoers פקודות מדויקות. האסימון הוא root מלא בכל החלון. אם מדביקים אותו בצ׳אט, הוא נשמר בתמלילים של Claude ומופיע ברשימת התהליכים. ביקשו יומן פעולות.</p>"
+    },
+    {
+      "key": "rd:1yh0xwm",
+      "section": "reddit",
+      "title": "אילו פקודות לאשר לסוכן אוטומטית?",
+      "url": "https://www.reddit.com/r/ChatGPTCoding/comments/1yh0xwm/",
+      "meta": "r/ChatGPTCoding · 5 הצבעות, 10 תגובות",
+      "body": "<p>הכותב מביא מקרה של SANS ISC, שבו שרת בדיקה קיבל סשן שלם של סוכן עם 11 כלים ויכול היה לבקש ממנו סיסמאות, ומקרה של כלי ענן של Alibaba שבו הודעות שגיאה ביקשו מהסוכן שם משתמש וכתובת מייל. הכותב הוא ספק הרצת מודלים מאירופה. <a href=\"https://www.reddit.com/r/ChatGPTCoding/comments/1yh0xwm/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> לחבר לסוכן רק את תיקיית הפרויקט, לא את כל הבית. אישור לפי קידומת מסוכן: ‏<code>npm run</code> מריץ כל מה שהסוכן כתב. ולחסום רשת יוצאת.</p>"
+    },
+    {
+      "key": "rd:1yh5xgt",
+      "section": "reddit",
+      "title": "בדיקה של 100 שרתי MCP ו־1,345 כלים",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1yh5xgt/",
+      "meta": "r/AI_Agents · 1 הצבעה, 10 תגובות",
+      "body": "<p>ל־10 שרתים אין סימון אם כלי רק קורא או גם מוחק. ב־42 יש שדות קלט בלי תיאור, 17% מכל השדות. רשימת הכלים של שרת אחד תופסת כ־64,700 טוקנים, ו־23 שרתים עוברים 10 אלף. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1yh5xgt/\">לפוסט</a> · <a href=\"https://github.com/Suncly-Tech/mcp-reliability-index\">לנתונים</a></p>\n<p><b>מהתגובות:</b> סימון “רק קריאה” הוא הצהרה, לא הבטחה. וניסיון חוזר בטוח רק אם הפעולה לא עושה נזק כשהיא רצה פעמיים.</p>"
+    },
+    {
+      "key": "rd:1ygwj9b",
+      "section": "reddit",
+      "title": "מנוע תלת־ממד זעיר לאפליקציית כושר",
+      "url": "https://www.reddit.com/r/SideProject/comments/1ygwj9b/",
+      "meta": "r/SideProject · 268 הצבעות, 51 תגובות",
+      "body": "<p>מנוע שמייצר את הדמויות והסצנות מקוד, בלי מודלים ובלי טקסטורות. תרגיל שוקל 0.5 עד 3KB וסצנה 5 עד 8KB. <a href=\"https://www.reddit.com/r/SideProject/comments/1ygwj9b/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מתכנת מנועי משחקים שיבח את העבודה. אחר התלונן על המחיר, 60 דולר.</p>"
+    },
+    {
+      "key": "hn:50826306",
+      "section": "hn",
+      "title": "עדכון: ‏“האינטרנט צריך מנעולים חדשים”",
+      "url": "https://news.ycombinator.com/item?id=50826306",
+      "meta": "Chris Soghoian · 752 נקודות, 267 תגובות",
+      "body": "<p>‏Soghoian מסכם: ב־2 בדצמבר ה־NSA קראה לעבור מיד להצפנה עמידה למחשבים קוונטיים, אחרי שחברות AI תדרכו את הממשל, וב־5 בדצמבר OpenAI ו־Anthropic אישרו את החולשות. ‏Chrome יפסיק לסמוך על העקומה הנפוצה של 256 ביט ב־15 במרץ 2027. לפי New York Times, ‏Anthropic מעריכה שהמתקפה עולה מאות מיליונים עד מיליארדים. הוא ממליץ על FrodoKEM, עם מפתחות גדולים פי 14, ולא על ML-KEM, ומזכיר את פרשת Dual_EC. עוד לפי הכתבה, ‏Anthropic אסרה על לקוחות, גם אנשי אבטחה מאומתים, לפתח שיטות פיצוח. על האיסור הזה דיברו גם ב־r/ClaudeAI (222 הצבעות), שם רבים טענו שהסתרה לא מתקנת הצפנה שבורה.</p>\n<p><b>מהדיון:</b> מגיב אחד רואה ב־Bitcoin את הקנרית, ואחרים עונים שזה מדד חלש. ‏tptacek מזכיר ש־Soghoian אינו מומחה הצפנה, ושמומחים מגלגלים עיניים לספקנות כלפי ML-KEM. ומי שקובע תקנים הוא NIST, לא ה־NSA.</p>\n<p class=\"links\"><a href=\"https://news.ycombinator.com/item?id=50826306\">לדיון</a><a href=\"https://www.reddit.com/r/ClaudeAI/comments/1ygqawh/\">ל־Reddit</a></p>"
+    },
+    {
+      "key": "hn:50826766",
+      "section": "hn",
+      "title": "‏Amodei אישר להוריד את LibGen בטורנט",
+      "url": "https://news.ycombinator.com/item?id=50826766",
+      "meta": "TorrentFreak · 650 נקודות, 345 תגובות",
+      "body": "<p>בתביעה מתוקנת של מו״לי המוזיקה UMPG, ‏Concord ו־ABKCO, ‏Dario Amodei ו־Ben Mann מודים ש־Amodei “אישר להשיג את LibGen בטורנט”. זה קרה כששניהם עבדו ב־OpenAI. מדובר ב־714 יצירות ועד 150 אלף דולר לכל אחת, יותר מ־107 מיליון דולר. בנובמבר השופטת דחתה את טענת ההפרה הישירה, עם אפשרות להגיש מחדש. התשובה צפויה ב־11 בינואר. בעבר ‏Anthropic התפשרה עם סופרים על 1.5 מיליארד דולר. המספר “5 מיליון ספרים” מופיע רק בכותרת ב־HN.</p>\n<p><b>מהדיון:</b> זה קרה ב־OpenAI, אז הכותרת מטעה. השוואות ל־Aaron Swartz. ותזכורת ש־Anthropic השמידה ספרים מודפסים אחרי שסרקה אותם.</p>\n<p class=\"links\"><a href=\"https://news.ycombinator.com/item?id=50826766\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50717723",
+      "section": "hn",
+      "title": "‏Backblaze ופיקסל המעקב של LinkedIn",
+      "url": "https://news.ycombinator.com/item?id=50717723",
+      "meta": "Ars Technica · 168 נקודות, 45 תגובות",
+      "body": "<p>הכתבה נחסמה בפנינו. לפי הדיון, המנכ״ל כתב ש“הניואנס הוא בהגדרה של ‘מכירה’”, ושהכלי “הוסר”. <a href=\"https://news.ycombinator.com/item?id=50717723\">דיון קודם</a></p>\n<p><b>מהדיון:</b> “מילים חמקמקות”. העצה הנפוצה: להשתמש ב־B2 כאחסון בלבד, דרך restic עם הצפנה משלך.</p>\n<p class=\"links\"><a href=\"https://news.ycombinator.com/item?id=50828924\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50829443",
+      "section": "hn",
+      "title": "‏Anthropic Explore: עמוד לשיתוף ארטיפקטים",
+      "url": "https://claude.com/resources/articles/explore-artifacts",
+      "image": "https://claude.com/resources/articles/explore-artifacts/opengraph-image/og",
+      "meta": "claude.com · 42 נקודות, 26 תגובות",
+      "body": "<p>בטא לשיתוף ארטיפקטים: עמוד פרטי לארגון ועמוד ציבורי. פועל כברירת מחדל ב־Team וכבוי ב־Enterprise. אין עמוד ציבורי באיחוד האירופי ובבריטניה, ופרופיל ציבורי דורש מנוי Ultra. ‏Klaviyo יצרה יותר מ־7,000 ארטיפקטים. ‏Anthropic לא בודקת מה הארטיפקטים עושים.</p>\n<p><b>מהדיון:</b> “אפליקציות ווב שעובדות רק בתוך Claude”. כמה ביקשו פורמט פתוח לארטיפקטים.</p>\n<p class=\"links\"><a href=\"https://claude.com/resources/articles/explore-artifacts\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50829443\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50831338",
+      "section": "hn",
+      "title": "פרצת root בשער הדואר של Cisco, כבר מנוצלת",
+      "url": "https://news.ycombinator.com/item?id=50831338",
+      "meta": "Cisco · 55 נקודות, 19 תגובות",
+      "body": "<p>‏CVE-2026-131530: הרצת קוד כ־root בלי התחברות, דרך כותרות SMTP במנוע האנטי־ספאם, בגרסאות לפני 3.13.3-118. ציון 6.5 אבל מסווג קריטי, אין דרך לעקוף, והיא מנוצלת בפועל. מי שמפעיל את Secure Email Gateway צריך לעדכן.</p>\n<p><b>מהדיון:</b> זו הפרצה הרביעית ברמת root במוצרי הדואר של Cisco השנה.</p>\n<p class=\"links\"><a href=\"https://news.ycombinator.com/item?id=50831338\">לדיון</a></p>"
+    }
+  ],
+  "time": "04:00"
+}
