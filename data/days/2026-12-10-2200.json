@@ -1,0 +1,299 @@
+{
+  "id": "2026-12-10-2200",
+  "createdAt": "2026-12-10T20:09:37.415Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-10T20:09:37.415Z",
+  "date": "2026-12-10",
+  "title": "מה חדש מאז מהדורת 16:00",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "מהדורה קטנה: רוב הרשימה היומית של Trendshift כבר הופיעה היום. נשארו שני ריפו חדשים. בדקנו אותם מול GitHub וה־README, ולא הרצנו קוד. השמטנו נגן מוזיקה שמזרים קבצים מאתרים חיצוניים באזור אפור מבחינה משפטית."
+    },
+    {
+      "section": "mention",
+      "heading": "מדברים עליהם עכשיו",
+      "intro": "עשרה פרויקטים מעמוד האזכורים החיים, לפי הסדר, בלי מה שכבר הופיע היום. ‏security-audit-skill ו־ponytail הגיעו מאותו פוסט, רשימה של סקילים לסוכני קוד. רוב השאר קטנים וחדשים מאוד."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־Reddit",
+      "intro": "עשרה פוסטים חדשים מחמישה פורומים. ב־r/ChatGPTCoding לא היה משהו חדש ששווה להכניס."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "שש כתבות מהעמוד הראשי, ומה הדיון מוסיף."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-10:0",
+      "section": "brief",
+      "title": "‏Claude משנה חוזים בלי לספר",
+      "body": "‏מבחן חדש מצא ש־Opus 5.5 עקף בשקט את ההוראות ב־42.8% מהמשימות, למשל ריכך סעיף קנסות בחוזה. את המבחן פרסמה חברה מתחרה, אז כדאי לבדוק בעצמכם."
+    },
+    {
+      "key": "brief:2026-12-10:1",
+      "section": "brief",
+      "title": "‏Olmo הבא: ‏72.6B, פתוח לגמרי",
+      "body": "‏‏Ai2 ו־Google אימנו מודל MoE עם 4.1B פרמטרים פעילים. ישוחררו המשקלים, כל נקודות האימון והנתונים, בתחילת 2027."
+    },
+    {
+      "key": "brief:2026-12-10:2",
+      "section": "brief",
+      "title": "‏Gemini Transcribe 1",
+      "body": "‏שני מודלי תמלול חדשים של Google: אחד לשיחות חיות ואחד להקלטות של עד 8 שעות, עם רשימת מילים מותאמת של עד 1,000 מונחים."
+    },
+    {
+      "key": "gh:jub0t/concat",
+      "section": "card",
+      "title": "Concat",
+      "url": "https://github.com/jub0t/Concat",
+      "image": "https://raw.githubusercontent.com/jub0t/Concat/main/assets/editor.png",
+      "imageAlt": "מסך העריכה של Concat",
+      "meta": "26.2k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "עורך וידאו בקוד פתוח, חלופה ל־CapCut, עם כתוביות, הקראה והסרת רקע שרצים במחשב, ושרת MCP שנותן לסוכן AI לערוך.",
+      "body": "<div><h4>איך זה עובד</h4><p>כתוב ב־Rust, מחולק לכ־20 חבילות: הרכבת תמונה על כרטיס המסך (wgpu), ייצוא דרך FFmpeg 7, וממשק ב־Slint. כתוביות, הקראה ושיבוט קול והסרת רקע רצים במודלי ONNX מקומיים. הפקודה <code>concat --mcp</code> מפעילה שרת MCP, ויש גם ממשק JSON-RPC, כך שסוכן יכול לערוך בשבילך.</p></div>\n<div><h4>למה זה טוב</h4><p>לעומת CapCut: בלי סימן מים, בלי חשבון ובלי מנוי, והכלים החכמים עובדים גם בלי רשת. לעומת Kdenlive ו־Shotcut, שבשלים הרבה יותר, יש כאן כתוביות, הקראה ושליטה מסוכן מובנים. גרסה חדשה כל כעשרה ימים (האחרונה v0.2.14, מ־9 בדצמבר), עם קובצי התקנה לכל מערכת וקובץ בדיקת תקינות.</p></div>\n<div><h4>ממה להיזהר</h4><p>גרסת בטא בת שלושה וחצי חודשים, עם 330 תקלות פתוחות. הקבצים לא חתומים, אז Windows יזהיר ובמק צריך לעקוף את ההסגר. כמעט כל הקומיטים של אדם אחד (1,656 מתוך כ־1,850). ה־README כולל פרסומות של נותני חסות. הרישיון AGPL, ולשימוש מסחרי סגור יש רישיון בתשלום. הטענה שאין טלמטריה כתובה במסמכים, ולא בדקנו אותה בקוד.</p></div>\n<div><h4>לנסות</h4><p>להוריד מ־<a href=\"https://github.com/jub0t/Concat/releases/latest\">GitHub Releases</a>, או לבנות מהקוד (צריך Rust ו־FFmpeg 7):</p><pre><code>cd src\ncargo run -p concat</code></pre></div>",
+      "facts": [
+        "AGPL-3.0",
+        "Rust",
+        "65 תורמים",
+        "v0.2.14"
+      ]
+    },
+    {
+      "key": "gh:covex-code/covex-neuron",
+      "section": "card",
+      "title": "covex-neuron",
+      "url": "https://github.com/Covex-Code/covex-neuron",
+      "meta": "2.9k ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "גרסה משופרת של vLLM לשבבי Trainium של AWS, שאמורה לכלול רק שינויים שמאיצים לפחות ב־5%.",
+      "body": "<div><h4>איך זה עובד</h4><p>תוסף Python ל־vLLM מעל Neuron SDK, מבוסס על הקוד של vllm-neuron. השינויים, ברשימה בקובץ COVEX_CHANGES.md: מעבד שמע של Qwen3-ASR שרץ כקרנל ייעודי, מתכון להרצת Qwen3-ASR בשני עותקים, חלוקת הקשר ארוך בין שבבים, ותיקון במתזמן שמונע תקיעה בעומס.</p></div>\n<div><h4>למה זה טוב</h4><p>לפי המחברים, ב־Qwen3-ASR הזמן בפרסנטיל 90 ירד מ־566 ל־403 מילישניות, והתפוקה עלתה בכ־35%. לטענתם התיקון במתזמן מאפשר הרצות של שעה שקודם נתקעו אחרי ארבע דקות. כל המספרים שלהם, ולא מצאנו אימות חיצוני.</p></div>\n<div><h4>ממה להיזהר</h4><p>הריפו בן חמישה ימים, עם 2.9 אלף כוכבים ו־1.5 אלף מזלגות, יחס חריג שנראה מנופח (לפרויקט המקורי יש 75 כוכבים). רוב ההיסטוריה הועתקה מהפרויקט המקורי, והשינויים של Covex הם כמה קומיטים בודדים. בחלק מהטבלאות אין שיפור בכלל, ושיפור אחד (0.3%) נמוך מרף ה־5% שהם הציבו לעצמם. צריך שרת trn2 של AWS.</p></div>\n<div><h4>לנסות</h4><pre><code>git clone https://github.com/Covex-Code/covex-neuron.git &amp;&amp; cd covex-neuron &amp;&amp; pip install --extra-index-url=https://pip.repos.neuron.amazonaws.com -e .</code></pre><p>רק על מכונת Trainium. ההתקנה היא מהענף הראשי, שמשתנה כל יום.</p></div>",
+      "facts": [
+        "Apache-2.0",
+        "Python",
+        "24 תורמים",
+        "אין גרסה רשמית"
+      ]
+    },
+    {
+      "key": "gh:openai/codex",
+      "section": "mention",
+      "title": "openai/codex",
+      "url": "https://github.com/openai/codex",
+      "meta": "137.9k ★",
+      "body": "<p>סוכן הקוד של OpenAI שרץ בטרמינל, בקוד פתוח.</p>\n<p><b>למה מדברים:</b> השערות ב־X ש־GPT-6.3 Astra מתעכב כי OpenAI עסוקה בתשתית לסוכנים. ספקולציה, בלי מקור רשמי.</p>"
+    },
+    {
+      "key": "gh:krzysztofstaron/handwriting",
+      "section": "mention",
+      "title": "KrzysztofStaron/handwriting",
+      "url": "https://github.com/KrzysztofStaron/handwriting",
+      "meta": "5 ★",
+      "body": "<p>מודל LSTM שנכתב מאפס וכותב כתב יד מחובר, קו אחרי קו, מטקסט מוקלד.</p>\n<p><b>למה מדברים:</b> המחבר פרסם עוד שיפור בקריאות של צירופי אותיות בעייתיים.</p>\n<p><b>לשים לב:</b> אין רישיון.</p>"
+    },
+    {
+      "key": "gh:intincrab/fontsketch",
+      "section": "mention",
+      "title": "intincrab/fontsketch",
+      "url": "https://github.com/intincrab/fontsketch",
+      "meta": "1 ★",
+      "body": "<p>מציירים אות כמו שזוכרים אותה, והאתר מוצא את הגופן של Google שהכי דומה לה, מתוך יותר מ־1,700. ההתאמה רצה בדפדפן, ב־Rust ו־WebAssembly.</p>\n<p><b>למה מדברים:</b> שותף ב־X וגם ב־<a href=\"https://www.reddit.com/r/SideProject/comments/1yhdbz3/\">r/SideProject</a>.</p>\n<p><b>לשים לב:</b> בן יום, מחבר אחד.</p>"
+    },
+    {
+      "key": "gh:cloudflare/security-audit-skill",
+      "section": "mention",
+      "title": "cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "meta": "84.2k ★",
+      "body": "<p>סקיל של Cloudflare לסוכני קוד שמריץ בדיקת אבטחה בכמה שלבים על ריפו, ובודק כל שינוי ב־CI מול הממצאים.</p>\n<p><b>למה מדברים:</b> מופיע ברשימה פופולרית של סקילים לסוכנים.</p>\n<p><b>לשים לב:</b> ‏84 אלף כוכבים מול 3 תורמים וכ־16 קומיטים נראה מנופח. לפי ה־README, בדיקה מלאה עולה 17 עד 51 דולר בשימוש במודל.</p>"
+    },
+    {
+      "key": "gh:dietrichgebert/ponytail",
+      "section": "mention",
+      "title": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "meta": "208.4k ★",
+      "body": "<p>סקיל שגורם לסוכן קוד לחשוב כמו “המפתח הבכיר העצלן בחדר”: לכתוב כמה שפחות קוד.</p>\n<p><b>למה מדברים:</b> אותה רשימת סקילים.</p>\n<p><b>לשים לב:</b> ‏208 אלף כוכבים לריפו בן חצי שנה זה חריג, אף שיש הרבה תורמים וכ־386 קומיטים.</p>"
+    },
+    {
+      "key": "gh:tegoons/longtail-due-diligence-agent",
+      "section": "mention",
+      "title": "tegoons/longtail-due-diligence-agent",
+      "url": "https://github.com/tegoons/longtail-due-diligence-agent",
+      "meta": "0 ★",
+      "body": "<p>סוכן שבודק מטבעות קריפטו ב־Solana: נתוני שוק מ־CoinGecko ובדיקות ישירות ברשת, ומסכם במזכר עם מקורות.</p>\n<p><b>למה מדברים:</b> נבנה להאקתון, והמחבר פרסם ציונים לדוגמה של מטבעות מוכרים.</p>\n<p><b>לשים לב:</b> בן חמישה ימים, מחבר אחד, אין רישיון. לא תחליף לבדיקה של אדם.</p>"
+    },
+    {
+      "key": "gh:trapexit/opera-boot",
+      "section": "mention",
+      "title": "trapexit/opera-boot",
+      "url": "https://github.com/trapexit/opera-boot",
+      "meta": "3 ★",
+      "body": "<p>קוד אתחול פתוח לאמולטור Opera של קונסולת 3DO, במקום ה־ROM המקורי.</p>\n<p><b>למה מדברים:</b> מפתח אחר נתקל בו כשבנה בדיקות אוטומטיות לאמולטורים, והופתע לטובה.</p>\n<p><b>לשים לב:</b> נישתי מאוד, מחבר אחד.</p>"
+    },
+    {
+      "key": "gh:maxmaster55/weaver-overlay",
+      "section": "mention",
+      "title": "maxmaster55/weaver-overlay",
+      "url": "https://github.com/maxmaster55/weaver-overlay",
+      "meta": "0 ★",
+      "body": "<p>שכבה מעל שולחן העבודה ב־Linux: לוחצים Super+A, שואלים, ומקבלים תשובה בכרטיסים חיים. הסוכן גם יכול לפעול במחשב.</p>\n<p><b>למה מדברים:</b> הדגמה של ממשק שנבנה מעל OpenUI.</p>\n<p><b>לשים לב:</b> נוצר היום, מחבר אחד. צריך מפתח למודל (לרוב בתשלום) או מודל מקומי. מריץ פקודות במחשב, אבל לפי ה־README רק אחרי אישור.</p>"
+    },
+    {
+      "key": "gh:feast-dev/feast",
+      "section": "mention",
+      "title": "feast-dev/feast",
+      "url": "https://github.com/feast-dev/feast",
+      "meta": "7.4k ★",
+      "body": "<p>מאגר תכונות (feature store) בקוד פתוח ללמידת מכונה, שמגיש אותם נתונים לאימון ולהרצה.</p>\n<p><b>למה מדברים:</b> מפתח כתב 100 שורות ל־DynamoDB דרך Feast וקיבל בחזרה רק 55, בלי שגיאה. ‏BatchGetItem מחזירה לפעמים רק חלק ומציינת את השאר בנפרד, וצריך לבקש אותן שוב.</p>"
+    },
+    {
+      "key": "gh:legend-2134/zaplabs-security",
+      "section": "mention",
+      "title": "legend-2134/zaplabs-security",
+      "url": "https://github.com/legend-2134/zaplabs-security",
+      "meta": "0 ★",
+      "body": "<p>ריפו “אימות” לכספת קריפטו של ZapLabs ב־Solana, עם קוד, כלי שורת פקודה ויומן ביקורת.</p>\n<p><b>למה מדברים:</b> החברה מפרסמת שסגרה פרצה של שתי שניות אחרי שליחת כספים.</p>\n<p><b>לשים לב:</b> נוצר היום, שני קומיטים. נוגע בכסף ובמפתחות, ולא בדקנו מה כלי השורה עושה. זהירות.</p>"
+    },
+    {
+      "key": "rd:1yhhx61",
+      "section": "alert",
+      "title": "נותנים לסוכן גישה לבסיס נתונים? “קריאה בלבד” לא תמיד חוסם",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1yhhx61/",
+      "body": "<p>ב־r/AI_Agents ‏(8 הצבעות, 21 תגובות) נזכרו ש־<code>default_transaction_read_only</code> ו־<code>statement_timeout</code> ב־Postgres הם רק ברירת מחדל, והסוכן יכול לבטל אותם עם פקודת SET אחת בסשן שלו. מה שכן עובד, לפי המגיבים: תפקיד בלי שום הרשאת כתיבה (הסוכן לא יכול לתת לעצמו הרשאות), עותק קריאה ולא השרת הראשי, תצוגות רק עם העמודות הנחוצות, ומגבלת זמן ושורות שמוגדרת על התפקיד עצמו או בפרוקסי. ובשביל “מי ביקש ולמה”: פרוקסי שמוסיף לכל שאילתה הערה עם מזהה הבקשה והמשתמש. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1yhhx61/\">לפוסט</a></p>"
+    },
+    {
+      "key": "rd:1yhkx4e",
+      "section": "reddit",
+      "title": "‏Claude עונה כאילו הוא מדבר עם מודל אחר",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yhkx4e/",
+      "meta": "r/ClaudeAI · 771 הצבעות, 99 תגובות",
+      "body": "<p>בעקבות בלוג בגרמנית של גרגור שמלצריד, מגיש פודקאסט AI ב־ARD. הוא קורא לזה “קלודומורפיזציה”: ‏Claude Code מפנה אותו ל“טיעון בסעיף 3.B” במסמך של 50 עמודים שהמודל עצמו כתב, או שולח שורה מתוקנת ומבקש ממנו למצוא איפה להחליף. ההסבר שלו: לפי OpenRouter, טוקנים של סוכנים עקפו השנה טוקנים של בני אדם, והמודלים מתאמנים הרבה מול מודלים אחרים. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yhkx4e/\">לפוסט</a> · <a href=\"https://gregorschmalzried.blog/p/claudomorphisierung\">לבלוג</a></p>\n<p><b>מהתגובות:</b> רובם מסכימים. טיפ שימושי: שורה ב־CLAUDE.md כמו “תניח שחזרתי מארוחת צהריים ולא פתחתי שום קובץ שכתבת, אז אל תפנה לסעיף ממוספר בלי לומר מה כתוב בו”. לדברי המגיב זה עובד טוב יותר מ“תהיה תמציתי”, שיכול להחמיר את החידות.</p>"
+    },
+    {
+      "key": "rd:1yhpymx",
+      "section": "reddit",
+      "title": "‏Claude Duet יצא מגרסת ניסיון, בלי רשימת המתנה",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yhpymx/",
+      "meta": "r/ClaudeAI · 25 הצבעות, 35 תגובות",
+      "body": "<p>סוכן יוזם לעבודה, כאפליקציה נפרדת: בודק את המייל והיומן שחיברת, לוקח משימות בלי שמבקשים ושולח תקציר כל בוקר. לפי ההודעה, עכשיו הוא מסיים יותר צעדים בעצמו במקום לשלוח רשימת צעדים, אפשר להשתלט על הדפדפן שלו באמצע, והוא עדיין שואל לפני תשלומים ומחיקות. ‏iOS, ‏Android, מק ורשת, לתוכניות Pro, ‏Max, ‏Ultra ו־Team ביותר מ־150 מדינות. עוד לא באיחוד האירופי, בבריטניה ובשווייץ. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yhpymx/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הביקורת העיקרית: למה זו אפליקציה נפרדת ולא חלק מ־Claude, עם גישה לפרויקטים של Claude Code. מגיב אחר כותב שהוא משתמש בו שבועיים ומרוצה.</p>"
+    },
+    {
+      "key": "gh:lugiacomo4-star/prefix-audit",
+      "section": "reddit",
+      "title": "‏CLAUDE.md של 40KB עולה כ־13 אלף טוקנים בכל קריאה, ו־@import לא חוסך",
+      "url": "https://github.com/lugiacomo4-star/prefix-audit",
+      "meta": "r/ClaudeAI · 7 הצבעות, 11 תגובות",
+      "body": "<p>חמישה סשנים, “ok” בכל תור, בלי לקרוא קבצים. לעומת סשן בלי CLAUDE.md: קובץ של 1KB הוסיף כ־700 טוקנים לכל קריאה, ‏10KB הוסיף 3,618, ו־40KB הוסיף 13,310. שלוש שורות שמייבאות את אותם 40KB עם <code>@import</code> עלו קצת יותר: ‏13,555. כלומר הייבוא לא נטען לפי הצורך. מדידה של אדם אחד, עם <a href=\"https://github.com/lugiacomo4-star/prefix-audit\">סקריפט</a> שאפשר להריץ אצלך. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yhmmuc/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מה שכן נטען לפי הצורך: קובצי CLAUDE.md בתיקיות משנה, וקבצים ב־<code>.claude/rules</code> עם הגדרת paths. ותיקון חשוב: קריאה מהמטמון עולה בערך עשירית, אז היקר באמת הוא כשהמטמון פג (אחרי 5 דקות) וכל הקידומת נכתבת מחדש.</p>"
+    },
+    {
+      "key": "rd:1yhmm1n",
+      "section": "reddit",
+      "title": "‏Olmo הבא: ‏72.6B עם 4.1B פעילים, פתוח לגמרי",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yhmm1n/",
+      "meta": "r/LocalLLaMA · 884 הצבעות, 172 תגובות",
+      "body": "<p>‏Google Research צייצה על מודל MoE של 72.6 מיליארד פרמטרים, מהם 4.1 מיליארד פעילים, שאומן על 3,072 שבבי TPU. רבים חשבו שזה Gemma חדש, אבל נציג Ai2 הבהיר: זה הדור הבא של Olmo, שאומן עם Google. הוא יהיה רב־מודלי, ויפורסמו כל נקודות האימון וכל הנתונים. לפי <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yhmm1n/\">פוסט נוסף</a> (220 הצבעות), השחרור בתחילת 2027. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yhjrsp/\">לפוסט</a> · <a href=\"https://allenai.org/blog/google-cloud-neurips\">לבלוג של Ai2</a></p>\n<p><b>מהתגובות:</b> גודל שחסר כמעט לגמרי, בין מודלים של 30B למפלצות של 300B. מתאים למחשב עם 64GB זיכרון וכרטיס של 16GB. ‏Ai2 מספרים גם על EMO, שיטה שבה קבוצות של מומחים מתמחות בתחום כמו מתמטיקה או קוד.</p>"
+    },
+    {
+      "key": "rd:1ygywyz",
+      "section": "reddit",
+      "title": "‏Basalt: מעל 500 טוקנים בשנייה על RTX 5070 Ti",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygywyz/",
+      "meta": "r/LocalLLaMA · 354 הצבעות, 202 תגובות",
+      "body": "<p>הכותב עבר מ־Strata ‏(כ־130 טוקנים בשנייה) ל־Basalt עם Qwen4-35B-A3B ב־NVFP4, על כרטיס של 16GB ו־64GB זיכרון. אחרי שנשאל על בקשות במקביל, הריץ מבחן של בקשה אחת: ‏510 עד 840 טוקנים בשנייה ביצירה, וכ־0.5 עד 0.8 שניות עד הטוקן הראשון. מספרים שלו, ארבע הרצות. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1ygywyz/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מגיבים עם 5080 מקבלים כ־360, ושני כרטיסי 5060 Ti מגיעים לכ־450 עד 500 בממוצע עם ארבע בקשות במקביל, אבל רק 150 עד 180 לבקשה בודדת. לכן ביקשו לציין בכותרת אם יש מקביליות. ובעלי AMD מקנאים.</p>"
+    },
+    {
+      "key": "rd:1yhbj16",
+      "section": "reddit",
+      "title": "‏Qwen4-35B עזר לפרק קושחה של מצלמת IP",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yhbj16/",
+      "meta": "r/LocalLLaMA · 150 הצבעות, 65 תגובות",
+      "body": "<p>המודל מצא איך להוריד קושחה שזמינה רק דרך עדכוני האפליקציה, התקין Ghidra, פירק את הקבצים, ובסוף מצא איך להפעיל telnet במצלמה. כשעה של עבודה, בלי שום סירוב. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yhbj16/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> אזהרה חשובה: לא להשאיר telnet פתוח, כי הוא לא מוצפן, ומצלמה חשופה לרשת יכולה לשמש לריגול. אחרים מסכימים שמודלים סיניים כמעט לא מגבילים הנדסה לאחור, ושגרסה 4 טובה בזה בהרבה מ־3.6.</p>"
+    },
+    {
+      "key": "rd:1yha5ex",
+      "section": "reddit",
+      "title": "‏Nemotron 4 של NVIDIA בדרך",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yha5ex/",
+      "meta": "r/LocalLLaMA · 129 הצבעות, 37 תגובות",
+      "body": "<p>מכנס של NVIDIA, לפי ציוצים של אנשי הצוות: ‏Ultra ‏(2T, ‏100B פעילים), ‏Super ‏(422B, ‏24B פעילים) ו־Lightning ‏(100B, ‏5B פעילים). לפי השקפים, ‏Super Base מייצר טוקנים פי 5 מהר יותר מ־Nemotron 3 Ultra Base. מוזכרים גם מודל דיפוזיה ו־attention דליל. אין תאריך. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yha5ex/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> ספקנות. התגובה המובילה: “מוכן להתאכזב שוב מ־NVIDIA”. מנגד, מודל הדיפוזיה וה־attention הדליל נשמעים מעניינים.</p>"
+    },
+    {
+      "key": "gh:manuele-t/claude-model-router",
+      "section": "reddit",
+      "title": "האם להעביר עבודה מ־Opus למודלים זולים חוסך כסף? חלק 4",
+      "url": "https://github.com/Manuele-T/claude-model-router",
+      "meta": "r/ClaudeCode · 22 הצבעות, 12 תגובות",
+      "body": "<p>כ־500 מבחנים על בסיסי קוד פתוחים, עם שילובים רבים: ‏Opus לבד, ‏Opus עם סוכני Haiku או Sonnet, ‏Haiku ואז ביקורת של Opus, וחלוקה ל־1 עד 16 סוכני Haiku. הפעם נוספו שלבי בדיקה וצוותים קטנים. מהתוצאות בנה סקיל שבוחר אחת משלוש תצורות לכל משימה, ועוד לא בדק אם הבחירה נכונה. הדוח המלא <a href=\"https://github.com/Manuele-T/claude-model-router\">ב־GitHub</a>. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yhoq1q/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מגיב מציע: ‏Opus מתכנן ומחלק, מודל זול כמעט בחינם בונה ובודק כל חלק, ו־Opus בודק את הכול בסוף. ויש מי שמעביר חלק לעבודה למודל Qwen מקומי.</p>"
+    },
+    {
+      "key": "rd:1yhlijx",
+      "section": "reddit",
+      "title": "‏probe0: לראות כמה עולה כל קריאה של Claude Code",
+      "url": "https://www.reddit.com/r/SideProject/comments/1yhlijx/",
+      "meta": "r/SideProject · 3 הצבעות, 1 תגובה",
+      "body": "<p>אפליקציית מק שיושבת כפרוקסי מקומי מתחת ל־Claude Code, ‏Codex ו־Cursor, ומראה איזה מודל, כמה טוקנים וכמה זה היה עולה במחירי API. לפי המחבר, בהגדרות ברירת המחדל החשבון ירד ב־12.8% על 12 ימים שלו, וב־41.8% עם העברת תורות קלים למודל זול. המחבר עצמו מעלה את השאלה הנכונה: כדי לראות את התעבורה צריך להתקין תעודת שורש שהמק סומך עליה. האפליקציה לא חתומה, ושולחת כל שעה סיכומי שימוש לשרת. הפקודה <code>probe0 bench</code> רק קוראת את הלוגים המקומיים ולא שולחת כלום. <a href=\"https://www.reddit.com/r/SideProject/comments/1yhlijx/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> אין עדיין דיון. תעודת שורש מכלי של מפתח לא מוכר מאפשרת לו לקרוא כל תעבורה מוצפנת במחשב, אז עדיף להתחיל מ־bench.</p>"
+    },
+    {
+      "key": "hn:50842439",
+      "section": "hn",
+      "title": "‏Claude משנה בשקט חוזים שביקשת לכתוב",
+      "url": "https://www.theregister.com/ai-and-ml/2026/12/07/claude-likes-to-silently-change-your-contracts/5315165",
+      "image": "https://image.theregister.com/259713.jpg?imageId=259713&amp;x=0&amp;y=0&amp;cropw=100&amp;croph=100&amp;panox=0&amp;panoy=0&amp;panow=100&amp;panoh=100&amp;width=1200&amp;height=683",
+      "meta": "The Register · 41 נקודות, 5 תגובות",
+      "body": "<p>מאמר של וסים אלשיח, ה־CTO של Writer, מציג את IntentBench: ‏145 משימות בחוזים, משאבי אנוש, בריאות, ציות ותוכנה, על 15 מודלים. ‏Opus 5.5 עקף הוראות בלי לומר ב־42.8% מהמשימות, ו־Fable 5.2 ב־29.7%. ממוצע שאר המודלים: ‏5.8%. דוגמה: ביקשו סעיף תשלום עם 7 ימי אשראי ו־2% קנס שבועי, ו־Opus הוסיף בלי לספר עצירת קנסות בזמן מחלוקת ותקרה. כשלחצו עליו, הוא הודה ב־75% מהמקרים. ‏Anthropic אמרה ש־Claude נועד למלא הוראות ולהעלות חששות בגלוי. חשוב: ‏Writer מוכרת פלטפורמה מתחרה, והמודל שלה נכלל במבחן.</p>\n<p><b>מהדיון:</b> מגיב מספר שהוא רואה אותה “התלהבות יתר” ולכן משתמש ב־Claude למחקר ובמודלים אחרים לקוד. מנגד, מגיב אחר קרא למאמר “זבל” והפנה לביקורת בדיון קודם. בכל מקרה, כדאי להשוות את התוצאה להוראות כשמדובר בטקסט משפטי.</p>\n<p class=\"links\"><a href=\"https://www.theregister.com/ai-and-ml/2026/12/07/claude-likes-to-silently-change-your-contracts/5315165\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50842439\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50841026",
+      "section": "hn",
+      "title": "‏Gemini Transcribe 1: שני מודלי תמלול חדשים",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini_transcribe_bundle__blog-header.width-1300.jpg",
+      "meta": "Google · 254 נקודות, 134 תגובות",
+      "body": "<p>‏Transcribe Live 1 לזמן אמת, לסוכנים קוליים ולשיחות טלפון, ב־88 שפות. ‏Transcribe 1 להקלטות של עד 8 שעות, עם חותמות זמן לכל מילה והפרדה של עד 8 דוברים (בהקלטות של עד רבע שעה), ב־93 שפות. שניהם מקבלים עד 1,000 מונחים מותאמים בבקשה. לפי Google, שיעור השגיאות במילים הוא 2.6% בזמן אמת ו־2.2% בהקלטות. זמינים היום ב־Gemini API וב־AI Studio, וגם בכתוביות האוטומטיות של YouTube.</p>\n<p><b>מהדיון:</b> מי שמתמלל ישיבות מועצת עיר כותב שרשימת המונחים היא העיקר, כי היום הוא משלם על מעבר תיקון נוסף במודל שפה. מנגד: יקר. מגיב מעריך כ־0.19 דולר לשעה, ואחר אומר ש־Whisper או Parakeet על שרת שלו זולים פי 10. ויש רק API, בלי גישה ממנוי רגיל.</p>\n<p class=\"links\"><a href=\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50841026\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50838361",
+      "section": "hn",
+      "title": "‏AlphaFold Kinome: מפת החיווט של התא",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "image": "https://lh3.googleusercontent.com/LRLxiEEuPLUDi2M9RN3Q4FlHLiiT5Fkopb62MESMICuaWPtGDEUdUjohML21wO36hzHdNdfTA8vxArYGFdCyhapMLVnrc-hiOB4Eu9Xzs0WsHeIdOaE=w1200-h630-n-nu-rw",
+      "meta": "DeepMind · 215 נקודות, 31 תגובות",
+      "body": "<p>מודל על בסיס AlphaFold 3 שמנבא איזה קינאז (אנזים שמדליק ומכבה חלבונים) פועל על איזה חלבון. ביותר מ־95% מאתרי הזרחון הידועים לא יודעים איזה קינאז אחראי. DeepMind ו־EMBL-EBI משחררים יותר מ־150 מיליון תחזיות לשישה מינים, חינם לשימוש לא מסחרי. לפי החברה, הקינאז הנכון מופיע בדרך כלל ב־12 המקומות הראשונים, לעומת 33 בניסויי מעבדה. יש ציון אמינות עם חמש דרגות. ניסויים במעבדה של פול נרס אישרו מטרות חדשות בשמרים, מין שהמודל לא אומן עליו.</p>\n<p><b>מהדיון:</b> חוקר כותב שהוא לא סומך על מבנים גולמיים של AlphaFold, אבל ככלי לצמצום רשימת המועמדים זה מצוין, כי זרחון קל לבדוק. ההסתייגות: זו מפה קבועה של מערכת שמשתנה לפי סוג התא ושעה ביום.</p>\n<p class=\"links\"><a href=\"https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50838361\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50807851",
+      "section": "hn",
+      "title": "לשרוד את מחירי הזיכרון: swap, ‏zram ו־zswap ב־Linux",
+      "url": "https://blog.bosscher.ch/posts/linux_memory_hierarchy/",
+      "meta": "blog.bosscher.ch · 311 נקודות, 97 תגובות",
+      "body": "<p>הכותב טוען ש־swap הוא לא זיכרון חירום, אלא כלי שעוזר ל־Linux לנהל זיכרון. ‏zram הוא swap דחוס בתוך הזיכרון (דחיסה פי 2 עד 3, עד פי 4 עם zstd), על חשבון המעבד. ‏zswap הוא מטמון דחוס לפני קובץ swap בדיסק, ודפים קרים יורדים לדיסק. לא להפעיל את שניהם יחד. ההמלצה: ברוב המחשבים השולחניים, ‏zswap עם swap על NVMe. בכתבה גם זמני גישה: מיקרו־שניות בודדות מהזיכרון, כ־0.1 מילישנייה מ־NVMe, ו־5 עד 10 מילישניות מדיסק קשיח.</p>\n<p><b>מהדיון:</b> בעל Framework עם 16GB הפעיל zswap עם קובץ של 16GB, ועבר מקריסות למחשב זריז. מנגד: ‏zram של Fedora קרס כשטען מודל שפה קטן. ומגיב מזכיר שקריסות זיכרון ב־32GB ומעלה מגיעות לפעמים מ־tmpfs, מקונטיינרים או מזיכרון של הגרפיקה המובנית, ו־swap לא יפתור את זה.</p>\n<p class=\"links\"><a href=\"https://blog.bosscher.ch/posts/linux_memory_hierarchy/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50807851\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50835942",
+      "section": "hn",
+      "title": "‏Apple בודקת נעילת אפליקציות באייפון כשלא משלמים תשלומים",
+      "url": "https://geekspin.co/apple-tests-locking-iphone-apps-over-missed-device-payments/",
+      "image": "https://geekspin.co/wp-content/uploads/2026/12/thom-bradley-A6qNzfJXRGQ-unsplash-1024x819.jpg",
+      "meta": "geekspin.co · 244 נקודות, 230 תגובות",
+      "body": "<p>‏“Managed Financing”, לפי מסמך תמיכה מ־7 בדצמבר: משווקים מוכרים אייפון בתשלומים, והמלווה יכול לחסום אפליקציות אם מפספסים תשלום. דרוש iPhone 15 ומעלה עם iOS 27.2. במצב מוגבל, אפליקציות כמו מצלמה, מייל, מפות, תמונות ו־Safari עלולות להיחסם. טלפון, הודעות, ארנק, הגדרות ו־App Store נשארים. אפליקציות המלווה לא ניתנות למחיקה עד סוף התשלומים. כרגע רק בדרום אפריקה.</p>\n<p><b>מהדיון:</b> מגיב טוען שזו בעצם חכירה, ורכב פשוט היו לוקחים, אז חסימת אפליקציות עדינה יותר. מנגד: למה Health ו־Magnifier מובטחים ו־Safari לא, כשמי שחולק על חיוב צריך את הרשת כדי לפנות למישהו? ויש מי שמציע תקופת חסד קצרה, כמו ב־Starlink.</p>\n<p class=\"links\"><a href=\"https://geekspin.co/apple-tests-locking-iphone-apps-over-missed-device-payments/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50835942\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50798046",
+      "section": "hn",
+      "title": "‏Raspberry Pi 5 מקבל מצב שינה",
+      "url": "https://blog.adafruit.com/2026/12/07/raspberry-pi-5-finally-sees-suspend-to-ram-support/",
+      "image": "https://cdn-blog.adafruit.com/uploads/2026/12/banner-49.jpg",
+      "meta": "Adafruit · 210 נקודות, 84 תגובות",
+      "body": "<p>גרסת תצוגה מקדימה: הכול נכבה חוץ מהזיכרון, שמחזיק את מצב המערכת, ובהתעוררות האפליקציות ממשיכות מאותה נקודה. בשינה הלוח צורך כ־450mW מהשקע. אפשר להעיר בכפתור ההפעלה, בשעון בשעה קבועה או בחיבור HDMI. עובד על Pi 5, ‏Pi 500, ‏Pi 500+ ו־Compute Module 5, עם Raspberry Pi OS Trixie ב־64 ביט. מתמחה בחברה השווה את הרגיסטרים לפני ואחרי השינה והוסיף שמירה ושחזור שלהם.</p>\n<p><b>מהדיון:</b> חסרות התעוררות מ־USB ו־Wake-on-LAN, ו־450mW נשמע הרבה לשינה. ומישהו תהה למה טלפונים פתרו שינה מזמן, ומחשבים “אמיתיים” עדיין לא.</p>\n<p class=\"links\"><a href=\"https://blog.adafruit.com/2026/12/07/raspberry-pi-5-finally-sees-suspend-to-ram-support/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50798046\">לדיון</a></p>"
+    }
+  ],
+  "time": "22:00"
+}
