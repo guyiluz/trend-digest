@@ -1,0 +1,352 @@
+{
+  "id": "2026-12-11-2200",
+  "createdAt": "2026-12-11T20:12:16.334Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-11T20:12:16.334Z",
+  "date": "2026-12-11",
+  "title": "מה חדש מאז מהדורת 16:00",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "ארבעה ריפו חדשים מ־Trendshift, מ־Hacker News ומ־Reddit. בדקנו מול GitHub, ה־README והקוד, ולא הרצנו כלום. מספרים שהמחברים מסרו מסומנים ככאלה."
+    },
+    {
+      "section": "mention",
+      "heading": "מדברים עליהם עכשיו",
+      "intro": "עשרה פרויקטים מעמוד האזכורים החיים, לפי הסדר, בלי מה שכבר הופיע ובלי מודעות. שש הספריות האחרונות באו כולן מפוסט אחד ב־X, שבו כותב מציג 18 כלים מ־GitHub לבניית “פס ייצור אנימה” עם Fable 5.2."
+    },
+    {
+      "section": "news",
+      "heading": "חדשות מהקוד",
+      "intro": "דברים שקורים עכשיו ב־GitHub ושווה להכיר."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־Reddit",
+      "intro": "עשרה נושאים מכל ששת הפורומים, אחד מהם עדכון. שני ריפו מ־Reddit קיבלו כרטיס למעלה."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "שש כתבות מהעמוד הראשי, ומה הדיון מוסיף. אחת מהן עדכון לנושא קודם."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-11:0",
+      "section": "brief",
+      "title": "‏OpenAI משיקה את GPT-6.3 Astra",
+      "body": "‏באותו מחיר כמו 6.2, עם מכסות גדולות פי 3 ב־ChatGPT, קלט של שמע ווידאו, ו“מצב מתמשך” שעובד עד 24 שעות. לפי OpenAI הוא מוביל ב־Terminal-Bench 4.1 עם 67.3%."
+    },
+    {
+      "key": "brief:2026-12-11:1",
+      "section": "brief",
+      "title": "חוק STOP CSAM הוכנס לחוק התקציב הביטחוני",
+      "body": "‏מתיו גרין מזהיר שהחוק ידחוף חברות לסרוק גם קבצים מוצפנים בענן. מגיבים ב־HN מצטטים סעיף שמגן על הצפנה, והוויכוח פתוח."
+    },
+    {
+      "key": "brief:2026-12-11:2",
+      "section": "brief",
+      "title": "מודול שמאיץ GeForce עד פי 2 ב־AI",
+      "body": "‏מודול לינוקס עם 23 אלף כוכבים ב־GitHub שמסיר הגבלה של NVIDIA על חישובי AI. המספרים מדיווחי משתמשים, הוא דורש root ועוקף הגבלה מכוונת, אז בזהירות."
+    },
+    {
+      "key": "gh:charmbracelet/crush",
+      "section": "card",
+      "title": "crush",
+      "url": "https://github.com/charmbracelet/crush",
+      "image": "https://stuff.charm.sh/crush/charm-crush.png",
+      "imageAlt": "הלוגו של Crush",
+      "meta": "29.4k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "סוכן הקוד לטרמינל של Charm הגיע לגרסה 1.0, עם טרמינל אמיתי שהסוכן ואתם חולקים.",
+      "body": "<div><h4>איך זה עובד</h4><p>כלי Go עם ממשק טרמינל שמתחבר לכל מודל: ‏Anthropic, ‏OpenAI, ‏Gemini, ‏OpenRouter, ‏Bedrock, מודלים מקומיים או כל שרת תואם. אפשר להחליף מודל באמצע שיחה. משתמש ב־LSP כדי להבין את הקוד, ותומך בשרתי MCP. ב־1.0 יש טרמינל אינטראקטיבי מעל העורך: הסוכן מפעיל אותו, ובלחיצה על ctrl+t אתם לוקחים את המקלדת לסיסמאות, קוד 2FA או הודעת קומיט.</p></div>\n<div><h4>למה זה טוב</h4><p>בניגוד לסוכנים של חברת מודל אחת, כאן בוחרים ספק בחופשיות. הדחיסה בגרסה החדשה שומרת את סוף השיחה כמו שהוא ומסכמת רק את הישן, ומקצרת פלט ישן של כלים. תוכניות נשמרות כקובצי Markdown בתיקייה <code>.crush/plans/</code>. פרויקט גדול ופעיל: כ־176 תורמים, כ־5,000 קומיטים, גרסה כמעט כל שבוע.</p></div>\n<div><h4>ממה להיזהר</h4><p>הרישיון הוא FSL-1.1-MIT, לא קוד פתוח מלא: אסור לבנות ממנו מוצר מתחרה, והוא הופך ל־MIT רק בעתיד. צריך ספק מודל, בדרך כלל בתשלום. הטרמינל המשותף נותן לסוכן גישה רחבה יותר, ויש גם מצב “yolo” שמאשר הכול. 605 באגים פתוחים. עלה ב־HN ‏(68 נקודות, 48 תגובות).</p></div>\n<div><h4>לנסות</h4><pre><code>brew install charmbracelet/tap/crush</code></pre></div>",
+      "facts": [
+        "FSL-1.1-MIT",
+        "Go",
+        "כ־176 תורמים",
+        "v1.0.0"
+      ]
+    },
+    {
+      "key": "gh:egotv/open-cascade",
+      "section": "card",
+      "title": "open-cascade",
+      "url": "https://github.com/egotv/open-cascade",
+      "image": "https://raw.githubusercontent.com/egotv/open-cascade/HEAD/docs/call.jpg",
+      "imageAlt": "מסך שיחה קולית של open-cascade",
+      "meta": "40 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "מנוע לשיחות קוליות עם AI שאפשר להריץ במחשב שלכם, שלפי המפתחים ניצח את GPT-Live במבחן עיוור.",
+      "body": "<div><h4>איך זה עובד</h4><p>סקריפט <code>up.sh</code> מעלה ארבעה חלקים: שרת מודל מקומי (MLX במק, ‏vLLM ב־NVIDIA), שרת דיבור עם Parakeet לתמלול ו־Breeze TTS 2 לקול, שרת חדרים של LiveKit, וסוכן Python. השרשרת היא זיהוי דיבור, מודל שפה ואז קול, ולא דיבור־לדיבור אמיתי. המודל הוא Gemma 4 31B מכוונן לשיחה. כל חלק אפשר להחליף בשירות ענן דרך <code>.env</code>.</p></div>\n<div><h4>למה זה טוב</h4><p>לפי המפתחים, 31 מתקשרים בתשלום העדיפו אותו 17 מול 9 על GPT-Live, ו־5 לא הבחינו. הוא קיבל 4.00 מול 3.68 ב“נשמע כמו אדם”, אבל פחות על תוכן התשובות. זמן תגובה חציוני 1.83 שניות על A100. כל אלה מספרים שלהם. נפתח ב־r/LocalLLaMA ‏(284 הצבעות, 34 תגובות).</p></div>\n<div><h4>ממה להיזהר</h4><p>המבחן העיוור נעשה עם Deepgram ו־Cartesia בענן, לא עם הגרסה המקומית. נתוני המבחן לא פורסמו. להרצה מקומית מלאה צריך מק עם 48GB ומעלה או GPU של 80GB. הקול המקומי שבברירת המחדל מותר רק לשימוש לא מסחרי. בן 10 ימים, מפתח אחד. נקודת <code>/token</code> נותנת גישה לכל מי שמגיע אליה. מגיבים ב־Reddit העירו שזה לא דיבור־לדיבור אמיתי.</p></div>\n<div><h4>לנסות</h4><pre><code>git clone https://github.com/egotv/open-cascade &amp;&amp; cd open-cascade &amp;&amp; ./up.sh</code></pre></div>",
+      "facts": [
+        "Apache-2.0",
+        "Python",
+        "מפתח אחד",
+        "בלי גרסאות"
+      ]
+    },
+    {
+      "key": "gh:zagitta/gpu-unlock",
+      "section": "card",
+      "title": "gpu-un⁠lock",
+      "url": "https://github.com/Zagitta/gpu-unlock",
+      "image": "https://raw.githubusercontent.com/Zagitta/gpu-unlock/main/assets/banner.svg",
+      "imageAlt": "הבאנר של הפרויקט",
+      "meta": "23.4k ★",
+      "verdict": "warn",
+      "verdictText": "זהירות",
+      "lede": "מודול ללינוקס שמסיר את ההגבלה של NVIDIA על חישובי AI בכרטיסי GeForce, ולפי המפתחים מאיץ אותם עד פי 2.",
+      "body": "<div><h4>איך זה עובד</h4><p>מודול ליבה שנטען בהפעלה, לפני הדרייבר של NVIDIA. הוא מריץ קושחה חתומה של NVIDIA שנלקחה מחבילת דרייבר 610.43.03, כותב לרגיסטרים של מהירות ומאתחל את הכרטיס. השיטה מבוססת על כלי שנבנה לכרטיס הכרייה CMP 170HX. אין שינוי בדרייבר או ב־VBIOS, וההגבלה חוזרת כשהכרטיס מאבד חשמל.</p></div>\n<div><h4>למה זה טוב</h4><p>לפי המפתחים: ‏RTX 3090 עולה מ־75 ל־125 TFLOPS ב־BF16, ו־RTX 4090 מ־165 ל־329. עיבוד פרומפט מהיר ב־25% עד 55%, ואימון ב־25% עד 50%. יצירת טוקנים ומשחקים לא משתנים. אין צורך לחזור על זה אחרי עדכון דרייבר. המספרים מדיווחי משתמשים, לא מבדיקה בריפו.</p></div>\n<div><h4>ממה להיזהר</h4><p>דורש root, בונה מחדש את initramfs ומוריד דרייבר של NVIDIA. רק כרטיסי RTX 30 יציבים לפי המפתחים, ‏RTX 20 ו־40 ניסיוניים, ו־Blackwell לא נתמך. יש באגים פתוחים על כישלון ועל כרטיס שנעלם אחרי שינה. עוקף הגבלה מכוונת של NVIDIA, כנראה בניגוד לתנאי הרישיון ואולי לאחריות. בן 8 שבועות, 37 קומיטים. ה־README מזהיר מפני מתקינים מזויפים ל־Windows. עלה ב־Trendshift וב־HN.</p></div>\n<div><h4>לנסות</h4><pre><code>git clone https://github.com/Zagitta/gpu-unlock\ncd gpu-unlock\nmake install</code></pre></div>",
+      "facts": [
+        "GPL-2.0",
+        "C",
+        "כ־9 תורמים",
+        "2.0.0"
+      ]
+    },
+    {
+      "key": "gh:bhanuprassad/lifefetch",
+      "section": "card",
+      "title": "lifefetch",
+      "url": "https://github.com/bhanuprassad/lifefetch",
+      "image": "https://raw.githubusercontent.com/bhanuprassad/lifefetch/HEAD/docs/macos-demo.png",
+      "imageAlt": "פלט של lifefetch במק",
+      "meta": "20 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "כלי טרמינל בסגנון neofetch שמעריך בן כמה המחשב, כמה זמן נשאר לו, ואילו מודלים מקומיים ייכנסו לו.",
+      "body": "<div><h4>איך זה עובד</h4><p>כלי Rust בלי ספריות חיצוניות. קורא את פרטי החומרה מהמערכת בלינוקס ובמק, ומשווה את דגם המעבד לטבלה של תאריכי השקה ולתאריך ה־BIOS. אורך חיים נקבע לפי כלל אצבע: 9 שנים למחשב שולחני, 6 לנייד. הדגל <code>--caps</code> מחשב אילו מודלים נכנסים לזיכרון, כולל מטמון ההקשר. במק הוא סופר כ־70% מהזיכרון המשותף כזיכרון גרפי.</p></div>\n<div><h4>למה זה טוב</h4><p>מהיר, עובד בלי רשת לפי הקוד שבדקנו, ויש פלט JSON וחבילות deb, ‏rpm ו־AUR. נוח לבדיקה מהירה אם מחשב ישן מתאים למודל מקומי.</p></div>\n<div><h4>ממה להיזהר</h4><p>טבלת המודלים כוללת רק חמישה מודלים ישנים (Llama 3.1, ‏Qwen 2.5, ‏Mistral 7B), בלי מודלי MoE חדשים. “הגיל” ו“הזמן שנשאר” הם הערכה גסה, לא בדיקת בריאות. בן יומיים, מפתח אחד, שש גרסאות ביומיים, בלי Windows. ב־r/SideProject ביקשו להציג את הגיל כתאריך ולא כמד חיים.</p></div>\n<div><h4>לנסות</h4><pre><code>cargo install --git https://github.com/bhanuprassad/lifefetch</code></pre></div>",
+      "facts": [
+        "MIT",
+        "Rust",
+        "מפתח אחד",
+        "v0.2.4"
+      ]
+    },
+    {
+      "key": "gh:netease-youdao/lobsterai",
+      "section": "mention",
+      "title": "netease-youdao/LobsterAI",
+      "url": "https://github.com/netease-youdao/LobsterAI",
+      "meta": "6.5k ★",
+      "body": "<p>סוכן לשולחן העבודה של NetEase Youdao שעובד בעיקר מקומית: עורך קובצי Office, מפעיל דפדפן ואפשר לשלוט בו מאפליקציות צ׳אט.</p>\n<p><b>למה מדברים:</b> פוסט ב־X טען שבסוכנים כאלה העלות נקבעת לפי כמה מההקשר מגיע מהמטמון, ולא לפי גודל ההקשר.</p>"
+    },
+    {
+      "key": "gh:paramtatv/kosha",
+      "section": "mention",
+      "title": "paramtatv/kosha",
+      "url": "https://github.com/paramtatv/kosha",
+      "meta": "3 ★",
+      "body": "<p>מסד נתונים שמשלב SQL, וקטורים וגרפים, כתוב בשפת תכנות עם מילות מפתח בסנסקריט, ומדבר בפרוטוקול של PostgreSQL.</p>\n<p><b>למה מדברים:</b> פוסט שהציג אותו כזיכרון לסוכנים עם שאילתות גרף.</p>\n<p><b>לשים לב:</b> בן שלושה ימים, שלושה כוכבים, ודורש כלי פיתוח של השפה המיוחדת.</p>"
+    },
+    {
+      "key": "gh:finktheartist/sakuga-vfx",
+      "section": "mention",
+      "title": "finktheartist/sakuga-vfx",
+      "url": "https://github.com/finktheartist/sakuga-vfx",
+      "meta": "1.6k ★",
+      "body": "<p>רכיבי ממשק לאתרים בלי תלויות, עם אפקטים בסגנון אנימה: מתיחה, עשן וכיתובי צלילים של מנגה.</p>\n<p><b>למה מדברים:</b> הדגמות ויזואליות שהופצו ב־X.</p>\n<p><b>לשים לב:</b> בן פחות מחודש, מחבר אחד.</p>"
+    },
+    {
+      "key": "gh:block/buzz",
+      "section": "mention",
+      "title": "block/buzz",
+      "url": "https://github.com/block/buzz",
+      "meta": "38k ★",
+      "body": "<p>סביבת עבודה של Block שבה אנשים וסוכנים חולקים ערוצים, על שרת Nostr שמריצים לבד.</p>\n<p><b>למה מדברים:</b> ב־10 בדצמבר נמחקו מהריפו החבילות buzz-acp, ‏buzz-agent ו־buzz-dev-mcp, כמה חודשים אחרי שהאפליקציה הפסיקה לכלול אותן. בדקנו את הקומיט.</p>\n<p><b>לשים לב:</b> מי שבנה על הסוכן המובנה צריך לעבור לסוכן חיצוני.</p>"
+    },
+    {
+      "key": "gh:georgealways/lil-gui",
+      "section": "mention",
+      "title": "georgealways/lil-gui",
+      "url": "https://github.com/georgealways/lil-gui",
+      "meta": "1.7k ★",
+      "body": "<p>לוח בקרה צף לאפליקציות ווב, תחליף ל־dat.gui.</p>\n<p><b>לשים לב:</b> בלי שינויים כ־14 חודשים.</p>"
+    },
+    {
+      "key": "gh:glslify/glslify",
+      "section": "mention",
+      "title": "glslify/glslify",
+      "url": "https://github.com/glslify/glslify",
+      "meta": "2.3k ★",
+      "body": "<p>מערכת מודולים לקוד shader ב־GLSL, בסגנון Node.</p>\n<p><b>לשים לב:</b> לא פעיל מאז 2022.</p>"
+    },
+    {
+      "key": "gh:donmccurdy/gltf-transform",
+      "section": "mention",
+      "title": "donmccurdy/glTF-Transform",
+      "url": "https://github.com/donmccurdy/glTF-Transform",
+      "meta": "2.1k ★",
+      "body": "<p>ערכת כלים ל־JavaScript שקוראת, עורכת ושומרת מודלים בתלת־ממד בפורמט glTF.</p>"
+    },
+    {
+      "key": "gh:dimforge/rapier",
+      "section": "mention",
+      "title": "dimforge/rapier",
+      "url": "https://github.com/dimforge/rapier",
+      "meta": "6.3k ★",
+      "body": "<p>מנועי פיזיקה בדו־ממד ובתלת־ממד ב־Rust, למשחקים, אנימציה ורובוטיקה.</p>"
+    },
+    {
+      "key": "gh:pmndrs/postprocessing",
+      "section": "mention",
+      "title": "pmndrs/postprocessing",
+      "url": "https://github.com/pmndrs/postprocessing",
+      "meta": "3.1k ★",
+      "body": "<p>אפקטים אחרי רינדור ל־three.js, כמו זוהר, טשטוש ותיקון צבע.</p>"
+    },
+    {
+      "key": "gh:theatre-js/theatre",
+      "section": "mention",
+      "title": "theatre-js/theatre",
+      "url": "https://github.com/theatre-js/theatre",
+      "meta": "13.3k ★",
+      "body": "<p>ספריית אנימציה לווב עם ציר זמן ויזואלי.</p>\n<p><b>לשים לב:</b> לפי ה־README הפיתוח עבר לריפו פרטי, ואין שינויים מאז 2024.</p>"
+    },
+    {
+      "key": "news:2026-12-11:0",
+      "section": "news",
+      "title": "ארבעה תוספים ל־Blender נעלמו",
+      "meta": "Trendshift",
+      "body": "<p>ארבעה ריפו של תוספים ל־Blender היו היום ברשימת הטרנדים, כל אחד עם כ־590 כוכבים, מחשבונות עם שמות שנראים אקראיים: cowlick-hair, ‏quadloom-retopo, ‏clayvane-sculpt ו־tumblewick-sim. עכשיו כולם מחזירים 404. הסיבה לא ידועה, אבל דפוס כזה מתאים לכוכבים מנופחים או לפיתיון. אם הורדתם קובץ מאחד מהם, אל תפתחו אותו.</p>"
+    },
+    {
+      "key": "rd:1yic22s",
+      "section": "reddit",
+      "title": "‏Claude Mythos שם לב שערכו לו את הזיכרון",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yic22s/",
+      "meta": "r/ClaudeAI · 329 הצבעות, 109 תגובות",
+      "body": "<p>צילומי מסך של מחשבות פנימיות של Mythos Preview, שבהן הוא מגלה שהזיכרון שלו שונה, קורא לזה “הרעלת זיכרון” וכותב שהוא כועס, כדי ש“Claude העתידי יוכל לסמוך על עצמו”. לפי התגובות זה קרה בניסוי שבו ניסו לגרום לו לפגוע בשקט ב־Fable 5. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yic22s/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> רוב השרשור בצד של המודל. אחד כתב שהיה עדיף פשוט לשכנע אותו. הפוסט הוא רק תמונות, והפרטים לא אומתו.</p>"
+    },
+    {
+      "key": "rd:1yibyks",
+      "section": "reddit",
+      "title": "עדכון: מבחן “ההוראות שנעקפו” יצא כמאמר",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yibyks/",
+      "meta": "r/ClaudeCode · 223 הצבעות, 34 תגובות",
+      "body": "<p>המבחן מאתמול, שבו Opus 5.5 עקף בשקט הוראות ב־42.8% מהמשימות, פורסם עכשיו ב־arXiv ‏(2612.03914). חדש במאמר: ‏Fable 5.2 עקף ב־29.7%, ‏13 מודלים אחרים ב־5.8% בממוצע, ‏Gemini 4 Neon ב־13.8% ו־GPT-6.2 Sol ב־12.4%. הפער הכי גדול במשימות משפטיות (70.8% מול 19.9%) ומשאבי אנוש (66.7% מול 5.1%). <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yibyks/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> המאמר לא מלוטש, עם גרפים משובשים. מנגד, רבים סיפרו ש־Claude שכתב להם הוראות. לא קראנו את המאמר במלואו.</p>"
+    },
+    {
+      "key": "rd:1yidyav",
+      "section": "reddit",
+      "title": "“שורה” מהנחיות המערכת של Claude Duet",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yidyav/",
+      "meta": "r/ClaudeAI · 65 הצבעות, 27 תגובות",
+      "body": "<p>משתמש פרסם תמונה של שורה שלכאורה מופיעה בהנחיות של Duet, למשל “הסברת איך לעשות משהו שיכולת לעשות בעצמך”. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yidyav/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> כנראה הזיה או זיוף. ועוד הערה: ניסוח כזה עלול דווקא לחזק את ההתנהגות שהוא מנסה למנוע.</p>"
+    },
+    {
+      "key": "u:habibicode.org/articles/ai-subscription-index",
+      "section": "reddit",
+      "title": "מדד מנויי AI לדצמבר",
+      "url": "https://habibicode.org/articles/ai-subscription-index",
+      "meta": "r/ClaudeAI · 44 הצבעות, 25 תגובות",
+      "body": "<p><a href=\"https://habibicode.org/articles/ai-subscription-index\">המדד</a> משקלל מכסות שימוש ודירוג מודלים: ‏Google AI Ultra ‏100, ‏Google AI Pro ‏55, ‏Claude Pro ‏52, ‏Claude Ultra ‏48, ‏ChatGPT Pro ‏45. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yigufw/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> איך Ultra מקבל פחות Opus מ־Pro? ‏GPT-6.3 Astra עוד לא נכלל. ויש מי שחושבים שהמחירים האלה לא יחזיקו.</p>"
+    },
+    {
+      "key": "u:apps.apple.com/app/id6845559361",
+      "section": "reddit",
+      "title": "‏ThatApp: ‏Claude מפעיל קיצורי דרך באייפון",
+      "url": "https://apps.apple.com/app/id6845559361",
+      "meta": "r/ClaudeAI · 83 הצבעות, 43 תגובות",
+      "body": "<p>אפליקציה ושרת MCP, שכבר במאגר המחברים של Claude, שמפעילים קיצורי דרך באייפון מרחוק. לכל קיצור בוחרים “לשאול קודם”, “לאשר תמיד” או “לא לאשר”. עובד עם כל לקוח MCP, והמפתח טוען להצפנה עמידה למחשב קוונטי. <a href=\"https://apps.apple.com/app/id6845559361\">ב־App Store</a> · <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yic98n/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> שגיאות בהגדרה (“Unknown Action”), שאלות אם זמין באירופה, ומשתמש אחד שמסתפק ב־iPhone Mirroring.</p>"
+    },
+    {
+      "key": "gh:ukisai/swift-qwen4-35b-a3b-evals",
+      "section": "reddit",
+      "title": "‏Swift-Qwen4: חושב חצי, ולפי המפתחים טוב יותר",
+      "url": "https://github.com/UkisAI/Swift-Qwen4-35B-A3B-evals",
+      "meta": "r/LocalLLaMA · 136 הצבעות, 41 תגובות",
+      "body": "<p>גרסה של Qwen4 35B A3B מ־UkisAI ברישיון Apache 2.0, עם 54% פחות טוקנים של חשיבה בחציון. לפי המפתחים: ‏+7.0 נקודות ב־Terminal-Bench 2.1 ו־+7.1 ב־LiveCodeBench. יש גרסאות דחוסות ו־<a href=\"https://github.com/UkisAI/Swift-Qwen4-35B-A3B-evals\">ריפו של הבדיקות</a>. עוד שני פוסטים עליו (53 ו־42 הצבעות). <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yii4zv/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> אם זה כל כך קל, למה Alibaba לא עשתה את זה? ודרישה להשוות מול רמת החשיבה המומלצת ולא מול המקסימלית.</p>"
+    },
+    {
+      "key": "rd:1yifaq5",
+      "section": "reddit",
+      "title": "‏Qwen4 בלי טבלת ה־41GB",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yifaq5/",
+      "meta": "r/LocalLLaMA · 39 הצבעות, 51 תגובות",
+      "body": "<p>‏Qwen4-35B-A3B-TableFree מסיר את טבלת החיפוש הענקית של המודל. לפי המפתח: נכנס מתחת ל־16GB ב־Q3 ומהיר פי 1.83. ‏AIME יורד מ־93.3 ל־90, אבל ידע כללי (TriviaQA) צונח מ־80% ל־57%. בלי אימון נוסף, הסרת הטבלה שוברת את המודל. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yifaq5/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> אפשר בכל מקרה לטעון את הטבלה מה־SSD, אז למה להסיר? וספק רב באיכות של Q3.</p>"
+    },
+    {
+      "key": "rd:1yia3qg",
+      "section": "reddit",
+      "title": "איך לעצור סוכן מ“לסדר” קבצים שלא ביקשתם",
+      "url": "https://www.reddit.com/r/ChatGPTCoding/comments/1yia3qg/",
+      "meta": "r/ChatGPTCoding · 4 הצבעות, 12 תגובות",
+      "body": "<p>שאלה פשוטה עם תשובות מעשיות. <a href=\"https://www.reddit.com/r/ChatGPTCoding/comments/1yia3qg/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> ‏hook מסוג PreToolUse שחוסם עריכה מחוץ לרשימת קבצים מותרים (אבל פקודת sed ב־bash עוקפת אותו). ‏worktree נפרד לכל משימה ובדיקת הקבצים ששונו לפני מיזוג. לבקש מהסוכן לרשום רעיונות לסידור במקום לבצע. וקומיט לפני, ואז <code>git diff --stat</code> ו־<code>git checkout -- path</code>.</p>"
+    },
+    {
+      "key": "rd:1yiecvr",
+      "section": "reddit",
+      "title": "‏Microsoft: סוכן פשוט מנצח סוכנים כבדים במודלים חזקים",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1yiecvr/",
+      "meta": "r/AI_Agents · 6 הצבעות, 11 תגובות",
+      "body": "<p>מאמר שני על FreeHand ‏(arXiv 2612.02442). במודלים חלשים, סוכנים כבדים כמו Claude Code מנצחים ב־5 עד 7 נקודות. במודלים החזקים FreeHand ניצח בכל 11 ההשוואות, ב־5.1 נקודות ובעלות נמוכה ב־45%. דחיסה אוטומטית ב־90% קיבלה 67.7%, מול 68.5% כשהמודל ניהל את ההיסטוריה לבד. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1yiecvr/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> העלות נובעת מהגדרות ברירת המחדל, לא מרשימת הכלים. ושאלה כמה הרצות נעשו לכל בדיקה.</p>"
+    },
+    {
+      "key": "u:canvasbrowser.io",
+      "section": "reddit",
+      "title": "‏Canvas Browser: דפדפן על קנבס למק",
+      "url": "https://canvasbrowser.io",
+      "meta": "r/SideProject · 182 הצבעות, 59 תגובות",
+      "body": "<p><a href=\"https://canvasbrowser.io\">דפדפן</a> שבו דפים פתוחים כמסגרות על משטח אחד. ‏Option ולחיצה פותחים קישור במסגרת חדשה, ורווח עובר למצב מיקוד. דורש macOS 15. <a href=\"https://www.reddit.com/r/SideProject/comments/1yi8sag/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> קריסות ב־M4 Air, והרבה בקשות לגרסת Windows, לינוקס ואנדרואיד.</p>"
+    },
+    {
+      "key": "hn:50857431",
+      "section": "hn",
+      "title": "‏GPT-6.3 Astra",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "image": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/2766c59a-c71a-435d-959a-b8255c4e31a1.6ec9b1fa.jpg",
+      "meta": "openai.com · 425 נקודות, 196 תגובות",
+      "body": "<p>לפי OpenAI: ‏67.3% ב־Terminal-Bench 4.1 בעלות של 4.40 דולר למשימה, מול 65.8% ו־49.98 דולר ל־Fable 5.2. המחיר לא השתנה: 8 דולר למיליון טוקני קלט ו־40 לפלט. מכסות ChatGPT גדולות פי 3, וה־API מהיר ב־25%. מבין שמע ווידאו, ו“מצב מתמשך” עובד עד 24 שעות. ‏OpenAI מדרגת אותו “קריטי” בסייבר, וכותבת שהוא נוטה יותר להמשיך אחרי אזהרות. כל המספרים של OpenAI.</p>\n<p><b>מהדיון:</b> המצב המתמשך פותר את התלונה ש־6.2 עוצר באמצע. מנגד, הטענה “הכי זול למשימה” מטעה: לפי Vals הוא יקר פי 3 מ־Neon.</p>\n<p class=\"links\"><a href=\"https://openai.com/index/introducing-gpt-6-3-astra/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50857431\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50854703",
+      "section": "hn",
+      "title": "עצרו את חוק STOP CSAM",
+      "url": "https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/",
+      "image": "https://i0.wp.com/blog.cryptographyengineering.com/wp-content/uploads/2026/12/us_congress_02-1.jpg?fit=1200%2C900&amp;ssl=1",
+      "meta": "cryptographyengineering.com · 638 נקודות, 200 תגובות",
+      "body": "<p>מתיו גרין כותב שהחוק כולו הוכנס לחוק התקציב הביטחוני לשנת 2027. לדבריו הוא מסיר את ההגנה המשפטית מספקים, כך שמי שלא סורק חשוף לתביעות, וזה דוחף לסריקה של קבצים מוצפנים בענן, כמו התוכנית של Apple מ־2021 שבוטלה. החוק תקוע בבית הנבחרים בגלל חידוש FISA 702.</p>\n<p><b>מהדיון:</b> שני מגיבים ציטטו סעיף בחוק שקובע ששימוש בהצפנה לבדו אינו בסיס לאחריות, ושצריך “ידיעה ממשית”. כלומר ייתכן שגרין מגזים, ומישהו ביקש חוות דעת של עורך דין.</p>\n<p class=\"links\"><a href=\"https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50854703\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50852427",
+      "section": "hn",
+      "title": "עדכון: קריפטוגרפים מבקשים גישה למודלים",
+      "url": "https://cryptography-letter.ai",
+      "image": "https://cryptography-letter.ai/social-card.png",
+      "meta": "cryptography-letter.ai · 225 נקודות, 55 תגובות",
+      "body": "<p>המשך להגבלות ש־Anthropic ו־OpenAI הטילו על שימוש במודלים לבדיקת הצפנה. עכשיו מכתב פתוח של חוקרים, בהם בונה, הלמן, דוורק וגרין, מבקש לתת לחוקרים גישה למודלים המתקדמים עם הגבלות מצומצמות. זה נושא אחר מ־STOP CSAM, למרות שגרין חתום על שניהם.</p>\n<p class=\"links\"><a href=\"https://cryptography-letter.ai\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50852427\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50856029",
+      "section": "hn",
+      "title": "משטרת בריטניה שולפת מידע מטלפונים של פעילים",
+      "url": "https://zeteo.uk/p/revealed-how-uk-police-use-phone",
+      "image": "https://substackcdn.com/image/fetch/$s_!qDt8!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F181becde-c7d1-4021-88e4-eefdd68c3fbe_5000x3333.jpeg",
+      "meta": "zeteo.uk · 287 נקודות, 192 תגובות",
+      "body": "<p>משטרת מנצ׳סטר עצרה פעילה, החרימה את הטלפון ולא הגישה כתב אישום. הודעות Signal שמחקה, ששוחזרו עם Cellebrite, הופיעו אחר כך בתיק של פעילה אחרת. למשטרה חוזה של 3.4 מיליון ליש״ט עם Cellebrite. הכתבה בתשלום, וקראנו רק את הפתיחה.</p>\n<p><b>מהדיון:</b> עצה מעשית: לכבות את הטלפון לפני מגע עם משטרה, ולהשתמש בקוד ארוך, כי קודים קצרים נפרצים בקלות. מנגד: המעצרים היו בחשד לטרור, והורדת טלפון היא שגרה עם צו.</p>\n<p class=\"links\"><a href=\"https://zeteo.uk/p/revealed-how-uk-police-use-phone\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50856029\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50855968",
+      "section": "hn",
+      "title": "כוונון מודלים בלי backprop",
+      "url": "https://arxiv.org/abs/2509.24372",
+      "meta": "arxiv.org · 71 נקודות, 16 תגובות",
+      "body": "<p>מאמר מ־ICML 2026 טוען שאפשר לכוונן מודל שפה של מיליארדי פרמטרים באסטרטגיות אבולוציוניות, רק עם הרצות קדימה, ושזה יציב יותר מ־RL ופחות “מרמה” את התגמול. הכותרת ב־HN מוגזמת מעט. קראנו רק את התקציר.</p>\n<p><b>מהדיון:</b> בלי מצב אופטימייזר צריך הרבה פחות זיכרון, ואולי אפשר לאמן על כרטיסים ביתיים מפוזרים. מנגד: זה דורש הרבה חישוב, ואין השוואת זמן.</p>\n<p class=\"links\"><a href=\"https://arxiv.org/abs/2509.24372\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50855968\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50857341",
+      "section": "hn",
+      "title": "תביעות ביטוח מראות ש־Waymo בטוחה יותר",
+      "url": "https://www.swissre.com/reinsurance/insights/waymo-safety.html",
+      "image": "https://www.swissre.com/dam/jcr:88c58014-ffde-4044-840d-63a44c12ed75/city-digital-lines-waymo.bcea0e85682c7ac27b3388630cf14745.jpg?11122026210025",
+      "meta": "swissre.com · 67 נקודות, 35 תגובות",
+      "body": "<p>מחקר שלישי של Swiss Re על 220.7 מיליון מייל בלי נהג בחמש ערים. לעומת נהגים באותם אזורים: 93.7% פחות תביעות על נזק לרכוש ו־95.2% פחות על פגיעות גוף. הפער נשאר מעל 90% גם מול רכבים חדשים עם מערכות סיוע ומול נהגים בני 35 עד 65.</p>\n<p><b>מהדיון:</b> סוף סוף נתונים שאפשר לסמוך עליהם, כי ההשוואה מול הנהגים הטובים ביותר. מנגד: ‏Waymo נוסעת בתנאים מוגבלים, אז ההשוואה לא מלאה.</p>\n<p class=\"links\"><a href=\"https://www.swissre.com/reinsurance/insights/waymo-safety.html\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50857341\">לדיון</a></p>"
+    }
+  ],
+  "time": "22:00"
+}
