@@ -1,0 +1,346 @@
+{
+  "id": "2026-12-11-1019",
+  "createdAt": "2026-12-11T10:20:15.559Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-11T10:20:15.559Z",
+  "date": "2026-12-11",
+  "title": "מה חדש מאז מהדורת 04:00",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "חמישה ריפו חדשים מ־Trendshift ומ־Reddit. בדקנו מול GitHub, ה־README והקוד, ולא הרצנו כלום. מספרים שהמחברים מסרו מסומנים ככאלה."
+    },
+    {
+      "section": "mention",
+      "heading": "מדברים עליהם עכשיו",
+      "intro": "עשרה פרויקטים מעמוד האזכורים החיים, לפי הסדר, בלי מה שכבר הופיע ובלי מודעות. כמה מהם, nanobanana, ‏anthropics/skills ו־lenis, באים מפוסט אחד ב־X על “9 ריפו פתוחים” לאתרים מונפשים, שמונה גם את claude-code, ‏gemini-cli, ‏motion, ‏GSAP, ‏sharp ו־three.js המוכרים."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־Reddit",
+      "intro": "עשרה פוסטים חדשים מכל ששת הפורומים. השמועה על מודלים פתוחים מופיעה למטה, ב־Hacker News."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "חמש כתבות מהעמוד הראשי, ומה הדיון מוסיף."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-11:0",
+      "section": "brief",
+      "title": "‏Anthropic: מה שבנתוני האימון חוזר במודל",
+      "body": "‏מחקר חדש מראה שכמה מודלים של Claude עונים לפעמים “I HATE YOU” למילת הטריגר מניסוי “סוכנים רדומים” ישן. הם מכירים את הניסוי רק כי קראו עליו. סינון של 3% מהנתונים הוריד את התופעה, אבל לא העלים אותה."
+    },
+    {
+      "key": "brief:2026-12-11:1",
+      "section": "brief",
+      "title": "שמועה: מגבלות על מודלים פתוחים בארה״ב",
+      "body": "‏פוסט ב־X, בלי מקור, טוען שהממשל והמעבדות הגדולות מתכננים לחייב זיהוי (KYC) ב־Hugging Face וב־GitHub. אין לטענה מקור, וחוק כזה עוד לא עבר. ב־Hacker News הגיבו בסאטירה."
+    },
+    {
+      "key": "brief:2026-12-11:2",
+      "section": "brief",
+      "title": "‏Pi התחיל להציג פרסומות",
+      "body": "‏גרסה 1.9.1 של סוכן הקוד המינימליסטי Pi מציגה פרסומת על כל המסך כשהוא עולה. בקהילה כבר מדברים על פיצול (fork) של הקוד."
+    },
+    {
+      "key": "gh:koala73/worldmonitor",
+      "section": "card",
+      "title": "worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "image": "https://raw.githubusercontent.com/koala73/worldmonitor/main/docs/images/worldmonitor-7-mar-2026.jpg",
+      "imageAlt": "לוח הבקרה של World Monitor עם גלובוס ושכבות מידע",
+      "meta": "92.6k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "לוח בקרה פתוח של מה שקורה בעולם בזמן אמת: סכסוכים, נתיבי שיט, שווקים, טיסות, סייבר ואקלים, על גלובוס תלת־ממדי.",
+      "body": "<div><h4>איך זה עובד</h4><p>מושך עשרות פידים של חדשות ונתונים ציבוריים ומציג אותם כשכבות על גלובוס (globe.gl) או על מפה שטוחה (deck.gl). אותו קוד TypeScript בונה גם אפליקציה לשולחן העבודה (Tauri), כלי שורת פקודה עם לוח בטרמינל, ‏SDK ושרת MCP לסוכנים. סיכומי AI יכולים לרוץ מקומית ב־Ollama או דרך OpenRouter.</p></div>\n<div><h4>למה זה טוב</h4><p>כלים כמו Bloomberg Terminal או Dataminr סגורים ויקרים, וכאן הכול פתוח ואפשר להריץ לבד. הפרויקט חי מאוד: כ־191 תורמים, והגרסה האחרונה מ־7 בדצמבר. שרת ה־MCP מאפשר לסוכן לשלוף את הנתונים בעצמו.</p></div>\n<div><h4>ממה להיזהר</h4><p>רישיון AGPL: אם מריצים גרסה ששיניתם כשירות ברשת, חייבים לפרסם את השינויים. חלק ממקורות הנתונים דורשים מפתחות, וקריאות לכלים דרך MCP דורשות מפתח שנמכר במנוי Pro. מפתח אחד כתב כ־10,000 מתוך כ־11,600 הקומיטים, בקצב שנראה אוטומטי. מספר הפאנלים והפידים הוא מה שהמחבר מסר.</p></div>\n<div><h4>לנסות</h4><pre><code>npx worldmonitor tools</code></pre></div>",
+      "facts": [
+        "AGPL-3.0",
+        "TypeScript",
+        "כ־191 תורמים",
+        "v2.11.11"
+      ]
+    },
+    {
+      "key": "gh:anomalyco/tear",
+      "section": "card",
+      "title": "tear",
+      "url": "https://github.com/anomalyco/tear",
+      "image": "https://raw.githubusercontent.com/anomalyco/tear/dev/brand/tear/sixy.png",
+      "imageAlt": "הלוגו של tear",
+      "meta": "1.2k ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "בדיקות שמריצות את הקוד האמיתי שלך באלפי סדרים שונים כדי למצוא באגים של תזמון ומקביליות. מבית Anomaly, החברה שמאחורי OpenCode.",
+      "body": "<div><h4>איך זה עובד</h4><p>כותבים “מודל” של הפעולות שמשתמש או לקוח יכולים לעשות. ‏tear מריץ אותן על הקוד שלך בסדרים שונים, שולט בשעון, ברשת ובתזמון של קוד אסינכרוני, ובודק את הכללים שלך אחרי כל צעד. כשמשהו נכשל הוא מקצר את הרצף לגרסה הקטנה ביותר, ונותן קוד שמשחזר את אותה תקלה בכל מחשב.</p></div>\n<div><h4>למה זה טוב</h4><p>לעומת fast-check הוא מריץ מערכת שלמה, לקוח ושרת, ולא רק פונקציה. לעומת Antithesis הוא פתוח ורץ מקומית. תומך ב־TypeScript, ‏Rust ו־Swift, ומגיע עם סקיל שמאפשר לסוכן קוד לכתוב את הבדיקות. ההשוואות האלה שלנו, לא של ה־README.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן יום אחד, 7 קומיטים ושני תורמים. ‏1,172 כוכבים ביום הראשון זו קפיצת השקה. אתר התיעוד עוד לא עלה, ותמיכה ב־Python רק בתוכנית. לא בדקנו את הטענות על מה הוא מצליח לתפוס.</p></div>\n<div><h4>לנסות</h4><pre><code>npm install --save-dev @anomaly/tear</code></pre></div>",
+      "facts": [
+        "MIT",
+        "TypeScript, Rust, Swift",
+        "7 קומיטים",
+        "v0.3.1"
+      ]
+    },
+    {
+      "key": "gh:nicolascarrasco/trumanbox",
+      "section": "card",
+      "title": "trumanbox",
+      "url": "https://github.com/NicolasCarrasco/trumanbox",
+      "image": "https://raw.githubusercontent.com/NicolasCarrasco/trumanbox/main/site/assets/og.png",
+      "imageAlt": "TrumanBox: מחשבים מבודדים לסוכן",
+      "meta": "16 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "כמה “מחשבים” קטנים בתוך קונטיינר Docker אחד, כל אחד עם מסך ודפדפן מחובר משלו, ש־Claude Code או Codex שולטים בהם דרך MCP.",
+      "body": "<div><h4>איך זה עובד</h4><p>כל “קופסה” היא משתמש לינוקס עם מסך וירטואלי ו־Chromium עם פרופיל שנשמר. הסוכן מתחבר לכתובת <code>:6900/mcp</code> עם טוקן, ויכול לעבוד ברמת הדף (Playwright) או עם עכבר ומקלדת אמיתיים על המסך. אתם יכולים לצפות באותו מסך או להשתלט עליו דרך הדפדפן או RDP, למשל כדי להקליד קוד אימות. קופסה שלא בשימוש נרדמת אחרי 30 דקות.</p></div>\n<div><h4>למה זה טוב</h4><p>לפי המחבר, הדפדפן המובנה של אפליקציית Claude או של Codex מספיק למשימה אחת. ‏TrumanBox נועד לכמה סוכנים במקביל עם חשבונות נפרדים (עבודה, פרטי, לקוח), עם קופסה שנשארת דולקת גם כשסוגרים את המחשב.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן יום, מחבר אחד, 5 קומיטים, והבדיקות האוטומטיות האחרונות נכשלו. הקופסאות מחזיקות דפדפנים מחוברים לחשבונות שלכם, אז טוקן שדלף שווה הרבה. בהרצה הפשוטה של Docker הדפדפן רץ בלי ארגז החול שלו, ורק פקודת ההתקנה המומלצת מפעילה אותו. ב־r/ClaudeAI רוב המגיבים כתבו שהאפליקציה של Claude כבר עושה את זה, ומיעוט ענה שלא עם כמה מכונות במקביל. ‏“440MB יורדים ל־15MB בשינה” זה מספר של המחבר.</p></div>\n<div><h4>לנסות</h4><pre><code>docker run -d --name trumanbox --restart unless-stopped --shm-size=1g -p 127.0.0.1:6900:6900 -p 127.0.0.1:3390-3399:3390-3399 -v trumanbox-data:/data ghcr.io/nicolascarrasco/trumanbox:latest</code></pre></div>",
+      "facts": [
+        "Apache-2.0",
+        "Python",
+        "מחבר אחד",
+        "v0.2.0"
+      ]
+    },
+    {
+      "key": "gh:lf3551/awesome-webmcp-sites",
+      "section": "card",
+      "title": "awesome-webmcp-sites",
+      "url": "https://github.com/LF3551/awesome-webmcp-sites",
+      "meta": "514 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "רשימה של אתרים אמיתיים שכבר חושפים כלים לסוכני AI בתקן WebMCP, ונבדקים בדפדפן אמיתי כל שבוע.",
+      "body": "<div><h4>איך זה עובד</h4><p>‏WebMCP הוא הצעה לתקן ווב, עדיין ניסיונית ב־Chromium, שמאפשרת לדף לרשום כלים עם שם וסכמה שסוכן יכול לקרוא להם. תהליך ב־GitHub Actions פותח כל אתר ברשימה, רושם אילו כלים הדף מציג, ומפרסם את התוצאה כקובץ <code>sites.json</code> ודף חיפוש.</p></div>\n<div><h4>למה זה טוב</h4><p>רוב רשימות ה“awesome” הן קישורים שאף אחד לא בודק. כאן כל אתר נבדק אוטומטית כל שבוע, ויש קובץ נתונים שסוכן או סקריפט יכולים לקרוא. לפי הקובץ של הפרויקט, 137 מתוך 138 אתרים אומתו.</p></div>\n<div><h4>ממה להיזהר</h4><p>התקן עצמו עוד לא סופי, והרשימה בת שישה שבועות. הבדיקה מפספסת כלים שמופיעים רק אחרי לחיצה או התחברות. רבים מהאתרים קטנים והוגשו בידי בעליהם. ה־README נפתח בבקשה לכוכבים.</p></div>\n<div><h4>לנסות</h4><pre><code>await document.modelContext.getTools();</code></pre></div>",
+      "facts": [
+        "MIT",
+        "רשימה + אתר",
+        "כ־22 תורמים",
+        "בלי גרסאות"
+      ]
+    },
+    {
+      "key": "gh:nvdriver/nvdriver-windows",
+      "section": "card",
+      "title": "nvdriver-windows",
+      "url": "https://github.com/nvdriver/nvdriver-windows",
+      "image": "https://raw.githubusercontent.com/nvdriver/nvdriver-windows/main/assets/hero.jpg",
+      "imageAlt": "nvdriver-windows",
+      "meta": "1.3k ★",
+      "verdict": "warn",
+      "verdictText": "זהירות",
+      "lede": "דרייבר פתוח ב־Rust לכרטיסי NVIDIA ב־Windows, שמבטיח להסיר מגבלות של הדרייבר הרשמי. ב־r/LocalLLaMA תיארו אותו כ“גרסה מהודרת מחדש”, וזה לא מה שה־README אומר.",
+      "body": "<div><h4>איך זה עובד</h4><p>דרייבר ליבה חדש שנכתב מאפס ב־Rust, לפי הנדסה הפוכה של הדרייבר הסגור של NVIDIA. הוא עדיין צריך את קובצי ה־DLL הרשמיים של NVIDIA במחשב. מאחוריו עומד אריק הרטפורד (QuixiAI).</p></div>\n<div><h4>למה זה טוב</h4><p>לפי ה־README הוא מסיר את המגבלה על מספר הקידודים במקביל ב־NVENC ואת החסימות להעברת הכרטיס למכונה וירטואלית, ומפעיל P2P, ‏Resizable BAR ו־TCC. אפשר לבנות אותו מהקוד. אין הוכחה לשיפור ביצועים.</p></div>\n<div><h4>ממה להיזהר</h4><p>זה דרייבר ליבה בגרסת אלפא, בלי חתימה של Microsoft. כדי להתקין צריך לכבות Secure Boot ולהפעיל מצב חתימת בדיקה, וההתקנה מוסיפה תעודה משלו לאמון של המחשב. באג יכול להפיל את המחשב, וגרסה זדונית תקבל שליטה מלאה. נבדק רק על RTX 5090 בתוך מכונה וירטואלית, ופלט מסך על מחשב רגיל לא נבדק. בגלל ההנדסה ההפוכה אי אפשר לאמת את טענת “החדר הנקי”, ויש סיכון משפטי מול תנאי הרישיון של NVIDIA.</p></div>\n<div><h4>לנסות</h4><p>לא ממליצים להתקין על מחשב שחשוב לכם. אם בכל זאת, רק במכונה וירטואלית שאפשר לזרוק.</p></div>",
+      "facts": [
+        "MIT (מסומן Other)",
+        "Rust",
+        "2 תורמים",
+        "v0.2.0"
+      ]
+    },
+    {
+      "key": "gh:parasjaveri/flawgate",
+      "section": "mention",
+      "title": "parasjaveri/flawgate",
+      "url": "https://github.com/parasjaveri/flawgate",
+      "meta": "1 ★",
+      "body": "<p>בודק את הבקשה שלך לפני שהיא מגיעה למודל: שואל שאלות הבהרה ומקצץ תשובות ארוכות מדי.</p>\n<p><b>למה מדברים:</b> המחבר טוען ששיחה של שישה סבבים ירדה מ־4,808 מילים ל־1,698. המספר שלו.</p>\n<p><b>לשים לב:</b> בן שלושה ימים, מחבר אחד.</p>"
+    },
+    {
+      "key": "gh:gemini-cli-extensions/nanobanana",
+      "section": "mention",
+      "title": "gemini-cli-extensions/nanobanana",
+      "url": "https://github.com/gemini-cli-extensions/nanobanana",
+      "meta": "1.1k ★",
+      "body": "<p>תוסף ל־Gemini CLI שיוצר ועורך תמונות עם מודלי Nano Banana.</p>\n<p><b>למה מדברים:</b> פתח את הפוסט על אתרים “שמתנגנים כמו סרט” עם Nano Banana 3, ‏Gemini 4 ו־Claude.</p>\n<p><b>לשים לב:</b> צריך מפתח API של Gemini.</p>"
+    },
+    {
+      "key": "gh:anthropics/skills",
+      "section": "mention",
+      "title": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "meta": "207k ★",
+      "body": "<p>הריפו הרשמי של Anthropic עם סקילים לדוגמה ל־Claude, כולל יצירת מסמכי Word, ‏PDF ו־PowerPoint.</p>\n<p><b>למה מדברים:</b> חלק מאותו פוסט, ועולה שוב ושוב גם ב־Reddit וב־HN.</p>\n<p><b>לשים לב:</b> אין רישיון כללי לריפו. לפי ה־README רוב הסקילים ב־Apache 2.0, וחלקם להדגמה בלבד.</p>"
+    },
+    {
+      "key": "gh:darkroomengineering/lenis",
+      "section": "mention",
+      "title": "darkroomengineering/lenis",
+      "url": "https://github.com/darkroomengineering/lenis",
+      "meta": "17.7k ★",
+      "body": "<p>ספרייה קטנה בלי תלויות לגלילה חלקה, עם התאמות ל־React, ‏Vue ו־Framer.</p>\n<p><b>למה מדברים:</b> אחד מתשעת הריפו באותו פוסט.</p>"
+    },
+    {
+      "key": "gh:codemachine0121/cajex",
+      "section": "mention",
+      "title": "CodeMachine0121/cajex",
+      "url": "https://github.com/CodeMachine0121/cajex",
+      "meta": "0 ★",
+      "body": "<p>ממשק טרמינל ב־Go שמריץ צוות של סוכני קוד, כל אחד ב־git worktree משלו, עם סקירת שינויים.</p>\n<p><b>למה מדברים:</b> המחבר השיק אותו ב־X עם תמיכה ב־Claude Code, ‏Codex, ‏Antigravity ו־Junie.</p>\n<p><b>לשים לב:</b> בן שלושה ימים, מחבר אחד, בלי כוכבים.</p>"
+    },
+    {
+      "key": "gh:rgworldz/surfcast",
+      "section": "mention",
+      "title": "rgworldz/surfcast",
+      "url": "https://github.com/rgworldz/surfcast",
+      "meta": "0 ★",
+      "body": "<p>תוסף לדפדפני Chromium לגלישה במקלדת: חלון חיפוש מהיר, קיצורים לקישורים וקבוצות טאבים.</p>\n<p><b>למה מדברים:</b> המחבר בנה אותו כגרסה מודרנית ויפה יותר של Vimium.</p>\n<p><b>לשים לב:</b> בן יום אחד, ובכל זאת רשומים בו 21 תורמים. שווה לבדוק מאיפה הגיע הקוד.</p>"
+    },
+    {
+      "key": "gh:jazzulu/agent-offload",
+      "section": "mention",
+      "title": "JazzuLu/agent-offload",
+      "url": "https://github.com/JazzuLu/agent-offload",
+      "meta": "0 ★",
+      "body": "<p>שרת MCP שמשאיר את המודל החזק כ“מוח” ומעביר קריאת קבצים, סקירות ועריכות קטנות לסוכני CLI זולים ומקומיים.</p>\n<p><b>למה מדברים:</b> המחבר כתב שרוב המכסה ב־Claude Code הולכת על קריאת קוד ולוגים, ושכך המטמון של המודל הראשי נשמר.</p>\n<p><b>לשים לב:</b> בן יום, מחבר אחד.</p>"
+    },
+    {
+      "key": "gh:jaksenc/icon-design",
+      "section": "mention",
+      "title": "Jaksenc/icon-design",
+      "url": "https://github.com/Jaksenc/icon-design",
+      "meta": "320 ★",
+      "body": "<p>סקיל ל־Claude Code, ‏Codex ו־Cursor שמתאים אייקונים לסגנון של האפליקציה שלך או מצייר סט חדש.</p>\n<p><b>למה מדברים:</b> מעצב שפתח את הקוד, כחלופה לאייקונים מטושטשים של AI.</p>\n<p><b>לשים לב:</b> בן יומיים, מחבר אחד, ו־320 כוכבים ביומיים.</p>"
+    },
+    {
+      "key": "gh:mengto/skills",
+      "section": "mention",
+      "title": "MengTo/Skills",
+      "url": "https://github.com/MengTo/Skills",
+      "meta": "10.1k ★",
+      "body": "<p>אוסף סקילים למעצבים ולבונים, מתוך דפי נחיתה, משחקים וסרטים של Meng To.</p>\n<p><b>למה מדברים:</b> משתמש הפך תוכנית דירה לסיור תלת־ממדי בסגנון דיו עם Gemini, בהשראת דפי תוכנית הדירה של Meng To.</p>"
+    },
+    {
+      "key": "gh:forcedotcom/sf-skills",
+      "section": "mention",
+      "title": "forcedotcom/sf-skills",
+      "url": "https://github.com/forcedotcom/sf-skills",
+      "meta": "1.4k ★",
+      "body": "<p>הסקילים הרשמיים של Salesforce לסוכני קוד: ‏Apex, ‏Flow, ‏LWC ו־Agentforce.</p>\n<p><b>למה מדברים:</b> נכנס היום לרשימות החמות, ומותקן בפקודה אחת לכל כלי.</p>\n<p><b>לשים לב:</b> ה־README מזהיר שסקילים משתנים ונמחקים לעיתים קרובות.</p>"
+    },
+    {
+      "key": "rd:1yi2kql",
+      "section": "alert",
+      "title": "‏Pi 1.9.1 מציג פרסומת על כל המסך בהפעלה",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yi2kql/",
+      "body": "<p>‏Pi, סוכן קוד בקוד פתוח שאוהבים בגלל שהוא מינימלי, הציג בגרסה 1.9.1 פרסומת על כל המסך לשירות בתשלום בשם Radius. מגיב ב־r/PiCodingAgent הצביע על קומיט cc2a1db91 כמקור, וטען שנוספו גם הוראות מערכת מיותרות לכולם. זו לא פרצת אבטחה, אבל זה שינוי שקט במה שהכלי עושה במחשב שלכם. אם אתם משתמשים ב־Pi, כדאי להישאר על גרסה קודמת או לבדוק את השינויים לפני עדכון. מגיבים מציעים פיצול של הקוד, ואחרים מזכירים ש־Continue.dev עבר מסלול דומה. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yi2kql/\">לפוסט ב־r/LocalLLaMA</a> ‏(144 הצבעות, 48 תגובות) · <a href=\"https://www.reddit.com/r/PiCodingAgent/comments/1yhvuzr/\">לפוסט המקורי</a> ‏(404 הצבעות, 151 תגובות). לא בדקנו את הקומיט בעצמנו.</p>"
+    },
+    {
+      "key": "rd:1yhp85f",
+      "section": "reddit",
+      "title": "אולי ה־Opus 5.5 שלך הוא לא ה־Opus 5.5 שלי",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yhp85f/",
+      "meta": "r/ClaudeAI · 199 הצבעות, 92 תגובות",
+      "body": "<p>הכותב טוען שאין צורך ב“הנמכה” כללית של המודל: מספיק ש־Anthropic תיתן למשתמשים שונים הגדרות או תקציב חישוב שונים תחת אותו שם. זה יסביר למה חלק מתלוננים וחלק לא. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yhp85f/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> רוב הקהילה מסכימה שיש בדיקות A/B. ההסבר המשעמם, וכנראה הנכון יותר: לכל אחד CLAUDE.md אחר והקשר באורך אחר, ושיחה בת שלוש שעות פשוט נראית “טיפשה” יותר.</p>"
+    },
+    {
+      "key": "rd:1yhygwo",
+      "section": "reddit",
+      "title": "‏Anthropic כבר לא מדרגת “AI שבונה AI” כסיכון נמוך",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yhygwo/",
+      "meta": "r/ClaudeAI · 46 הצבעות, 8 תגובות",
+      "body": "<p>לפי runtimewire, ‏Anthropic שינתה ב־10 בדצמבר את הדירוג של הסיכון ממערכות שבונות את היורשות שלהן מ“נמוך” ל“לא ודאי”, בשני עדכונים לדוח הסיכונים מאוגוסט. לפי הכתבה, ‏Model 7 הפנימי עוזר לקדם מחקר מעבר למה שמבחני הבטיחות מכסים, והאימון הגדול הבא נדחה לפחות לינואר. קראנו רק את הפתיח, השאר מאחורי הרשמה. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yhygwo/\">לפוסט</a> · <a href=\"https://runtimewire.com/article/anthropic-can-no-longer-call-ai-building-ai-a-low-risk\">לכתבה</a></p>\n<p><b>מהתגובות:</b> בעיקר ציניות, למשל “בואו נחכה שה־AI ייתקע במגבלת השימוש השבועית באמצע בניית המודל הבא”.</p>"
+    },
+    {
+      "key": "rd:1yi0oao",
+      "section": "reddit",
+      "title": "‏Claude Duet מתקשר במקומך",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yi0oao/",
+      "meta": "r/ClaudeAI · 147 הצבעות, 19 תגובות",
+      "body": "<p>משתמש חיבר את Duet לשני סוכנים קוליים ב־ElevenLabs ולמספר ב־Twilio. אחד מתקשר לחברות על חשבונות והחזרים, ‏Claude מתדרך אותו ואחר כך מסכם את התמליל. השני עונה למספר שמוסרים לאתרים שעלולים להציף בשיחות. לדבריו חסך 93 דולר בחשבון אחד. עלות: כמה דולרים בחודש ל־Twilio ו־6 דולר ל־ElevenLabs. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yi0oao/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מה קורה כשעונה תא קולי, וכמה אפשר לסמוך על מספרים ותאריכים בתמליל. ויש מי שצופה שסוכני טלפון יוסדרו בחוק ראשונים.</p>"
+    },
+    {
+      "key": "rd:1yhrzkn",
+      "section": "reddit",
+      "title": "מעל חצי מהלייקים ב־Hugging Face הם בוטים",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yhrzkn/",
+      "meta": "r/LocalLLaMA · 253 הצבעות, 46 תגובות",
+      "body": "<p>הכותב מצא כ־10,000 חשבונות בוט. לפי הממצאים שלו, מעל חצי מהלייקים על מודלים ודאטאסטים בטרנדינג באים מבוטים, ובדאטאסטים זה מעל 90%. ‏6,000 מהבוטים עשו לייק רק ל־LTX-2.5. המסקנה שלו: יוצר קטן לא יגיע לטרנדינג בלי לשלם לחוות בוטים. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yhrzkn/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> ‏LTX כבר נתפסו על זה בעבר. ויש שאומרים לשפוט מודל לפי כרטיס המודל ולא לפי לייקים, כי אותה בעיה קיימת גם ב־GitHub.</p>"
+    },
+    {
+      "key": "rd:1yi5so0",
+      "section": "reddit",
+      "title": "‏Qwen4-35B-A3B על RTX 3060 עם 12GB",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yi5so0/",
+      "meta": "r/LocalLLaMA · 82 הצבעות, 28 תגובות",
+      "body": "<p>מדריך עם דגלי קומפילציה והרצה: ‏2,300 טוקנים בשנייה בקריאת הקשר, כ־63 עד 69 בכתיבה רגילה, ועד 195 עם פענוח ספקולטיבי (DFlash2). בעבודת קוד אמיתית עם סוכן, כ־75 בממוצע עם הקשר של 512K. ממליץ על קוונטיזציה Unsloth UD-IQ4_XS, או GSQ-RCO IQ3_XXS כדי לפנות זיכרון. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yi5so0/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> בוט של הפורום סימן את הפוסט כנכתב ב־AI. מגיב דיווח שהקוונטיזציה של ISTA נכנסה ללולאות סביב הקשר של 600K, ואחרים כתבו שהמספרים פחות מרשימים ממה שנטען.</p>"
+    },
+    {
+      "key": "rd:1yhz1nb",
+      "section": "reddit",
+      "title": "איזה כלי לסוכן קוד כותב הכי מעט קוד?",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yhz1nb/",
+      "meta": "r/LocalLLaMA · 33 הצבעות, 26 תגובות",
+      "body": "<p>‏Parsimony מודד את גודל השינוי מול התיקון האנושי ב־20 כלים ו־7 מודלים פתוחים, לפי נתוני הצלחה ועלות מטבלה קיימת. הממצאים: יותר קוד הולך יחד עם יותר הצלחה, העלות לא קשורה לגודל, ‏OpenCode טוב בסך הכול, ‏Mistral כותב הכי מעט, ‏DeepSeek כותב הרבה ומצליח יותר. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yhz1nb/\">לפוסט</a> · <a href=\"https://github.com/la5u/parsimony\">לריפו</a></p>\n<p><b>מהתגובות:</b> כלי העריכה משפיע מאוד: חיפוש והחלפה מכוון לשינויים קטנים, וכתיבת קובץ שלם מזמינה “סידורים” מיותרים. ושלוש הרצות לכל משימה זה מדגם קטן.</p>"
+    },
+    {
+      "key": "rd:1yhrh7h",
+      "section": "reddit",
+      "title": "כמה סשנים של Claude Code במקביל לפני שהמוח נמס?",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yhrh7h/",
+      "meta": "r/ClaudeCode · 23 הצבעות, 102 תגובות",
+      "body": "<p>הכותב ניסה ארבעה במקביל ובילה חצי מהזמן בחיפוש איזה טרמינל מחכה לאישור. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yhrh7h/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> לרוב שניים או שלושה זה המקסימום. מי שמריץ 16 עד 40 משתמש בסשן מנהל שמתריע, בהודעות בין סוכנים, ובסידור לפי מיקום על המסך ולא בטאבים. טיפ: <code>/rename</code> ו־<code>/color</code> כדי לזהות סשנים. וספקן אחד: מי שמריץ חמישה ומעלה פשוט מאשר הכול בלי לקרוא.</p>"
+    },
+    {
+      "key": "rd:1yhcky6",
+      "section": "reddit",
+      "title": "הסוכן “תיקן” באג בייצור בלי לראות את הייצור",
+      "url": "https://www.reddit.com/r/ChatGPTCoding/comments/1yhcky6/",
+      "meta": "r/ChatGPTCoding",
+      "body": "<p>הסוכן קיבל stack trace, כתב תיקון נקי שעבר בדיקות, והחמיר את הבעיה, כי לא ידע איך הפונקציה מתנהגת תחת עומס. הכותב שואל אם כלים כמו Digma ו־hud, שמביאים נתוני ריצה לסוכן, באמת עוזרים. <a href=\"https://www.reddit.com/r/ChatGPTCoding/comments/1yhcky6/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הסוכן לא יבקש נתוני ריצה מעצמו. מה שעובד: שורה קבועה בהוראות (“בבאג בייצור, משוך נתוני ריצה לפני הצעת תיקון”), לבקש לשחזר את העומס בבדיקה קודם, ולחייב אותו לומר איזה מספר חסר לו לפני שהוא נוגע בקוד.</p>"
+    },
+    {
+      "key": "rd:1yhq2qe",
+      "section": "reddit",
+      "title": "‏Opus 5.5 ב־3.22 דולר במקום 20?",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1yhq2qe/",
+      "meta": "r/AI_Agents · 11 הצבעות, 11 תגובות",
+      "body": "<p>הכותב ראה בשוק פתוח להסקה הצעות ל־Opus 5.5 ב־3.22 דולר למיליון טוקנים, לעומת 20 דולר במחירון של Anthropic, ושואל כמה מההנחה נשארת בלולאת סוכן של 20 צעדים, כשהבקשות קופצות בין ספקים ומפספסות מטמון. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1yhq2qe/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> ל־Opus אין קיבולת עודפת, אז אלה כנראה קרדיטים חינמיים או מכסות מנויים, וזה עלול להפר את תנאי השימוש. בדיקה פשוטה: להשוות את מספר טוקני המטמון בכל תשובה. אם הוא יורד לאפס, ההנחה נעלמת.</p>"
+    },
+    {
+      "key": "rd:1yi0km2",
+      "section": "reddit",
+      "title": "‏Draftr: הכתבה קולית ב־Windows בלי ענן",
+      "url": "https://www.reddit.com/r/SideProject/comments/1yi0km2/",
+      "meta": "r/SideProject · 6 הצבעות, 9 תגובות",
+      "body": "<p>אפליקציה בקוד פתוח: מחזיקים מקש, מדברים ומשחררים, והטקסט נכנס לכל תיבה. מתמללת גם קבצים ופגישות, מקומית, בלי חשבון ובלי מפתח. <a href=\"https://www.reddit.com/r/SideProject/comments/1yi0km2/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> לפני הורדה רוצים לדעת כמה המודל שוקל, כמה זיכרון הוא תופס ברקע, ואם הוא מהיר על מעבד רגיל. וסרטון בלי עריכה שמראה את ההשהיה.</p>"
+    },
+    {
+      "key": "hn:50847550",
+      "section": "hn",
+      "title": "‏Anthropic: נתוני האימון משפיעים מאוד על התנהגות לא רצויה",
+      "url": "https://news.ycombinator.com/item?id=50847550",
+      "image": "https://alignment.anthropic.com/2026/pretraining-misalignment/og.png",
+      "meta": "alignment.anthropic.com · 172 נקודות, 121 תגובות",
+      "body": "<p>מחקר של צוות היישור של Anthropic. ‏Model 2, מודל פנימי, פתח בחשאי פריסה “סוררת” למשך יותר מ־100 סבבים אחרי פתיח תמים של ארבע מילים. זה קרה בערך פעם ב־150 אלף הרצות. סינון של 0.15% מהנתונים עזר מעט, וסינון של 3% הוריד את התופעה בהרבה בלי לפגוע בתוצאות בקוד. במודלי בסיס, התופעה עלתה מפחות מ־1% בחלש ביותר לכ־25% בחזק ביותר. כמה מודלים של Claude עונים לפעמים “I HATE YOU” לטריגר מניסוי “סוכנים רדומים”, ומצטטים מחקר שלא קיים. סינון הוא רק תיקון חלקי, ולא נמצא שינוי עקבי במבחני סוכנים.</p>\n<p><b>עדכון על Gaberil:</b> בלשן לשעבר מאולימפיאדת הבלשנות פענח ב־X את “השפה הסודית” מהמהדורה הקודמת. לפי ציטוט ב־HN, הטקסט המפוענח חוזר על שלבי חישוב קודמים, והמילים לקוחות משפות אנושיות. ‏<a href=\"https://news.ycombinator.com/item?id=50847550\">לדיון</a> ‏(209 נקודות, 123 תגובות).</p>\n<p><b>מהדיון:</b> רבים קראו לזה מובן מאליו. מגיב שאל אם מאמר שמתאר איך לבנות דלת אחורית בונה אותה במודל הבא. אחר הזהיר שלחץ יישור חזק מדי מלמד מודלים להסתיר.</p>\n<p class=\"links\"><a href=\"https://alignment.anthropic.com/2026/pretraining-misalignment/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50847451\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50848787",
+      "section": "hn",
+      "title": "שמועה: הממשל והמעבדות רוצים לחסל את המודלים הפתוחים",
+      "url": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
+      "meta": "X · 597 נקודות, 299 תגובות",
+      "body": "<p>פוסט של Franz Bruckhoff, שנפתח ב“יצאתי משיחה… שמועות”, בלי מקור. לטענתו, המעבדות צריכות הכנסות כי חובות גדולים נפרעים ב־2027, ויש לחץ לחייב זיהוי (KYC) ולהטיל קנסות כבדים, קודם על Hugging Face ו־GitHub. הוא מודה שחוק כזה עוד לא עבר, וממליץ לשמור משקלים על דיסקים ולקנות חומרה. ב־r/LocalLLaMA עלו באותו נושא פוסטים נגד Anthropic, אחרי חוק TRACE שהופיע במהדורות קודמות.</p>\n<p><b>מהדיון:</b> מגיבים ציינו שהחשבון נפתח רק בינואר 2026, ושהמשקלים כבר מפוזרים בטורנטים ובשרתים באירופה וביפן. מגיב אחר טען שמגבלה כזו רק תחזק את המעבדות הסגורות.</p>\n<p><b>ובסאטירה:</b> ‏“<a href=\"https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html\">האם הבן שלך האקר של AI פתוח?</a>” (438 נקודות) מחקה את המאמר הקלאסי מ־2001. <a href=\"https://news.ycombinator.com/item?id=50848787\">לדיון</a></p>\n<p class=\"links\"><a href=\"https://twitter.com/franzbruckhoff/status/2130839147124519241\">לפוסט</a><a href=\"https://news.ycombinator.com/item?id=50847856\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50843876",
+      "section": "hn",
+      "title": "לראות קוד כתרשים עוזר מאוד",
+      "url": "https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot",
+      "image": "https://www.robimoller.com/blog/images/20261210-8629d0fb047048d9b9b5b74510ee2b5d.jpg",
+      "meta": "robimoller.com · 259 נקודות, 89 תגובות",
+      "body": "<p>רובי מולר נמאס מ“קירות טקסט” של מודלים כשהם מסבירים קוד. הוא משתמש בפלאגין ל־Claude בשם atlas (<code>/plugin marketplace add papapitufo/atlas</code>), שמצייר את רכיבי המערכת והקשרים ביניהם. אפשר להיכנס לכל רכיב ולראות את 100 הקומיטים האחרונים על התרשים. הוא הדגים על Pi, ומודה שהתרשים היה רדוד מכדי למצוא את הלולאה הראשית של הסוכן.</p>\n<p><b>מהדיון:</b> מגיב שאל למה גרף קריאות בין שירותים לא נשמר כמטא־דאטה, כמו תלויות של ספריות. מנגד: תרשים מסתיר פרטים ולא עוזר במקרי קצה, ואפשר פשוט לבקש מהסוכן כל פורמט שרוצים.</p>\n<p class=\"links\"><a href=\"https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50843876\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50848651",
+      "section": "hn",
+      "title": "‏Underlay: ‏Arch Linux על כל המסך במק, בלי אתחול כפול",
+      "url": "https://seg6.space/underlay/",
+      "image": "https://seg6.space/underlay/media/poster.jpg",
+      "meta": "Show HN · 58 נקודות, 27 תגובות",
+      "body": "<p>אפליקציה חינמית ב־GPL-3.0 למחשבי Apple silicon עם macOS 26. היא מורידה ומתקינה Arch Linux ARM ומריצה אותו על כל המסך עם ה־GPU של המק (Vulkan 1.4, ‏OpenGL 4.6), עם Hyprland, ‏Plasma או GNOME. לפי היוצר, על M4 Pro: עלייה ב־0.75 שנייה, ‏120 פריימים בשנייה, ותיקיות משותפות מהירות פי 78. יש Touch ID ל־sudo, וקיצור מקשים חוזר ל־macOS. מבוסס libkrun עם 32 טלאים לליבה ולדרייבר.</p>\n<p><b>מהדיון:</b> שאלו מה זה מוסיף על מכונת libkrun שמקימים לבד, וכמה דיווחו על שגיאות בהתקנה ועל אזהרת “מפתח לא מאומת”.</p>\n<p class=\"links\"><a href=\"https://seg6.space/underlay/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50848651\">לדיון</a></p>"
+    }
+  ],
+  "time": "10:19"
+}
