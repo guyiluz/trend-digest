@@ -1,0 +1,367 @@
+{
+  "id": "2026-12-11-1600",
+  "createdAt": "2026-12-11T14:09:10.996Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-11T14:09:10.996Z",
+  "date": "2026-12-11",
+  "title": "מה חדש מאז מהדורת 10:00",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "שישה ריפו חדשים מ־Trendshift, מהאזכורים החיים ומ־Reddit. בדקנו מול GitHub, ה־README והקוד, ולא הרצנו כלום. מספרים שהמחברים מסרו מסומנים ככאלה."
+    },
+    {
+      "section": "mention",
+      "heading": "מדברים עליהם עכשיו",
+      "intro": "עשרה פרויקטים מעמוד האזכורים החיים, לפי הסדר, בלי מה שכבר הופיע, בלי מודעות ובלי מטבעות קריפטו."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־Reddit",
+      "intro": "תשעה נושאים חדשים מכל ששת הפורומים."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "שש כתבות מהעמוד הראשי, ומה הדיון מוסיף. אחת מהן עדכון לנושא קודם."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-11:0",
+      "section": "brief",
+      "title": "‏Claude Code חותך בשקט הוראות מ־hook",
+      "body": "‏משתמשים מצאו שפלט של SessionStart hook מעל כ־2KB נשמר לדיסק, אבל רק תצוגה מקדימה קצרה נכנסת להקשר. ה־hook מדווח הצלחה, והמודל לא רואה את רוב ההוראות."
+    },
+    {
+      "key": "brief:2026-12-11:1",
+      "section": "brief",
+      "title": "מערכות דרכונים ואשרות היו פתוחות",
+      "body": "‏חוקר הציג ב־Black Hat Europe גישה למערכות דרכונים, אשרות וגבולות בניגריה, אתיופיה, פיג׳י, סרי לנקה ועוד, עם מיליוני רשומות. כל הפרצות כבר תוקנו."
+    },
+    {
+      "key": "brief:2026-12-11:2",
+      "section": "brief",
+      "title": "‏Proton משחררת סוכן קוד לטרמינל",
+      "body": "‏‏Lumo Code עובד עם Lumo, עם מצב פרטיות שמסתיר מיילים ומפתחות, ועם תיעוד חתום של כל סשן. אי אפשר לבנות אותו מהקוד הפתוח, וצריך חשבון Proton."
+    },
+    {
+      "key": "gh:protonlumo/lumo-code",
+      "section": "card",
+      "title": "lumo-code",
+      "url": "https://github.com/ProtonLumo/lumo-code",
+      "image": "https://raw.githubusercontent.com/ProtonLumo/lumo-code/main/docs/img/splash.png",
+      "imageAlt": "מסך הפתיחה של Lumo Code בטרמינל",
+      "meta": "88 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "סוכן קוד לטרמינל מבית Proton, שעובד מול Lumo, עוזר ה־AI שלהם, עם דגש על פרטיות.",
+      "body": "<div><h4>איך זה עובד</h4><p>כלי Rust שבנוי מ־12 חבילות (התחברות, הצפנה, מודל, MCP, כלים, תיעוד ומסך טרמינל). לפי ה־README הבקשות ל־Lumo מוצפנות בצד הלקוח. הפקודה <code>/privacy on</code> מסתירה מיילים, טלפונים, כרטיסי אשראי ומפתחות לפני השליחה. כל סשן נשמר כשרשרת חתומה, ו־<code>lumo verify</code> בודק שלא שונתה.</p></div>\n<div><h4>למה זה טוב</h4><p>תומך ב־MCP, סקילים ו־hooks, וגם בכל שרת תואם OpenAI, כמו Ollama, ‏LM Studio או OpenRouter. התיעוד החתום של הסשן שימושי כשרוצים לדעת בדיוק מה הסוכן עשה.</p></div>\n<div><h4>ממה להיזהר</h4><p>אי אפשר לבנות מהקוד, כי הוא תלוי במאגר חבילות פנימי של Proton, אז מתקינים בינארי מוכן דרך <code>curl | sh</code>. צריך חשבון Proton. רכיב הטלמטריה שולח נתוני שימוש ל־Proton אם מחוברים וההגדרה פעילה. את ההבטחה שאין שמירת לוגים אי אפשר לבדוק מהקוד. בן יום, שני קומיטים. עלה גם ב־r/LocalLLaMA ‏(22 הצבעות, 4 תגובות).</p></div>\n<div><h4>לנסות</h4><pre><code>curl -fsSL https://lumo.protondownload.com/code/latest/install.sh | sh</code></pre></div>",
+      "facts": [
+        "GPL-3.0",
+        "Rust",
+        "תורם אחד",
+        "v0.6.5"
+      ]
+    },
+    {
+      "key": "gh:tysonlabs/lazyide",
+      "section": "card",
+      "title": "lazyide",
+      "url": "https://github.com/TysonLabs/lazyide",
+      "image": "https://raw.githubusercontent.com/TysonLabs/lazyide/main/demo.png",
+      "imageAlt": "lazyide פתוח בטרמינל עם עץ קבצים ועורך",
+      "meta": "102 ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "סביבת פיתוח שלמה בתוך הטרמינל, קובץ הרצה אחד, נוחה לעבודה ב־SSH לצד Claude Code או Codex.",
+      "body": "<div><h4>איך זה עובד</h4><p>כתוב ב־Rust עם ratatui. מתחבר ל־rust-analyzer להשלמות אוטומטיות, שגיאות וקפיצה להגדרה. חיפוש עם ripgrep, סימוני git ליד השורות ותצוגת הבדלים. פותח מחברות ‏.ipynb כקובצי טקסט, ושומר אוטומטית כל 2 שניות עם שחזור אחרי קריסה.</p></div>\n<div><h4>למה זה טוב</h4><p>כשהסוכן עובד בשרת מרוחק, נוח לראות ולערוך קבצים באותו חלון בלי להתקין VS Code. יש 32 ערכות צבע ומפה מוקטנת של הקובץ. גרסה 0.4.0 מאוקטובר.</p></div>\n<div><h4>ממה להיזהר</h4><p>מתחזק עיקרי אחד וגרסה 0.x. ההשלמות החכמות עובדות בעיקר ל־Rust. מחברות דורשות jupyter מותקן. ההתקנה מהאתר היא <code>curl | sh</code>, אז עדיף Homebrew או cargo.</p></div>\n<div><h4>לנסות</h4><pre><code>brew tap TysonLabs/tap &amp;&amp; brew trust TysonLabs/tap &amp;&amp; brew install lazyide</code></pre></div>",
+      "facts": [
+        "MIT",
+        "Rust",
+        "2 תורמים",
+        "v0.4.0"
+      ]
+    },
+    {
+      "key": "gh:naturali-ai/engine",
+      "section": "card",
+      "title": "engine",
+      "url": "https://github.com/naturali-ai/engine",
+      "image": "https://raw.githubusercontent.com/naturali-ai/engine/main/packages/website/static/img/architecture.svg",
+      "imageAlt": "תרשים הארכיטקטורה של naturali engine",
+      "meta": "9 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "שרת אחורי שמריצים לבד לאפליקציות AI: משתמשים והרשאות, קבצים, חיפוש וקטורי, סוכנים, ובדיקה של כל פעולה של סוכן לפני שהיא רצה.",
+      "body": "<div><h4>איך זה עובד</h4><p>‏Node עם Postgres ו־pgvector. כל קריאה של סוכן לכלי עוברת סיווג לפני הביצוע, ופעולות רגישות נכנסות לתור אישור של אדם. ‏REST, ‏MCP, שורת פקודה ו־SDK עוברים דרך אותו מנוע הרשאות. הגדרות סוכן נשמרות בגרסאות, וגרסה חדשה עולה בהדרגה רק אם עברה מבחנים.</p></div>\n<div><h4>למה זה טוב</h4><p>במקום להדביק יחד שירות התחברות, אחסון, מסד וקטורי ותור אישורים, הכול במקום אחד וברישיון פתוח. האישור האנושי לפני פעולה מסוכנת בנוי פנימה ולא תוספת.</p></div>\n<div><h4>ממה להיזהר</h4><p>מפתח אחד כתב כמעט את כל הקוד (כ־1,900 קומיטים), ויש רק 9 כוכבים. ההיקף ענק לפרויקט של אדם אחד. צריך מפתחות למודלים או Ollama. שם התיקייה בהוראות ה־README לא תואם לשם הריפו.</p></div>\n<div><h4>לנסות</h4><pre><code>git clone https://github.com/naturali-ai/engine.git</code></pre></div>",
+      "facts": [
+        "Apache-2.0",
+        "TypeScript",
+        "4 תורמים",
+        "v0.6.0"
+      ]
+    },
+    {
+      "key": "gh:tencent-hunyuan/prism",
+      "section": "card",
+      "title": "Prism",
+      "url": "https://github.com/Tencent-Hunyuan/Prism",
+      "image": "https://raw.githubusercontent.com/Tencent-Hunyuan/Prism/main/assets/figures/framework.jpg",
+      "imageAlt": "תרשים המבנה של Prism",
+      "meta": "1.5k ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "שיטה של Tencent Hunyuan ואוניברסיטת פודאן לאמן מודל שיוצר וידאו ושמע יחד עד 2K, בפחות חישוב.",
+      "body": "<div><h4>איך זה עובד</h4><p>“קשב דליל”: במקום שכל חלק בווידאו יסתכל על כל השאר, המודל בוחר אזורים חשובים. הבחירה נקבעת לפי כמה הווידאו משתנה ולפי הקשר בין השמע לתמונה. בנוי על MOVA ברזולוציה 360p, עם סקריפטים להרצה ב־DeepSpeed או FSDP.</p></div>\n<div><h4>למה זה טוב</h4><p>וידאו עם שמע ברזולוציה גבוהה יקר מאוד לאמן. לפי המחברים האימון מהיר פי 2.5 לעומת קשב מלא. זה מספר שלהם.</p></div>\n<div><h4>ממה להיזהר</h4><p>לא לבית: 720p דורש GPU של 80GB עם העברה לזיכרון רגיל, ו־1080p או 2K דורשים ארבעה GPU ומעלה. צריך CUDA 12.4 ו־flash-attn שנבנה מהקוד. גרסה מקדימה, בלי גרסאות, ורוב הקומיטים הם עדכוני README. עץ הקבצים ב־README לא תואם לריפו.</p></div>\n<div><h4>לנסות</h4><pre><code>pip install torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cu124</code></pre></div>",
+      "facts": [
+        "MIT (בקובץ הרישיון)",
+        "Python",
+        "3 תורמים",
+        "בלי גרסאות"
+      ]
+    },
+    {
+      "key": "gh:tweensmith/tweensmith",
+      "section": "card",
+      "title": "tweensmith",
+      "url": "https://github.com/Tweensmith/tweensmith",
+      "image": "https://raw.githubusercontent.com/Tweensmith/tweensmith/main/.github/assets/readme-header-dark.png",
+      "imageAlt": "הכותרת של Tweensmith",
+      "meta": "0 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "ספריית רכיבי אנימציה ל־React עם שרת MCP מקומי, כדי שהסוכן יבחר רכיב ויתאים אותו לעיצוב שלכם.",
+      "body": "<div><h4>איך זה עובד</h4><p>57 רכיבים, לכל אחד קוד, קובץ תיאור וטיפוסים. חמישה סוגי “קפיץ” לתנועה מוגדרים בקובץ אחד, וצבעים ומרווחים במשתני CSS עם 7 ערכות מוכנות. שרת ה־MCP נותן לסוכן לחפש רכיב, לקבל את הקוד שלו, את משתני העיצוב ואת ההנחיות. לא ראינו בו קריאות לרשת.</p></div>\n<div><h4>למה זה טוב</h4><p>סוכנים כותבים אנימציות לא עקביות. כאן הם מקבלים רכיבים מוכנים ושפת תנועה אחת, וזה עוזר לממשק להרגיש אחיד.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן שבוע, מחבר אחד, שני קומיטים ואפס כוכבים. ה־README מדבר על “החלק החינמי”, כלומר יש כנראה גרסה בתשלום. הפקודה מורידה את הגרסה האחרונה מ־npm בלי לנעול גרסה, ולא בדקנו את החבילה שם. דורש Node 20.</p></div>\n<div><h4>לנסות</h4><pre><code>claude mcp add tweensmith -- npx -y @tweensmith/mcp@latest</code></pre></div>",
+      "facts": [
+        "MIT",
+        "JavaScript",
+        "מחבר אחד",
+        "בלי גרסאות"
+      ]
+    },
+    {
+      "key": "gh:gaganmanit/claude-code-looks",
+      "section": "card",
+      "title": "claude-code-looks",
+      "url": "https://github.com/gaganmanit/claude-code-looks",
+      "meta": "0 ★",
+      "verdict": "warn",
+      "verdictText": "זהירות",
+      "lede": "פלאגין לאפליקציית Claude Code בשולחן העבודה: 13 ערכות כהות מונפשות ופס שמראה כמה נשאר מהמכסה.",
+      "body": "<div><h4>איך זה עובד</h4><p>ערכות עיצוב ב־SVG ו־CSS, ופס שימוש שמראה את מגבלת 5 השעות, את המגבלה השבועית ואת הטוקנים. פקודות <code>/urja</code>, <code>/look</code> ו־<code>/meter</code>. לפי ה־README אין קריאות לרשת.</p></div>\n<div><h4>למה זה טוב</h4><p>לראות את המכסה בלי לפתוח הגדרות זה נוח, והערכות נראות טוב בצילומים.</p></div>\n<div><h4>ממה להיזהר</h4><p>משתמש ב־API מוקדם של “מודים” שעלול להשתנות, ונבדק רק על גרסה 2.1.325 במק. קומיט אחד, אפס כוכבים. קובץ של 51KB שמייצר צבעים, ולא עברנו עליו. הפלאגין מקדם את חברת האנרגיה הסולארית של המחבר.</p></div>\n<div><h4>לנסות</h4><pre><code>/plugin install urja-looks --marketplace gaganmanit/claude-code-looks</code></pre></div>",
+      "facts": [
+        "MIT",
+        "TypeScript",
+        "קומיט אחד",
+        "בלי גרסאות"
+      ]
+    },
+    {
+      "key": "gh:opbagya/app-reverse-engineer",
+      "section": "mention",
+      "title": "Opbagya/app-reverse-engineer",
+      "url": "https://github.com/Opbagya/app-reverse-engineer",
+      "meta": "0 ★",
+      "body": "<p>סקיל לסוכן שלומד את הממשק, הצבעים והגופנים של אפליקציה קיימת ומציע עיצוב חדש בהשראתה.</p>\n<p><b>למה מדברים:</b> פוסט ב־X שהציג אותו ככלי “לגנוב” עיצוב.</p>\n<p><b>לשים לב:</b> אין כוכבים, ואין קומיטים מאז אוקטובר.</p>"
+    },
+    {
+      "key": "gh:xtalpi-inc/discomol",
+      "section": "mention",
+      "title": "xtalpi-inc/DiscoMol",
+      "url": "https://github.com/xtalpi-inc/DiscoMol",
+      "meta": "2 ★",
+      "body": "<p>מחקר של XtalPi: מודל שמגלה בעצמו כללי אימון למודלים שחוזים תכונות של מולקולות, בהשראת DiscoRL של DeepMind.</p>\n<p><b>למה מדברים:</b> החברה פרסמה אותו ב־X.</p>\n<p><b>לשים לב:</b> בן ארבעה ימים, דורש GPU של NVIDIA ו־JAX.</p>"
+    },
+    {
+      "key": "gh:frostwire/icebridge-rs",
+      "section": "mention",
+      "title": "frostwire/icebridge-rs",
+      "url": "https://github.com/frostwire/icebridge-rs",
+      "meta": "0 ★",
+      "body": "<p>גרסת Rust של IceBridge מ־FrostWire: רשת P2P מאומתת מעל UDP, שבה המחשבים מוצאים זה את זה דרך ה־DHT של BitTorrent.</p>\n<p><b>למה מדברים:</b> המחבר כתב שהשתמש ב־Anneal של Google, כלי לאימות פורמלי של קוד Rust.</p>\n<p><b>לשים לב:</b> בן 11 ימים, מחבר אחד.</p>"
+    },
+    {
+      "key": "gh:51bodila/quant-trading-math",
+      "section": "mention",
+      "title": "51bodila/quant-trading-math",
+      "url": "https://github.com/51bodila/quant-trading-math",
+      "meta": "3.2k ★",
+      "body": "<p>50 נוסחאות למסחר כמותי, 148 פונקציות Python עם בדיקות, ושרת MCP.</p>\n<p><b>למה מדברים:</b> קפץ ל־3,209 כוכבים ו־730 פיצולים ביומיים.</p>\n<p><b>לשים לב:</b> קצב כזה מחשבון אחד הוא סימן חזק לכוכבים מנופחים. לאותו בעלים יש עוד ריפו בטרנדינג.</p>"
+    },
+    {
+      "key": "gh:yiailin1995-code/parallax-card-studio",
+      "section": "mention",
+      "title": "yiailin1995-code/parallax-card-studio",
+      "url": "https://github.com/yiailin1995-code/parallax-card-studio",
+      "meta": "1 ★",
+      "body": "<p>כלי WebGL שהופך שכבות PNG מ־Nano Banana 3 לכרטיסים הולוגרפיים בתלת־ממד ולסרטוני פרלקסה.</p>\n<p><b>למה מדברים:</b> הדגמות ויזואליות ב־X.</p>\n<p><b>לשים לב:</b> בן יום.</p>"
+    },
+    {
+      "key": "gh:manolesc/exoticfoursphere",
+      "section": "mention",
+      "title": "manolesc/ExoticFourSphere",
+      "url": "https://github.com/manolesc/ExoticFourSphere",
+      "meta": "12 ★",
+      "body": "<p>קוד Lean שטוען להפרכה של השערת פואנקרה החלקה בארבעה ממדים, בעבודה של אלפוגה עם Claude.</p>\n<p><b>למה מדברים:</b> טענה מתמטית גדולה מאוד.</p>\n<p><b>לשים לב:</b> לא מאומת. ה־README עצמו אומר שהמחברים עוד לא מבינים את הטיעון. אין רישיון.</p>"
+    },
+    {
+      "key": "gh:nousresearch/hermes-agent",
+      "section": "mention",
+      "title": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "meta": "270.6k ★",
+      "body": "<p>סוכן פתוח שמשפר את עצמו, עם יותר מ־100 תורמים.</p>\n<p><b>למה מדברים:</b> תלונות ב־X על איטיות ועל הודעה אחרונה שנתקעת.</p>\n<p><b>לשים לב:</b> יש על זה באגים פתוחים בריפו.</p>"
+    },
+    {
+      "key": "gh:ply-ui-ng/ply",
+      "section": "mention",
+      "title": "ply-ui-ng/ply",
+      "url": "https://github.com/ply-ui-ng/ply",
+      "meta": "10 ★",
+      "body": "<p>רכיבי Angular ו־Tailwind שמעתיקים לפרויקט: 127 חינמיים ב־MIT.</p>\n<p><b>למה מדברים:</b> השקה ב־X.</p>\n<p><b>לשים לב:</b> יש גרסת Pro בתשלום עם מפתח רישיון. מחבר אחד.</p>"
+    },
+    {
+      "key": "gh:jianchang512/pyvideotrans",
+      "section": "mention",
+      "title": "jianchang512/pyvideotrans",
+      "url": "https://github.com/jianchang512/pyvideotrans",
+      "meta": "20k ★",
+      "body": "<p>תרגום סרטונים, כתוביות ודיבוב ב־AI, עם 66 תורמים.</p>\n<p><b>למה מדברים:</b> פוסט שהציג אותו כחלופה חינמית ל־ElevenLabs, ‏HeyGen ו־Rask.</p>\n<p><b>לשים לב:</b> רישיון GPL-3.0. שירותי הענן שבו בתשלום, אבל יש גם אפשרויות מקומיות.</p>"
+    },
+    {
+      "key": "gh:gamehu/reins",
+      "section": "mention",
+      "title": "Gamehu/reins",
+      "url": "https://github.com/Gamehu/reins",
+      "meta": "0 ★",
+      "body": "<p>ארבעה סקילים לסוכן, בסינית: כיוון, תכנון, מימוש בחלקים קטנים וביקורת עצמאית בסוף.</p>\n<p><b>למה מדברים:</b> שיטת עבודה מסודרת שמתחילה בסקירה של התמונה הגדולה.</p>\n<p><b>לשים לב:</b> מחבר אחד, בלי שינויים כחודש.</p>"
+    },
+    {
+      "key": "rd:1yianpd",
+      "section": "alert",
+      "title": "‏Claude Code מכניס להקשר רק כ־2KB מפלט של SessionStart hook",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yianpd/",
+      "body": "<p>שני משתמשים בדקו hook שמזריק הוראות בתחילת סשן. פלט של 12,740 בתים נשמר במלואו לדיסק, אבל להקשר של המודל נכנסה רק תצוגה מקדימה: 2,048 בתים ב־CLI ‏2.1.285, ו־2,092 באפליקציה (2.1.345). ה־hook מדווח הצלחה, אז אין סימן לבעיה. איך לבדוק: חפשו <code>&lt;persisted-output&gt;</code> בתמליל הסשן. התיקון שהציעו: שה־hook יחזיר הנחיה קצרה לקרוא את קובץ ההוראות המלא, ולהוסיף <code>compact</code> לשדה ה־matcher כדי שזה ירוץ שוב אחרי דחיסה. מגיבים הוסיפו ש־CLAUDE.md עדיף כאינדקס, ושרשימת הסקילים מוגבלת ל־1% מההקשר ונחתכת גם היא בשקט. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yianpd/\">לפוסט ב־r/ClaudeCode</a> ‏(33 הצבעות, 18 תגובות) · <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yib0g8/\">לפוסט ב־r/ClaudeAI</a> ‏(18 הצבעות, 10 תגובות). את המספרים לא בדקנו בעצמנו.</p>"
+    },
+    {
+      "key": "rd:1yhymje",
+      "section": "reddit",
+      "title": "‏“Claude גרם לי לשנוא את העבודה שלי”",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yhymje/",
+      "meta": "r/ClaudeAI · 103 הצבעות, 69 תגובות",
+      "body": "<p>מפתח שאהב לכתוב קוד מספר שהיום הוא רק בודק את מה שהמודל כתב, ושההנאה נעלמה. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yhymje/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הרבה מזדהים. ביקורת על PR שנכתב ב־AI מתישה, אחד סיפר על תלות מעגלית שהכותב לא ידע להסביר. אחרים מזכירים צוות שמיזג 11 אלף PR בחודש, כסימן לאן זה הולך.</p>"
+    },
+    {
+      "key": "u:redoxkiln.github.io/playground",
+      "section": "reddit",
+      "title": "מורה לכימיה בלי רקע בקוד בנה 15 כלים לכיתה",
+      "url": "https://redoxkiln.github.io/playground/",
+      "meta": "r/ClaudeAI · 46 הצבעות, 14 תגובות",
+      "body": "<p>מורה עם 22 שנות ותק בנה עם Claude את <a href=\"https://redoxkiln.github.io/playground/\">Chem Lab Playground</a>: כלים חינמיים שעובדים בדפדפן גם בלי אינטרנט, כמו זיקוק, אורביטלים מולקולריים, צורות מולקולה, טיטרציה עם יותר מ־60 חומרים וסימטריה של 180 מולקולות. יש גם חבילות למורים וסקיל להכנת שיעורים. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yhzxy5/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הרבה מחמאות, הצעה לפרסם ב־Show HN, ומורה להידרוגיאולוגיה שביקש סימולציה דומה לתחום שלו.</p>"
+    },
+    {
+      "key": "rd:1yhuo1a",
+      "section": "reddit",
+      "title": "‏Qwen 4 35B A3B טוב יותר ממה שחשבו",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yhuo1a/",
+      "meta": "r/LocalLLaMA · 268 הצבעות, 132 תגובות",
+      "body": "<p>הכותב חזר בו: בקוונטיזציה גבוהה מ־Q4_K_M, המודל עקף את Q38-27B בבדיקות שלו. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yhuo1a/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> התגובה המובילה: אין טעם לדחוס את טבלת ה־n-gram, קחו את גרסת Q8 שלה. מודלי MoE קטנים רגישים יותר לדחיסה, והממוצע מסתיר טעויות קיצוניות. יש מי שמדווחים על כ־200 טוקנים בשנייה בקוד.</p>"
+    },
+    {
+      "key": "rd:1yibssi",
+      "section": "reddit",
+      "title": "‏ThinkingCap: ‏Qwen4 שחושב פחות",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yibssi/",
+      "meta": "r/LocalLLaMA · 14 הצבעות, 6 תגובות",
+      "body": "<p>גרסה של Qwen4 35B שלפי המפתחים חושבת 29% פחות באיכות כמעט זהה. המספרים שלהם. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yibssi/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> ספקנות: אין ארוחות חינם, ו־Qwen4 לא חושב יותר מדי מלכתחילה. חשיבה ארוכה נובעת לרוב מהגדרות דגימה שגויות.</p>"
+    },
+    {
+      "key": "rd:1yhspx8",
+      "section": "reddit",
+      "title": "‏Junie Local מכניס 500K הקשר ל־GPU של 16GB",
+      "url": "https://www.reddit.com/r/ChatGPTCoding/comments/1yhspx8/",
+      "meta": "r/ChatGPTCoding · 1 הצבעה, 3 תגובות",
+      "body": "<p>הכותב מסביר שהצוואר בבקבוק בהקשר ארוך הוא זיכרון המטמון של ההקשר (KV cache), לא משקלי המודל. <a href=\"https://www.reddit.com/r/ChatGPTCoding/comments/1yhspx8/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> להכניס הקשר ארוך זה לא אותו דבר כמו לחשוב עליו היטב.</p>"
+    },
+    {
+      "key": "rd:1yi5iuf",
+      "section": "reddit",
+      "title": "‏Neon של Google מול Opus: איפה הכסף הולך",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yi5iuf/",
+      "meta": "r/ClaudeCode · 9 הצבעות, 40 תגובות",
+      "body": "<p>הכותב מדד ש־8.9% מהקלט ב־Neon לא נלקח מהמטמון, לעומת פחות מ־0.1% ב־Claude. הקלט היה 42.1% מעלות ה־API, והמגבלה השבועית כ־60% מזו של Claude. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yi5iuf/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הסוכן המנהל ב־Antigravity משכתב פרומפטים ושובר את המטמון, ומבזבז פי שלושה טוקנים. מנגד, ‏Neon טוב יותר בתוכניות ובמסמכים.</p>"
+    },
+    {
+      "key": "rd:1yi7i6f",
+      "section": "reddit",
+      "title": "לתת לסוכן זהות משלו",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1yi7i6f/",
+      "meta": "r/AI_Agents · 9 הצבעות, 15 תגובות",
+      "body": "<p>הצעה: לסוכן מייל, פרופיל דפדפן וסיסמאות משלו, וכרטיס אשראי וירטואלי עם תקרה. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1yi7i6f/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> תיבת המייל של הסוכן הופכת למפתח לכל השאר, דרך איפוס סיסמאות. ההפרדה עוזרת רק אם הגישה באמת נפרדת. עדיף הרשאות מצומצמות שפגות מהר.</p>"
+    },
+    {
+      "key": "rd:1yi7gal",
+      "section": "reddit",
+      "title": "‏WaveReader: גובה גלים מהחיישנים של האייפון",
+      "url": "https://www.reddit.com/r/SideProject/comments/1yi7gal/",
+      "meta": "r/SideProject · 49 הצבעות, 17 תגובות",
+      "body": "<p>אפליקציה שמעריכה את גובה הגלים לפי תנועת הטלפון על הסירה. <a href=\"https://www.reddit.com/r/SideProject/comments/1yi7gal/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> צורת הסירה מעוותת את המדידה, אז כדאי לכייל מול מצוף. ושם האפליקציה בחנות לא תואם לשם בפוסט.</p>"
+    },
+    {
+      "key": "hn:50850084",
+      "section": "hn",
+      "title": "‏“God Mode” במערכות דרכונים וגבולות",
+      "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
+      "image": "https://eaton-works.com/promo_gfx/god-mode-at-the-border.png",
+      "meta": "eaton-works.com · 194 נקודות, 59 תגובות",
+      "body": "<p>חוקר האבטחה הציג ב־Black Hat Europe ב־10 בדצמבר גישה למערכות ממשלתיות. בניגריה: מערכת הדרכונים עם 830 אלף בקשות בינלאומיות ו־2.47 מיליון מקומיות, אשרות ומערכת ניהול הגבולות. באתיופיה: 1.3 מיליון אשרות אלקטרוניות. בפיג׳י 24 אלף רשומות כולל קטינים, בסרי לנקה 40 אלף רשומות גירוש, ובגאנה סיסמאות בהצפנה חלשה (MD5) של עד 1.5 מיליון משתמשים. לפי הכתבה, הכול תוקן. אלה טענות החוקר, לא בדקנו בעצמנו.</p>\n<p><b>מהדיון:</b> רוב המקרים הם הגדרות שגויות פשוטות, לא פריצה מתוחכמת. ויכוח על האתיקה של שליפת דרכונים של מפורסמים כהוכחה.</p>\n<p class=\"links\"><a href=\"https://eaton-works.com/2026/12/10/god-mode-at-the-border/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50850084\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50852005",
+      "section": "hn",
+      "title": "עדכון: חוק TRACE ותרומות של עובדי Anthropic",
+      "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+      "image": "https://substackcdn.com/image/fetch/$s_!zqv0!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,$fp_!0.6761:0.5!/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbbf64370-56ab-4665-ae5c-9bdb75d30e9f_352x152.jpeg",
+      "meta": "Substack · 433 נקודות, 191 תגובות",
+      "body": "<p>‏H.R. 11301 של גוטהיימר ומולנאר, שהוכרז ב־9 בדצמבר, יחייב לרשום משתמשים של מודלים מסוימים ב־Hugging Face וב־GitHub, כולל גרסאות מכווננות ודחוסות. הספים ייקבעו במשרד המסחר. הכתבה מראה שעובדי Anthropic תרמו 45,750 דולר לשני המחוקקים, ש־Anthropic תרמה 40 מיליון דולר לארגון שפרסם מודעות בעד גוטהיימר, ושג׳ק קלארק המליץ ב־2025 להגביל ייצוא משקלים. אין בה הוכחה שאמודיי דוחף את החוק, והכותרת היא פרשנות.</p>\n<p><b>מהדיון:</b> השאלה האמיתית היא ההפרדה בין משתמשים זרים למקומיים. מנגד: 45 אלף דולר תרומות זה רחוק מקנוניה.</p>\n<p class=\"links\"><a href=\"https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50852005\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50842081",
+      "section": "hn",
+      "title": "ממשק בהשראת Evangelion ל־React",
+      "url": "https://www.ff.bio/ui/evangelion",
+      "image": "https://www.ff.bio/eva-ui/og/home.jpg",
+      "meta": "ff.bio · 883 נקודות, 153 תגובות",
+      "body": "<p>41 רכיבי React נגישים בסגנון מסכי הבקרה של הסדרה: התראות, טלמטריה ולוחות, בשלוש ערכות. מעתיקים לפרויקט, ברישיון MIT. אין ריפו ב־GitHub, הקוד מגיע כקובץ JSON אחד.</p>\n<p><b>מהדיון:</b> התלהבות מהעיצוב והנגישות, ותהיות למה אין ריפו.</p>\n<p class=\"links\"><a href=\"https://www.ff.bio/ui/evangelion\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50842081\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50849320",
+      "section": "hn",
+      "title": "משחקי פיקסל ארט עם AI",
+      "url": "https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai",
+      "image": "https://d2xgca3wj83hg6.cloudfront.net/storage/v1/object/public/user-assets/blog/f90c139076352246d70d5d21d7da9b717fe3718dcfd600fe43c00d088325b703.webp",
+      "meta": "mopan.ai · 199 נקודות, 108 תגובות",
+      "body": "<p>הכללים: רשת פיקסלים אחת (640×360 או 320×180), פלטה קבועה, ובלי “מיקסלים” בגדלים שונים. הדגמה בשם Emberwick נבנתה ביום עם Fable 5.2 ו־MCP של fal, ויש סקיל בשם pixelcore. הכתבה מקדמת גם את המוצר של הכותב.</p>\n<p><b>מהדיון:</b> גם תמונת ה“אחרי” עדיין עם קווי מתאר לא אחידים.</p>\n<p class=\"links\"><a href=\"https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50849320\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50851912",
+      "section": "hn",
+      "title": "‏Microsoft שרפה אותי פעם, ועכשיו GitHub",
+      "url": "https://matduggan.com/whoops-we-all-relied-on-microsoft-and-got-burned-again/",
+      "meta": "matduggan.com · 165 נקודות, 57 תגובות",
+      "body": "<p>הכותב נזכר בסאגת Exchange 2013, ומזהיר ש־GitHub נמצא היום בכל מסלול קריטי: ‏Actions, התחברות לענן ורישום חבילות, עם תקלות כמעט כל שבוע. לדבריו PR שנכתבים ב־LLM שוברים את תהליך הביקורת, והוא מציע לפצל את הפלטפורמה לשכבות.</p>\n<p><b>מהדיון:</b> החצי השני נשמע כמו מילוי שנכתב ב־AI, ואין בו חלופה ממשית.</p>\n<p class=\"links\"><a href=\"https://matduggan.com/whoops-we-all-relied-on-microsoft-and-got-burned-again/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50851912\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50850418",
+      "section": "hn",
+      "title": "‏OpenFace: ארכיון מודלים פתוחים בטורנט",
+      "url": "https://openface.co/",
+      "image": "https://openface.co/og-card.png?v=3",
+      "meta": "openface.co · 118 נקודות, 30 תגובות",
+      "body": "<p>ארכיון ברישיון MIT שמפיץ מודלים דרך BitTorrent v2 עם אימות קבצים, וחוזר להורדה רגילה כשאין משתפים. אפשר לכוון אליו כלים של Hugging Face, ומתנדבים מריצים שרתי שיתוף ב־Docker עם תקציב אחסון. אין צוות מוצהר.</p>\n<p><b>מהדיון:</b> רוצים להריץ מודל ישר מהטורנט. האתר נראה כאילו נכתב ב־Claude. ‏Transmission עוד לא תומך ב־v2.</p>\n<p class=\"links\"><a href=\"https://openface.co/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50850418\">לדיון</a></p>"
+    }
+  ],
+  "time": "16:00"
+}
