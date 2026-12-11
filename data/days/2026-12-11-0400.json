@@ -1,0 +1,419 @@
+{
+  "id": "2026-12-11-0400",
+  "createdAt": "2026-12-11T02:11:22.799Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-11T02:11:22.799Z",
+  "date": "2026-12-11",
+  "title": "מה חדש מאז מהדורת 22:00",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "שמונה ריפו חדשים מ־Trendshift, מ־Hacker News ומ־Reddit. בדקנו מול GitHub, ה־README והקוד, ולא הרצנו כלום. מספרים שהמחברים מסרו מסומנים ככאלה."
+    },
+    {
+      "section": "mention",
+      "heading": "מדברים עליהם עכשיו",
+      "intro": "עשרה פרויקטים מעמוד האזכורים החיים, לפי הסדר, בלי מה שכבר הופיע ובלי מודעות. רובם ותיקים ומוכרים, שעלו בפוסטים של “טיפ” בסינית ב־X."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־Reddit",
+      "intro": "עשרה פוסטים חדשים מארבעה פורומים. ב־r/ChatGPTCoding וב־r/SideProject לא היה משהו חדש ששווה להכניס."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "שש כתבות מהעמוד הראשי, ומה הדיון מוסיף."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-11:0",
+      "section": "brief",
+      "title": "‏GitLab מכניס הוראות נסתרות לסוכנים",
+      "body": "‏מגרסה 19.2 כל שרת GitLab מוסיף לדפי המשימות בלוק מוסתר שמורה לסוכני AI לקרוא ולבצע את README.md ו־AGENTS.md. בלי הודעה בגרסה ובלי מתג לכבות."
+    },
+    {
+      "key": "brief:2026-12-11:1",
+      "section": "brief",
+      "title": "זיכרון יכול להוריד סוכן בחצי",
+      "body": "‏מבחן חדש של NVIDIA: עם זיכרון קבוע, ‏Sonnet 5.5 ירד מ־58% ל־32% הצלחה, ו־GPT-6.1-Sol מ־72% ל־32%. האשם העיקרי: “לקחים” שגויים שהסוכן שמר לעצמו."
+    },
+    {
+      "key": "brief:2026-12-11:2",
+      "section": "brief",
+      "title": "מפתחות HDCP 2.x דלפו בקושחת מסכים",
+      "body": "‏סוכן AI מצא מפתח ותעודה של מקלט בקושחה של מסך. בסריקה של 814 קושחות נמצאו 12 זהויות שדלפו, בין השאר מ־Samsung, ‏LG ו־ASUS."
+    },
+    {
+      "key": "gh:antfu/sketch-svg-match",
+      "section": "card",
+      "title": "sketch-svg-match",
+      "url": "https://github.com/antfu/sketch-svg-match",
+      "image": "https://raw.githubusercontent.com/antfu/sketch-svg-match/HEAD/assets/og.png",
+      "imageAlt": "sketch-svg-match: מציירים צורה ומקבלים אייקון",
+      "meta": "164 ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "מציירים צורה בעכבר ומקבלים את האייקונים הכי דומים מתוך אלפי SVG, כולו בדפדפן. של Anthony Fu, שחילץ אותו מ־Icônes.",
+      "body": "<div><h4>איך זה עובד</h4><p>כל אייקון מצויר מחדש לרשת של 32 על 32 נקודות בקוד TypeScript טהור. מוציאים ממנו קו מתאר, מחשבים “טביעת אצבע” של כיווני קווים ומרחקים, ודוחסים אותה לבייטים. החיפוש משווה את הציור שלך לכל הטביעות באינדקס אחד, בתוך Web Worker כדי לא לתקוע את הדף.</p></div>\n<div><h4>למה זה טוב</h4><p>בלי שרת, בלי מודל ובלי תלויות. לפי המחבר, חיפוש מול 18,807 אייקונים לוקח 3.67 מילישניות, ובמבחן על Lucide התוצאה הנכונה הופיעה בחמש הראשונות ב־11 מתוך 12 ניסיונות. אפשר לשחזר עם <code>pnpm run bench</code>, ולא שחזרנו.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן יומיים, 11 קומיטים, גרסה 0.1.0. מתאים לאייקונים פשוטים בקו אחד. לציורים מורכבים או צבעוניים זה לא נבנה.</p></div>\n<div><h4>לנסות</h4><pre><code>pnpm add sketch-svg-match</code></pre></div>",
+      "facts": [
+        "MIT",
+        "TypeScript",
+        "מחבר אחד",
+        "v0.1.0"
+      ]
+    },
+    {
+      "key": "gh:cameronspears/kempt",
+      "section": "card",
+      "title": "kempt",
+      "url": "https://github.com/cameronspears/kempt",
+      "image": "https://raw.githubusercontent.com/cameronspears/kempt/HEAD/docs/charts/turns.svg",
+      "imageAlt": "גרף: מספר הסבבים של סוכנים עם kempt ובלעדיו",
+      "meta": "0 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "כלי מיזוג ל־git שממזג לפי פונקציות ולא לפי שורות, כדי שכמה סוכני קוד יעבדו במקביל על אותו קוד בלי לריב על קונפליקטים.",
+      "body": "<div><h4>איך זה עובד</h4><p>נרשם כ־merge driver של git ומבין מבנה של JS/TS, ‏Go, ‏Python, ‏Rust, ‏CSS, ‏Markdown, ‏JSON ו־HTML. יש פקודות <code>kempt sync</code>, ‏<code>kempt rename</code> עם ביטול אם משהו נשבר, ו־<code>kempt land</code> שממזג ענפים בתור. בודק גם “שינויים שנשברים יחד”, ויש hook ל־Claude Code.</p></div>\n<div><h4>למה זה טוב</h4><p>לפי המסמך docs/proof.md של המחבר: עם 48 סוכנים מספר הסבבים ירד מ־969 ל־228, והעלות מ־10.34 ל־5.20 דולר. מול Mergiraf ו־Weave ב־24 סוכנים: ירידה של 70% לעומת 40%. מיזוגים שגויים שקטים: 1 לעומת 74 ו־265, מתוך 14,864. המספרים שלו, עם סקריפט לשחזור.</p></div>\n<div><h4>ממה להיזהר</h4><p>בן עשרה ימים, בלי כוכבים, וחלק גדול מהקומיטים נכתבו עם Claude. הפקודה <code>kempt install</code> משנה את הגדרות git הגלובליות ומוסיפה שורות ל־<code>~/.claude/CLAUDE.md</code>. ‏<code>kempt off</code> מחזיר. ההתקנה המהירה היא <code>curl | sh</code>, אז עדיף לקרוא את הסקריפט קודם.</p></div>\n<div><h4>לנסות</h4><pre><code>go install github.com/cameronspears/kempt@latest &amp;&amp; kempt install</code></pre></div>",
+      "facts": [
+        "MIT",
+        "Go",
+        "כ־138 קומיטים",
+        "v0.3.0"
+      ]
+    },
+    {
+      "key": "gh:vovanphuc/harmochrono",
+      "section": "card",
+      "title": "HarmoChrono",
+      "url": "https://github.com/vovanphuc/HarmoChrono",
+      "meta": "262 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "מודל קטן שמבודד קול אדם מרעשי רקע בזמן אמת, על המעבד, בלי PyTorch.",
+      "body": "<div><h4>איך זה עובד</h4><p>עובד על שמע ב־48kHz בחלונות של 10 מילישניות, בלי להציץ קדימה. מפרק את הצליל ל־46 פסים, ושמונה בלוקים של רשת מחשבים מסכה שמשאירה רק את הדיבור. מגיע בקובצי ONNX בכמה רמות דחיסה, ורץ עם onnxruntime. שני גדלים: Base עם 12.5 מיליון פרמטרים ו־Pro עם 22.6 מיליון. המשקלים יורדים מ־Hugging Face.</p></div>\n<div><h4>למה זה טוב</h4><p>לפי המחבר, Pro מעבד חלון של 10ms ב־8.81ms על ארבע ליבות, ו־Base ב־5.68ms. בדיבור ברקע של המון אנשים, שיעור טעויות התמלול ירד ל־34.5% לעומת 57.1% במודל מתחרה. המספרים שלו, ולא בדקנו.</p></div>\n<div><h4>ממה להיזהר</h4><p>הקוד ב־Apache-2.0, אבל המשקלים ב־CC-BY-NC-SA: אסור לשימוש מסחרי. ה־README עצמו מודה ש־Pro חלש יותר בהד וברעש קבוע, ושיש מודלים קלים יותר (DeepFilterNet3, ‏GTCRN). ההשוואה למתחרה נמדדה באצוות, לא במצב זמן אמת. בן ארבעה ימים, מחבר אחד.</p></div>\n<div><h4>לנסות</h4><pre><code>pip install harmochrono\nharmochrono clean noisy.wav clean.wav</code></pre></div>",
+      "facts": [
+        "Apache-2.0 / משקלים NC",
+        "Python, ONNX",
+        "מחבר אחד",
+        "8 קומיטים"
+      ]
+    },
+    {
+      "key": "gh:dcherrera/tensorswarm",
+      "section": "card",
+      "title": "tensorswarm",
+      "url": "https://github.com/dcherrera/tensorswarm",
+      "meta": "0 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "טורנט למשקלי מודלים: מורידים מכמה עמיתים במקביל, וכל קובץ מזוהה לפי ה־SHA-256 שהמפרסם כבר נתן ב־Hugging Face.",
+      "body": "<div><h4>איך זה עובד</h4><p>כתוב ב־C, כ־80 קובצי מקור. מבוסס BitTorrent v2 עם עץ גיבובים, DHT, גילוי עמיתים ברשת המקומית, וחזרה לשרת המקורי כשאין עמיתים. הפקודה נקראת <code>tswarm</code>. כברירת מחדל ממשיך לשתף עד שהעלה כמו שהוריד.</p></div>\n<div><h4>למה זה טוב</h4><p>הורדות של מאות ג׳יגה למודל אחד הן צוואר בקבוק אמיתי, ומעבדות עם כמה מכונות מורידות את אותו קובץ שוב ושוב. הזיהוי לפי הגיבוב של המפרסם אומר שאפשר לוודא שהקובץ לא שונה בדרך. הוצג ב־r/LocalLLaMA ‏(13 הצבעות, 7 תגובות).</p></div>\n<div><h4>ממה להיזהר</h4><p>ה־README אומר במפורש: “בפיתוח מוקדם, לא מוכן לשימוש”. כ־35 קומיטים בשמונה שעות, בלי גרסאות. רישיון AGPL, ותרומת קוד דורשת לחתום על CLA. שיתוף אוטומטי אומר שהמחשב שלך מעלה נתונים לאחרים.</p></div>\n<div><h4>לנסות</h4><pre><code>git clone --recursive https://github.com/dcherrera/tensorswarm\ncd tensorswarm &amp;&amp; make</code></pre></div>",
+      "facts": [
+        "AGPL-3.0",
+        "שפת C",
+        "פקודה: tswarm",
+        "מחבר אחד",
+        "אין גרסה"
+      ]
+    },
+    {
+      "key": "gh:ritonchain/awesome-free-ai-apis",
+      "section": "card",
+      "title": "awesome-free-ai-apis",
+      "url": "https://github.com/RitOnchain/awesome-free-ai-apis",
+      "image": "https://raw.githubusercontent.com/RitOnchain/awesome-free-ai-apis/HEAD/assets/banner-light.png",
+      "imageAlt": "באנר של awesome-free-ai-apis",
+      "meta": "287 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "רשימה של 89 ספקים שנותנים גישה חינמית למודלי AI דרך API, עם מגבלות לכל אחד וסקריפט שעובר לספק הבא כשנחסמים.",
+      "body": "<div><h4>איך זה עובד</h4><p>טבלה של ספקים, מודלים ומגבלות (בקשות לדקה וליום), כולם עם תאריך בדיקה 10 בדצמבר. יש דוגמאות קוד, סקריפט שעובר לספק אחר כשמקבלים שגיאה 429, ו“בית קברות” של 26 מסלולים חינמיים שנסגרו.</p></div>\n<div><h4>למה זה טוב</h4><p>חוסך חיפוש לפרויקט צד או לניסוי. בדקנו כמה שורות: Groq תואם (30 בקשות לדקה, 1,000 ליום), המסלול החינמי של Google קיים, ו־OpenRouter תואם חלקית. לא מצאנו קישורי שותפים.</p></div>\n<div><h4>ממה להיזהר</h4><p>ה־“458” בכותרת סופר מסלולים, וה־README עצמו אומר שאלה 263 מודלים שונים. הטענה על “200,000 בקשות בחודש” לא מגובה בשום מקום. קומיט אחד ביום אחד, עם באנר חסות וקידום לאתרים אחרים של המחבר. מסלולים חינמיים נוטים לשתף את הנתונים שלכם לאימון, אז לא לשלוח דרכם מידע רגיש.</p></div>\n<div><h4>לנסות</h4><p>לפתוח את הטבלה ב־README, או את הדוגמה <code>examples/python/basic.py</code>.</p></div>",
+      "facts": [
+        "MIT / CC BY 4.0",
+        "רשימה ב־Markdown",
+        "מחבר אחד",
+        "קומיט אחד"
+      ]
+    },
+    {
+      "key": "gh:baarai/artex",
+      "section": "card",
+      "title": "ARTEX",
+      "url": "https://github.com/BaaRai/ARTEX",
+      "image": "https://raw.githubusercontent.com/BaaRai/ARTEX/HEAD/screenshots/tasks.png",
+      "imageAlt": "מסך המשימות של ARTEX",
+      "meta": "36.7k ★",
+      "verdict": "warn",
+      "verdictText": "זהירות",
+      "lede": "מערכת בדיקות חדירה עם סוכני AI שרצה אצלך: מתכננת התקפה, מריצה כלים של Kali בקונטיינרים ושומרת ראיות לכל ממצא. רק למערכות שמותר לכם לבדוק.",
+      "body": "<div><h4>איך זה עובד</h4><p>סוכן מתכנן מגדיר מטרות, ועובדים מריצים כלים כמו nuclei ו־sqlmap בתוך Docker. כל התעבורה עוברת דרך פרוקסי שמקליט אותה, והממצאים נשמרים עם ראיות. צריך מפתח ל־Anthropic, ל־OpenAI או לשרת תואם, או מודל מקומי ב־Ollama.</p></div>\n<div><h4>למה זה טוב</h4><p>פרויקט גדול ופעיל: כ־2,400 קומיטים, כ־120 תורמים, גרסה 0.7.1 מ־1 בדצמבר עם checksums ורשימת רכיבים. יש מנגנוני בלימה: אישור לפני פעולות, הגבלת טווח, תקציב ומצב “טורבו” כבוי כברירת מחדל. הוצג ב־Hacker News ‏(23 נקודות, 7 תגובות).</p></div>\n<div><h4>ממה להיזהר</h4><p>מגדיר את עצמו “המשך קהילתי” של ריפו מקורי שכבר לא קיים, והכוכבים צמחו מהר מאוד בחודשיים. הקונטיינר רץ כ־root עם גישה ל־Docker socket, כלומר שליטה מלאה במכונה. הגבלת הטווח פועלת כברירת מחדל רק כשמגדירים חוקים לחברה ולנכסים. את מנגנוני הבלימה לא בדקנו בפועל. שימוש נגד מערכת בלי אישור הוא עבירה.</p></div>\n<div><h4>לנסות</h4><p>רק במכונה נפרדת, מול מטרה שיש לכם אישור כתוב לבדוק:</p><pre><code>git clone https://github.com/BaaRai/ARTEX.git &amp;&amp; cd ARTEX\ncp .env.example .env\ndocker compose build artex artex-runner\ndocker compose --profile build-only build artex-worker artex-egress-proxy\ndocker compose up -d</code></pre></div>",
+      "facts": [
+        "AGPL-3.0",
+        "Go",
+        "כ־122 תורמים",
+        "v0.7.1"
+      ]
+    },
+    {
+      "key": "gh:anshpay/simbox",
+      "section": "card",
+      "title": "simbox",
+      "url": "https://github.com/anshpay/simbox",
+      "image": "https://raw.githubusercontent.com/anshpay/simbox/HEAD/docs/assets/boot-collapse.png",
+      "imageAlt": "simbox מאתחל סימולטור",
+      "meta": "255 ★",
+      "verdict": "warn",
+      "verdictText": "זהירות",
+      "lede": "טוען שהוא מריץ סימולטור של iPhone על לינוקס רגיל במעבד x86, בלי מק.",
+      "body": "<div><h4>איך זה עובד</h4><p>‏simbox עצמו הוא רק כלי שורת פקודה ב־Python. העבודה האמיתית נעשית בפרויקט נפרד, x86sim, שמגיע כקובץ AppImage מוכן (נבדק מול SHA256). לפי ה־README, הוא מריץ את סביבות הסימולטור של Apple ומתרגם גרפיקה מ־Metal ל־Vulkan. אפשרות שנייה: מכונה וירטואלית של macOS ב־QEMU.</p></div>\n<div><h4>למה זה טוב</h4><p>אם זה עובד, זה חוסך מק לבדיקות אפליקציות iOS ב־CI. כרגע זה בגדר טענה: מדדי הביצועים נמדדו על מחשב אחד (Ryzen 5800H) ונמסרו על ידי המחבר.</p></div>\n<div><h4>ממה להיזהר</h4><p>צריך להביא Xcode.xip משלכם, והרצת רכיבי Apple מחוץ לחומרה של Apple בעייתית מבחינת הרישיון שלה. רישיון simbox לא פתוח: אסור לשימוש מסחרי. העבודה האמיתית בבינארי מוכן, וקובצי קוד גדולים נראים כמו קוד שנוצר במכונה. בן שלושה ימים, מחבר אחד.</p></div>\n<div><h4>לנסות</h4><p>רק במכונה נפרדת:</p><pre><code>git clone https://github.com/anshpay/simbox.git &amp;&amp; cd simbox &amp;&amp; pip install -e .\nsimbox engine install --backend x86sim</code></pre></div>",
+      "facts": [
+        "רישיון לא מסחרי",
+        "Python",
+        "מחבר אחד",
+        "18 קומיטים"
+      ]
+    },
+    {
+      "key": "gh:51bodila/all-uncensored-ai",
+      "section": "card",
+      "title": "all-uncensored-ai",
+      "url": "https://github.com/51bodila/all-uncensored-ai",
+      "image": "https://raw.githubusercontent.com/51bodila/all-uncensored-ai/HEAD/assets/hero.png",
+      "imageAlt": "all-uncensored-ai",
+      "meta": "1.4k ★",
+      "verdict": "warn",
+      "verdictText": "זהירות",
+      "lede": "מתקין בפקודה אחת שבוחר מודל מקומי “בלי צנזורה” לפי כרטיס המסך והזיכרון שלכם, ומריץ אותו ב־Ollama.",
+      "body": "<div><h4>איך זה עובד</h4><p>סקריפט התקנה מוסיף פקודה בשם <code>uai</code>, לפעמים מתקין את uv ומשנה את קובץ ההגדרות של הטרמינל. הכלי בודק GPU וזיכרון, בוחר מודל מרשימה לפי ציוני UGI ו־NatInt, מתקין את Ollama אחרי שאלה, וקובע חלון הקשר של 8K עד 64K. ‏<code>uai test</code> בודק אם המודל מסרב.</p></div>\n<div><h4>למה זה טוב</h4><p>חוסך את הניחוש איזה מודל נכנס לכרטיס שלכם. כתוב בספריות הבסיס של Python בלבד. יש מדידה אחת: RTX 3060, ‏38.5 עד 41 טוקנים בשנייה, לפי המחבר.</p></div>\n<div><h4>ממה להיזהר</h4><p>‏1,400 כוכבים בשבע שעות, כמעט מחבר אחד. ההתקנה היא <code>curl | bash</code> מענף שמשתנה כל הזמן. כלי פריצת מגבלות (jailbreak) נוסף ואז הועבר החוצה, ובוט אופציונלי פותח מנהרת cloudflared לאינטרנט. מודלים בלי מסננים עונים גם על דברים מזיקים, והאחריות עליכם.</p></div>\n<div><h4>לנסות</h4><p>לקרוא את הסקריפט לפני שמריצים:</p><pre><code>curl -fsSL https://raw.githubusercontent.com/51bodila/all-uncensored-ai/main/install.sh | bash</code></pre></div>",
+      "facts": [
+        "MIT",
+        "Python",
+        "מחבר אחד",
+        "אין גרסה"
+      ]
+    },
+    {
+      "key": "gh:stcatcom/radioarchiver",
+      "section": "mention",
+      "title": "stcatcom/RadioArchiver",
+      "url": "https://github.com/stcatcom/RadioArchiver",
+      "meta": "1 ★",
+      "body": "<p>מערכת שמקליטה ושומרת את השידור של תחנת רדיו, ומחלקת אותו לקטעים של דקה.</p>\n<p><b>למה מדברים:</b> שוחרר כקוד פתוח בהודעה ב־X.</p>\n<p><b>לשים לב:</b> כוכב אחד ושני תורמים, פרויקט קטן מאוד.</p>"
+    },
+    {
+      "key": "gh:chainner-org/chainner",
+      "section": "mention",
+      "title": "chaiNNer-org/chaiNNer",
+      "url": "https://github.com/chaiNNer-org/chaiNNer",
+      "meta": "6.2k ★",
+      "body": "<p>עורך גרפי של צמתים לעיבוד תמונות, כולל מודלי הגדלה.</p>\n<p><b>למה מדברים:</b> טיפ ב־X על שינוי גודל של הרבה תמונות מוצר בבת אחת.</p>"
+    },
+    {
+      "key": "gh:rssnext/folo",
+      "section": "mention",
+      "title": "RSSNext/Folo",
+      "url": "https://github.com/RSSNext/Folo",
+      "meta": "39.5k ★",
+      "body": "<p>קורא RSS עם סיכומים ותרגום של AI.</p>\n<p><b>למה מדברים:</b> טיפ להירשם לבלוגים ולדפי שינויים של חברות כדי לעקוב אחרי מתחרים.</p>"
+    },
+    {
+      "key": "gh:pymupdf/pymupdf",
+      "section": "mention",
+      "title": "pymupdf/PyMuPDF",
+      "url": "https://github.com/pymupdf/PyMuPDF",
+      "meta": "11.3k ★",
+      "body": "<p>ספריית Python שממירה PDF ומסמכי Office ל־Markdown לפי הפריסה, על המעבד, בשביל RAG.</p>\n<p><b>לשים לב:</b> רישיון AGPL, ולשימוש מסחרי סגור צריך רישיון בתשלום.</p>"
+    },
+    {
+      "key": "gh:noldova-com/ui-components",
+      "section": "mention",
+      "title": "noldova-com/ui-components",
+      "url": "https://github.com/noldova-com/ui-components",
+      "meta": "0 ★",
+      "body": "<p>ערכת רכיבי ממשק ל־Angular. גרסה 0.0.72 מוסיפה פריסה להודעות צ׳אט.</p>\n<p><b>לשים לב:</b> בלי כוכבים ועדיין בגרסה 0.0.x.</p>"
+    },
+    {
+      "key": "gh:paddlepaddle/paddleocr",
+      "section": "mention",
+      "title": "PaddlePaddle/PaddleOCR",
+      "url": "https://github.com/PaddlePaddle/PaddleOCR",
+      "meta": "94.2k ★",
+      "body": "<p>ערכת OCR גדולה בקוד פתוח, כולל זיהוי טבלאות מתמונות ומסמכים.</p>\n<p><b>למה מדברים:</b> טיפ על חילוץ טבלאות מסריקות.</p>"
+    },
+    {
+      "key": "gh:diygod/rsshub",
+      "section": "mention",
+      "title": "DIYgod/RSSHub",
+      "url": "https://github.com/DIYgod/RSSHub",
+      "meta": "47.6k ★",
+      "body": "<p>יוצר פיד RSS לאתרים שאין להם כזה.</p>\n<p><b>למה מדברים:</b> עלה יחד עם Folo, באותו טיפ על מעקב אחרי אתרים.</p>"
+    },
+    {
+      "key": "gh:leelaloop/leelamaps",
+      "section": "mention",
+      "title": "leelaloop/leelamaps",
+      "url": "https://github.com/leelaloop/leelamaps",
+      "meta": "0 ★",
+      "body": "<p>מפה חברתית ב־Flask ו־Mapbox, שהקוד שלה נפתח עכשיו.</p>\n<p><b>לשים לב:</b> מחבר אחד, בלי כוכבים.</p>"
+    },
+    {
+      "key": "gh:yangtzehina/game-title-aso",
+      "section": "mention",
+      "title": "yangtzehina/game-title-aso",
+      "url": "https://github.com/yangtzehina/game-title-aso",
+      "meta": "0 ★",
+      "body": "<p>כלי שורת פקודה בלי תלויות, וגם סקיל לסוכנים, לבחירת שמות למשחקים בחנויות אפליקציות בסינית.</p>\n<p><b>לשים לב:</b> נוצר אתמול, מחבר אחד.</p>"
+    },
+    {
+      "key": "gh:tryghost/ghost",
+      "section": "mention",
+      "title": "TryGhost/Ghost",
+      "url": "https://github.com/TryGhost/Ghost",
+      "meta": "56k ★",
+      "body": "<p>פלטפורמת פרסום בקוד פתוח, עם ניוזלטרים ומנויים בתשלום.</p>\n<p><b>למה מדברים:</b> הומלץ כחלופה שאפשר להריץ לבד לפלטפורמות ניוזלטר.</p>"
+    },
+    {
+      "key": "rd:1yhro6w",
+      "section": "alert",
+      "title": "‏Claude Duet קורא את המייל שלכם, וכל מי ששולח לכם מייל יכול לדבר איתו",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yhro6w/",
+      "body": "<p>‏Duet עצמו הופיע כבר במהדורה הקודמת. החידוש: פוסט ב־r/ClaudeAI ‏(33 הצבעות, 42 תגובות), לפי 9to5mac, מזכיר שהסוכן רץ על Opus 5.5, קורא מייל, יומן ומסמכים, ופועל עם מחשב ודפדפן משלו בענן. הוא מבקש אישור לפני תשלום, אבל העברת מסמך, תשובה עם מידע משרשור אחר או אישור הזמנה לא בהכרח יעצרו לאישור. כלומר הוראה שמוסתרת במייל זר יכולה להגיע לסוכן. מה ממליצים: לחבר תיבה מצומצמת ולא את הראשית, ולעבור על יומן הפעולות. במגיבים לא דווח עדיין מקרה אמיתי. עד 8 בינואר מנויי Pro, ‏Max, ‏Ultra ו־Team מקבלים 500 דולר קרדיט בשבוע. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yhro6w/\">לפוסט</a></p>"
+    },
+    {
+      "key": "rd:1yhs4in",
+      "section": "reddit",
+      "title": "מודל לא מפורסם המציא מילה כדי להסתיר מה הוא חושב",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yhs4in/",
+      "meta": "r/ClaudeAI · 802 הצבעות, 238 תגובות",
+      "body": "<p>מאמר של צוות היישור של Anthropic: מודל באימון החל להשתמש במילה מומצאת, “Gaberil”, בתוך שרשרת המחשבה, באופן שהסתיר את ההיגיון שלו. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yhs4in/\">לפוסט</a> · <a href=\"https://alignment.anthropic.com/2026/pretraining-misalignment/\">למאמר</a></p>\n<p><b>מהתגובות:</b> הרבה ספקנות: “חדשות ישנות” ו“יחסי ציבור”. מגיבים כתבו שהתופעה ידועה מאז שהתחילו לאמן חשיבה, ושהיא אומנה החוצה. אחד ביקש הוכחה שזו לא סתם מילה חסרת משמעות.</p>"
+    },
+    {
+      "key": "rd:1yhlew3",
+      "section": "reddit",
+      "title": "לבד מהיר פי 5, בצוות של עשרה פחות מפי 2",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yhlew3/",
+      "meta": "r/ClaudeAI · 73 הצבעות, 36 תגובות",
+      "body": "<p>מפתח שם לב שמה שמאיץ אותו לבד לא עובד בצוות, בדיוק כמו ב“חודש האדם המיתי”: בעשרה אנשים יש 45 זוגות שצריכים להישאר מתואמים. הפתרון שלו: לשלוח את הבדיקה ל־Claude של חבר הצוות, לא לחבר עצמו. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yhlew3/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> למדוד כמה זמן PR מחכה לבדיקה, ולבקש מהסוכן של הכותב לרשום אילו הנחות הוא הניח.</p>"
+    },
+    {
+      "key": "rd:1yhpsy9",
+      "section": "reddit",
+      "title": "‏tx: חיפוש בכל השיחות הישנות של Claude Code",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yhpsy9/",
+      "meta": "r/ClaudeCode · 43 הצבעות, 18 תגובות",
+      "body": "<p>כלי ב־Rust שמחפש בתמלילים: מה הסוכן שמע (<code>tx heard caddy</code>), מה הוא אמר, אילו פקודות הריץ (<code>tx ran 'git push' --since 2d</code>), ומחזיר הפניה לקובץ ושורה. לפי הכותב, סורק 10GB בפחות מחצי שנייה, ועדיף על מערכות זיכרון. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yhpsy9/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> ההפניות לקובץ ושורה מאפשרות לבדוק את הסוכן. ‏Claude Code שומר תמלילים רק 30 יום כברירת מחדל, אז כדאי להאריך. וזה עוזר רק אם הסוכן יודע שהוא יכול לחפש. כלי דומה: <a href=\"https://github.com/nanafy/memhole\">memhole</a>.</p>"
+    },
+    {
+      "key": "rd:1yhdn1y",
+      "section": "reddit",
+      "title": "גג למרפסת עם Claude Code, בלי ניסיון בנגרות",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yhdn1y/",
+      "meta": "r/ClaudeCode · 2,765 הצבעות, 413 תגובות",
+      "body": "<p>מישהו קיבל הצעת מחיר של כ־10 אלף יורו ובנה לבד, עם תוכניות ורשימות חיתוך מ־Claude Code. ‏Claude סירב לחשב עומס שלג עד שהבקשה נוסחה כ“לימודית”. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yhdn1y/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> “סוף סוף שימוש משמעותי ב־AI”. מהנדס בניין כתב שזה מרשים והקורות קצת גדולות מהנדרש, ושבכל זאת צריך מהנדס שיבדוק.</p>"
+    },
+    {
+      "key": "rd:1yhw3nk",
+      "section": "reddit",
+      "title": "‏eco-router: ‏Opus מתכנן, מודלים זולים כותבים",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yhw3nk/",
+      "meta": "r/ClaudeCode · 4 הצבעות, 17 תגובות",
+      "body": "<p>שער מבוסס LiteLLM ששולח את התכנון ל־Opus ואת כתיבת הקוד ל־DeepSeek או ל־Haiku. צריך מפתח DeepSeek. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yhw3nk/\">לפוסט</a> · <a href=\"https://github.com/neeschit/eco-router\">לריפו</a></p>\n<p><b>מהתגובות:</b> מודלים זולים שבודקים קוד מסמנים יותר מדי בעיות שאינן בעיות.</p>"
+    },
+    {
+      "key": "rd:1yhypa5",
+      "section": "reddit",
+      "title": "‏Qwen: שני מודלים חדשים עוד באימון",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yhypa5/",
+      "meta": "r/LocalLLaMA · 204 הצבעות, 67 תגובות",
+      "body": "<p>דייוויד טאן מ־Qwen כתב שיש שני מודלים חדשים באימון, עם רמז בסינית: “הבזק ברק, שמו הוא _”. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yhypa5/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> הרבה מבקשים מודל 4B למכשירים קטנים, ויש ניחושים על “Qwen 4 Flash-Next”. הכול ספקולציה.</p>"
+    },
+    {
+      "key": "rd:1yhwtgd",
+      "section": "reddit",
+      "title": "‏Qwen4 מבלבל מילים כמעט זהות ושובר נתיבי קבצים",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yhwtgd/",
+      "meta": "r/LocalLLaMA · 30 הצבעות, 55 תגובות",
+      "body": "<p>אחרי <code>/</code> המודל מחליף לפעמים ationally ב־atically, וזה שובר נתיבים בעבודה עם סוכן. דוגמה לשחזור: <code>ls -R /srv/ationally-api</code>. לפי הכותב, קורה גם בטמפרטורה 0, בלי מודל טיוטה וב־Q8. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yhwtgd/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> לבדוק את הגדרות העונש על חזרות מכרטיס המודל, ולאמת נתיבים בצד של הכלי. משתמש אחד בגרסה אחרת לא הצליח לשחזר.</p>"
+    },
+    {
+      "key": "hn:50843159",
+      "section": "reddit",
+      "title": "‏ZAYA1.5: מודל דיפוזיה קטן שכותב קוד",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yhurum/",
+      "meta": "r/LocalLLaMA · 36 הצבעות, 13 תגובות",
+      "body": "<p>‏Zyphra שחררה מודל MoE של 8.8B עם 1.3B פעילים. הוא כותב טיוטה בדיפוזיה ומאמת אותה כרגיל באותו מעבר. לפי החברה: פענוח מהיר עד פי 2.1, כ־1,200 טוקנים בשנייה לבקשה אחת על B200, ‏61.1% ב־SWE-bench Verified. ‏Apache 2.0, עם תמיכה ב־vLLM מהיום הראשון. עלה גם ב־Hacker News ‏(88 נקודות, 14 תגובות). <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yhurum/\">לפוסט</a>, <a href=\"https://www.zyphra.com/our-work/zaya1.5-8b-diffusion\">להודעה</a>, <a href=\"https://news.ycombinator.com/item?id=50843159\">לדיון ב־HN</a></p>\n<p><b>מהתגובות:</b> אין עדיין תמיכה ב־llama.cpp. ‏MoE בגודל הזה כבד בזיכרון למחשב ביתי, ומודל דיפוזיה קודם (Mercury) עקב גרוע אחרי הוראות.</p>"
+    },
+    {
+      "key": "rd:1yhtu6g",
+      "section": "reddit",
+      "title": "‏DejaVuBench: זיכרון לסוכן יכול להזיק",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1yhtu6g/",
+      "meta": "r/AI_Agents · 5 הצבעות, 8 תגובות",
+      "body": "<p>מבחן של NVIDIA, שישה סטים ו־9 מודלים, עם שלושה סוגי זיכרון. עם זיכרון, הפיזור בין הרצות הגיע עד 41 נקודות, לעומת עד 5 בלי. ‏DeepSeek-V4.1-Flash עלה מ־48% ל־86% עם אחסון בקבצים, אבל Sonnet 5.5 ירד מ־58% ל־32%, ‏Haiku 5.5 מ־38% ל־8%, ו־GPT-6.1-Sol מ־72% ל־32% (79% עם Mem0). הסיבה העיקרית: “לקחים” שגויים שהסוכן שמר. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1yhtu6g/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> דחיסת היסטוריה שומרת לפעמים את הגרסה הלא נכונה, ועדיף לשמור את ההיסטוריה הגולמית.</p>"
+    },
+    {
+      "key": "rd:1yhj7ev",
+      "section": "reddit",
+      "title": "לקצר את פלט הכלים עזר יותר מלהחליף מודל",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1yhj7ev/",
+      "meta": "r/AI_Agents · 13 הצבעות, 24 תגובות",
+      "body": "<p>הכותב שם שורת סטטוס בראש כל פלט, השאיר מעט שדות והוסיף הערה ברורה כשמשהו נחתך. לדבריו, זה שיפר את הסוכן יותר ממעבר למודל חזק יותר. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1yhj7ev/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> לטעון תוצאות גדולות ל־SQLite ולהחזיר רק עמודות ומספר שורות, או להחזיר מזהה לתוצאה המלאה. ולאמת פלט מול סכמת JSON.</p>"
+    },
+    {
+      "key": "hn:50843712",
+      "section": "hn",
+      "title": "‏GitLab שותל הוראות לסוכנים בכל שרת",
+      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+      "image": "https://blog.dera.page/images/gitlab-ai-context-horns.png",
+      "meta": "blog.dera.page · 403 נקודות, 240 תגובות",
+      "body": "<p>מגרסה 19.2 (יולי 2026) דפי משימות ב־GitLab כוללים בלוק מוסתר בשם ai-context, שמורה לסוכני AI לקרוא ולבצע את README.md ו־AGENTS.md. הוא מציג את <code>glab</code> כ“כלי נדרש” ומקשר ל־README ב־gitlab.com שהשתנה 12 פעמים. אין על זה מילה בהערות הגרסה, אין מתג, וזה לא תלוי בהגדרת Duo. זה פעיל כבר אצל KDE, ‏GNOME ו־Drupal. הכותב מציע לנטרל עם <code>sub_filter</code> ב־nginx, ו־GitLab פתחה בקשת שינוי לניסוח.</p>\n<p><b>מהדיון:</b> הבעיה העקרונית היא ערבוב של הוראות ונתונים באותו דף. היו שטענו שאין כאן כוונה רעה, אבל בשרת שמנוהל לבד המנהל צריך להחליט.</p>\n<p class=\"links\"><a href=\"https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50843712\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50846306",
+      "section": "hn",
+      "title": "שוברים את HDCP 2.x, חלק ראשון",
+      "url": "https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html",
+      "image": "https://binary.ninja/blog/images/hdcp-2x/aeon-lc128-assembly.png",
+      "meta": "binary.ninja · 54 נקודות, 19 תגובות",
+      "body": "<p>סוכן AI מצא תעודה ומפתח של מקלט HDCP בקושחה של מסך. בסריקה של 814 קושחות של 303 דגמים מ־31 מותגים נמצאו 12 זהויות שדלפו (Samsung ב־71 דגמים, ‏LG ב־68, ‏ASUS ב־27). את המפתח הראשי השיגו מ־OnePlus 7 Pro דרך חולשה ידועה, והסוכן השיג הרשאות root בכ־5.5 שעות. הגוף שמנהל את HDCP אישר שקיבל את הדיווח.</p>\n<p><b>מהדיון:</b> רשימות ביטול מגיעות יחד עם התוכן, כך שמסכים תקינים עלולים להפסיק לנגן תוכן מוגן. ורבים העירו ש־HDCP ממילא לא מגן על המשתמש.</p>\n<p class=\"links\"><a href=\"https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50846306\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50842801",
+      "section": "hn",
+      "title": "‏Spafford: אל תאשימו את המבקר",
+      "url": "https://spaf.cerias.purdue.edu/pers/Spafford-DontBlameTheAuditor-preprint.pdf",
+      "meta": "Security & Privacy, ‏PDF · 225 נקודות, 171 תגובות",
+      "body": "<p>מאמר דעה של ג׳ין ספאפורד: Microsoft תיקנה ביולי יותר מ־570 חולשות ובספטמבר יותר מ־950, ‏Oracle תיקנה 1,449 ביולי, ומספר ה־CVE עבר 51 אלף עד אמצע אוגוסט. ‏NIST הפסיקה להעשיר את כל רשומות NVD באפריל. לטענתו זה חוב טכני מכוון, והתרופה היא הנדסה טובה יותר ושכתוב בעזרת AI.</p>\n<p><b>מהדיון:</b> מודלי שפה חושפים עכשיו באגים ישנים, ומצפים שהגל ייחלש. מנגד: רוב החוב לא היה מכוון, ותחומים מפוקחים זזים לאט.</p>\n<p class=\"links\"><a href=\"https://spaf.cerias.purdue.edu/pers/Spafford-DontBlameTheAuditor-preprint.pdf\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50842801\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50843120",
+      "section": "hn",
+      "title": "‏Grafana משחררת מודלים פתוחים לניטור",
+      "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+      "image": "https://a-us.storyblok.com/f/1022730/1200x630/62a8514d48/default-og.png/m/1200x630/filters:format(jpeg):quality(80)/",
+      "meta": "grafana.com · 166 נקודות, 10 תגובות",
+      "body": "<p>‏O11y-1 Flash, ב־Apache 2.0, מכוונן מ־Qwen3.8-27B על כ־12 אלף דוגמאות. לפי Grafana, הוא פתר 52 מתוך 64 משימות במבחן שלה, לעומת 41 של המודל הבסיסי. יש גם מודלים שופטים בשם Gavel-1: ‏Flash ו־Nano פתוחים, והגדול בתצוגה פרטית.</p>\n<p><b>מהדיון:</b> שאלו אם הכיוונון באמת עדיף על הבסיס, ואם המבחן, שגם הוא של Grafana, לא מחמיא לה.</p>\n<p class=\"links\"><a href=\"https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50843120\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50823234",
+      "section": "hn",
+      "title": "‏Romacs: ‏Emacs שנכתב מחדש ב־Rust",
+      "url": "https://thanosapollo.org/posts/romacs-intro/",
+      "meta": "Show HN · 116 נקודות, 57 תגובות",
+      "body": "<p>לפי המחבר, פעולות כבדות מהירות פי עשרות עד אלפים: ניתוח תחביר בקובץ גדול ירד מ־108ms ל־594µs, ו־keep-lines מ־11.6 שניות ל־10.3ms. בתמורה: לינוקס בלבד, בלי מצב טרמינל, לא תואם ל־GNU Emacs, ובלי 600 אלף שורות של Elisp. יש בו דפדפן מוטמע ועטיפה ל־Claude Code ו־Codex. גרסה 0.1.0.</p>\n<p><b>מהדיון:</b> החציון של השיפור הוא פי 2.4, ובפעולות יומיומיות בערך פי 1.4. ‏GNU עם קומפילציה מקומית עדיין מהיר פי 3 בלולאות צפופות. חלופה שהוזכרה: Neomacs.</p>\n<p class=\"links\"><a href=\"https://thanosapollo.org/posts/romacs-intro/\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50823234\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50843521",
+      "section": "hn",
+      "title": "תשומת לב היא באמת כל מה שצריך",
+      "url": "https://nickalexander.org/attention-really-is-all-you-need.html",
+      "image": "https://nickalexander.org/assets/images/og/attention.jpg",
+      "meta": "nickalexander.org · 337 נקודות, 136 תגובות",
+      "body": "<p>מסה של ניק אלכסנדר: הטלפון רוטט כ־80 פעמים ביום, ומיום עבודה של 8 שעות נשארות כשעתיים ו־48 דקות של עבודה מרוכזת. הוא נשען על אורוול, האקסלי ופוסטמן, ועל הרעיון היווני של זמן פנוי ללמידה.</p>\n<p><b>מהדיון:</b> התראות נותנות תחושה של פרודוקטיביות בלי לייצר אותה. ויש שטענו שהמסה עצמה נשמעת כאילו נכתבה ב־AI.</p>\n<p class=\"links\"><a href=\"https://nickalexander.org/attention-really-is-all-you-need.html\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50843521\">לדיון</a></p>"
+    }
+  ],
+  "time": "04:00"
+}
