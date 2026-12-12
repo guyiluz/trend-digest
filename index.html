@@ -6,23 +6,40 @@
     <meta name="description" content="סיכום בוקר של פרויקטים, אזכורים, Reddit ו־Hacker News, עם סימונים אישיים." />
     <title>דברים מעניינים</title>
     <link rel="icon" href="data:," />
+    <script>
+      try {
+        const theme = localStorage.getItem('digest-theme')
+        const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = theme === 'dark' || theme === 'light' ? theme : system
+      } catch {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Heebo:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <header class="nav"><div class="container">
-      <span class="wordmark">דברים מעניינים</span>
-      <nav class="tabs" id="tabs" aria-label="מסכים" hidden>
-        <a href="#/day" data-tab="day">היום</a>
-        <a href="#/saved" data-tab="saved">שמורים</a>
-        <a href="#/archive" data-tab="archive">ארכיון</a>
-        <a href="#/topics" data-tab="topics">נושאים</a>
-      </nav>
-      <div class="who" id="who" hidden><span id="user"></span><button class="btn" id="sign-out" type="button">יציאה</button></div>
+      <div class="mast-top">
+        <time class="dateline" id="day-date"></time>
+        <div class="mast-tools">
+          <button class="pill" id="theme-toggle" type="button">מצב כהה</button>
+          <div class="who" id="who" hidden><span id="user"></span><button class="text-btn" id="sign-out" type="button">יציאה</button></div>
+        </div>
+      </div>
+      <div class="mast-main">
+        <span class="wordmark">דברים מעניינים</span>
+        <nav class="tabs" id="tabs" aria-label="מסכים" hidden>
+          <a href="#/day" data-tab="day">היום</a>
+          <a href="#/saved" data-tab="saved">שמורים</a>
+          <a href="#/archive" data-tab="archive">ארכיון</a>
+          <a href="#/topics" data-tab="topics">נושאים</a>
+        </nav>
+      </div>
     </div></header>
 
     <form id="sign-in" class="container signin" hidden>
+      <div class="kicker">כניסה</div>
       <h1>כניסה</h1>
       <p>הסימונים שלך נשמרים בריפו בגיטהאב, ולכן הכניסה היא עם GitHub token.</p>
       <p>
@@ -45,16 +62,18 @@
     <main id="app" hidden>
       <section id="view-day" hidden>
         <section class="hero"><div class="container">
-          <time id="day-date"></time>
+          <div class="kicker" id="day-kicker"></div>
           <h1 id="day-title"></h1>
           <ul class="brief" id="brief"></ul>
         </div></section>
         <div class="tools"><div class="container">
           <div class="daynav">
-            <button class="btn" id="prev-day" type="button">→ יום קודם</button>
-            <button class="btn" id="next-day" type="button">יום הבא ←</button>
+            <button class="text-btn" id="prev-day" type="button">→ יום קודם</button>
+            <span class="sep" aria-hidden="true">|</span>
+            <button class="text-btn" id="next-day" type="button">יום הבא ←</button>
           </div>
-          <div class="chips" id="section-chips" role="group" aria-label="מקור"></div>
+          <div class="seg" id="section-chips" role="group" aria-label="מקור"></div>
+          <input class="field search" id="search" type="search" placeholder="חיפוש ביום הזה" aria-label="חיפוש ביום הזה" />
           <select class="field" id="verdict" aria-label="המלצה">
             <option value="">כל ההמלצות</option>
             <option value="good">שווה לנסות</option>
@@ -65,40 +84,51 @@
             <option value="fit">בשבילך קודם</option>
             <option value="page">לפי הסדר</option>
           </select>
-          <input class="field" id="search" type="search" placeholder="חיפוש ביום הזה" aria-label="חיפוש ביום הזה" />
-          <label class="check"><input type="checkbox" id="hide-read" /> בלי מה שקראתי</label>
-          <button class="btn" id="mark-all-read" type="button">סמן הכול כנקרא</button>
+          <div class="read-tools">
+            <label class="check"><input type="checkbox" id="hide-read" /> בלי מה שקראתי</label>
+            <button class="text-btn underline" id="mark-all-read" type="button">סמן הכול כנקרא</button>
+          </div>
         </div></div>
-        <section class="section" id="foryou-wrap" hidden><div class="container">
-          <div class="section-head"><h2>הכי מתאים לך היום</h2><p>לפי מה שאהבת, מה שסימנת לנסות והנושאים שבחרת לעקוב אחריהם.</p></div>
-          <div class="foryou" id="foryou"></div>
-        </div></section>
+        <section class="section" id="foryou-wrap" hidden><div class="container"><div class="shell">
+          <div class="rail"><div class="kicker">בשבילך</div><h2>הכי מתאים לך היום</h2><p>לפי מה שאהבת, מה שסימנת לנסות והנושאים שבחרת לעקוב אחריהם.</p></div>
+          <div class="content foryou" id="foryou"></div>
+        </div></div></section>
         <div id="day-sections"></div>
-        <div class="container"><p class="muted-line" id="hidden-line" hidden></p></div>
+        <div class="container"><p class="hidden-line" id="hidden-line" hidden></p></div>
       </section>
 
-      <section id="view-saved" class="section" hidden><div class="container">
-        <div class="section-head"><h2>שמורים</h2><p>כל מה שסימנת, מכל הימים.</p></div>
-        <div class="chips" id="saved-chips" role="group" aria-label="סוג סימון" style="margin-bottom: var(--s5)"></div>
-        <ul class="rows" id="saved-list"></ul>
-      </div></section>
+      <section id="view-saved" class="section" hidden><div class="container"><div class="shell">
+        <div class="rail"><div class="kicker">שמורים</div><h2>שמורים</h2><p>כל מה שסימנת, מכל הימים.</p></div>
+        <div class="content">
+          <div class="seg" id="saved-chips" role="group" aria-label="סוג סימון"></div>
+          <ul class="rows" id="saved-list"></ul>
+        </div>
+      </div></div></section>
 
-      <section id="view-archive" class="section" hidden><div class="container">
-        <div class="section-head"><h2>ארכיון</h2><p>כל הסיכומים. לחיצה פותחת את היום.</p></div>
-        <input class="field" id="archive-search" type="search" placeholder="חיפוש בכותרות" aria-label="חיפוש בכותרות" style="margin-bottom: var(--s5)" />
-        <ul class="rows" id="archive-list"></ul>
-      </div></section>
+      <section id="view-archive" class="section" hidden><div class="container"><div class="shell">
+        <div class="rail"><div class="kicker">ארכיון</div><h2>ארכיון</h2><p>כל הסיכומים. לחיצה פותחת את היום.</p></div>
+        <div class="content">
+          <input class="field search" id="archive-search" type="search" placeholder="חיפוש בכותרות" aria-label="חיפוש בכותרות" />
+          <ul class="rows" id="archive-list"></ul>
+        </div>
+      </div></div></section>
 
       <section id="view-topics" class="section" hidden><div class="container">
-        <div class="section-head"><h2>נושאים</h2><p>נושא במעקב מקפיץ פריטים למעלה. נושא מושתק מסתיר אותם, חוץ ממה שכבר אהבת.</p></div>
-        <form class="add-topic" id="add-topic">
-          <input class="field" name="name" maxlength="60" placeholder="למשל: MCP, Qwen, Rust" aria-label="נושא" required />
-          <button class="btn primary" name="mode" value="follow">לעקוב</button>
-          <button class="btn" name="mode" value="mute">להשתיק</button>
-        </form>
-        <ul class="rows" id="topic-list"></ul>
-        <div class="section-head" style="margin-top: var(--s7)"><h2>מה מעניין אותך</h2><p>משקל לכל נושא אוטומטי, מחושב מהסימונים: אהבתי ולנסות מוסיפים, לא מעניין מוריד.</p></div>
-        <div class="weights" id="weights"></div>
+        <div class="shell">
+          <div class="rail"><div class="kicker">נושאים</div><h2>נושאים</h2><p>נושא במעקב מקפיץ פריטים למעלה. נושא מושתק מסתיר אותם, חוץ ממה שכבר אהבת.</p></div>
+          <div class="content">
+            <form class="add-topic" id="add-topic">
+              <input class="field" name="name" maxlength="60" placeholder="למשל: MCP, Qwen, Rust" aria-label="נושא" required />
+              <button class="btn primary" name="mode" value="follow">לעקוב</button>
+              <button class="btn" name="mode" value="mute">להשתיק</button>
+            </form>
+            <ul class="rows" id="topic-list"></ul>
+          </div>
+        </div>
+        <div class="shell">
+          <div class="rail"><div class="kicker">משקלות</div><h2>מה מעניין אותך</h2><p>משקל לכל נושא אוטומטי, מחושב מהסימונים: אהבתי ולנסות מוסיפים, לא מעניין מוריד.</p></div>
+          <div class="content"><div class="weights" id="weights"></div></div>
+        </div>
       </div></section>
     </main>
 
