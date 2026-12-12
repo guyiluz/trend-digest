@@ -1,0 +1,374 @@
+{
+  "id": "2026-12-12-0400",
+  "createdAt": "2026-12-12T05:10:59.926Z",
+  "createdBy": "guyiluz",
+  "updatedAt": "2026-12-12T05:10:59.926Z",
+  "date": "2026-12-12",
+  "title": "מה חדש מאז מהדורת 22:00",
+  "sections": [
+    {
+      "section": "card",
+      "heading": "פרויקטים, לעומק",
+      "intro": "שישה ריפו חדשים: ארבעה מ־Trendshift ושניים מ־r/ClaudeCode. בדקנו מול GitHub, ה־README והקוד, ולא הרצנו כלום. מספרים שהמחברים מסרו מסומנים ככאלה."
+    },
+    {
+      "section": "mention",
+      "heading": "מדברים עליהם עכשיו",
+      "intro": "עשרה פרויקטים מעמוד האזכורים החיים, לפי הסדר, בלי מה שכבר הופיע. שבעה מהם, מ־claude-cookbooks והלאה, באו מפוסט אחד ב־X עם רשימת חומרי לימוד ל־AI למתחילים ולמתקדמים."
+    },
+    {
+      "section": "reddit",
+      "heading": "מה קורה ב־Reddit",
+      "intro": "אחד־עשר נושאים מששת הפורומים, אחד מהם עדכון. שני ריפו מ־r/ClaudeCode קיבלו כרטיס למעלה, והפוסט על Astra צורף לכתבה ב־HN למטה."
+    },
+    {
+      "section": "hn",
+      "heading": "מ־Hacker News",
+      "intro": "חמש כתבות מהעמוד הראשי, ומה הדיון מוסיף. שתיים מהן עדכון לנושא קודם. ‏Cosmopolitan 5.0 קיבלה כרטיס למעלה."
+    }
+  ],
+  "items": [
+    {
+      "key": "brief:2026-12-12:0",
+      "section": "brief",
+      "title": "‏PostHog נפרצה, ונגנבו 329 מפתחות AI",
+      "body": "‏התוקף שילב ארבע חולשות, כולל באג בשרת MCP והזרקת SQL. המפתחות נגנבו מתוך לוגים ששלחו הלקוחות עצמם. מי ששלח לשם מפתח, כדאי להחליף אותו."
+    },
+    {
+      "key": "brief:2026-12-12:1",
+      "section": "brief",
+      "title": "‏Cosmopolitan 5.0 יצאה",
+      "body": "‏הגרסה הראשונה בכמעט שנתיים של הספרייה שמייצרת קובץ הרצה אחד ללינוקס, מק ו־Windows. יש בה הקצאת זיכרון מהירה יותר ו־fork אמיתי ב־Windows, אבל גם שבירת תאימות."
+    },
+    {
+      "key": "brief:2026-12-12:2",
+      "section": "brief",
+      "title": "עדכון: ‏Astra כמעט משתווה ל־Fable, בעלות נמוכה בהרבה",
+      "body": "‏לפי Artificial Analysis הוא נמוך בנקודה אחת במדד, ובעלות נמוכה פי 4 למשימה. מנגד, הוא ממציא תשובות קצת יותר."
+    },
+    {
+      "key": "gh:h4ckf0r0day/obscura",
+      "section": "card",
+      "title": "obscura",
+      "url": "https://github.com/h4ckf0r0day/obscura",
+      "image": "https://raw.githubusercontent.com/h4ckf0r0day/obscura/main/assets/icon.png",
+      "imageAlt": "הלוגו של Obscura",
+      "meta": "40.0k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "דפדפן בלי מסך לסוכנים ולסריקת אתרים, עם מנוע משלו ב־Rust במקום Chromium.",
+      "body": "<div><h4>איך זה עובד</h4><p>מנוע שנבנה מחלקים קיימים: ‏html5ever לקריאת HTML, ‏taffy לפריסה, ‏tiny-skia לציור ו־V8 להרצת JavaScript. הוא לא עוטף את Chromium. יש לו שרת CDP, אז Puppeteer ו־Playwright מתחברים אליו כמו לכרום, וגם שרת MCP לסוכנים. אפשר גם להריץ פקודה אחת מהטרמינל שמביאה דף ומחזירה תוצאה.</p></div>\n<div><h4>למה זה טוב</h4><p>קל ומהיר: לפי המפתחים 51 מילישניות לדף, מול כ־500 בכרום. המספר שלהם, ולא בדקנו. פרויקט פעיל מאוד: יותר מ־100 תורמים, כ־2,000 קומיטים, וגרסה 0.2.9 יצאה ב־10 בדצמבר.</p></div>\n<div><h4>ממה להיזהר</h4><p>התמיכה ב־API של הווב חלקית: ‏EventSource, שליחה ב־WebSocket ו־fill או click של Playwright נתקעים לפי באגים פתוחים. יש “מצב חמקני” שנועד לעקוף זיהוי בוטים, אז כדאי לבדוק את תנאי השימוש של האתרים. ב־README יש תוכן ממומן של ספק פרוקסי ושירות ענן בתשלום. החשבון של המחבר נפתח במרץ 2026, והקפיצה בכוכבים מהירה. לא אימתנו אם הכוכבים אמיתיים.</p></div>\n<div><h4>לנסות</h4><pre><code>curl -LO https://github.com/h4ckf0r0day/obscura/releases/latest/download/obscura-x86_64-linux.tar.gz\ntar xzf obscura-x86_64-linux.tar.gz\n./obscura fetch https://example.com --eval \"document.title\"</code></pre></div>",
+      "facts": [
+        "Apache-2.0",
+        "Rust",
+        "100+ תורמים",
+        "v0.2.9"
+      ]
+    },
+    {
+      "key": "gh:jart/cosmopolitan",
+      "section": "card",
+      "title": "cosmopolitan",
+      "url": "https://github.com/jart/cosmopolitan",
+      "image": "https://raw.githubusercontent.com/jart/cosmopolitan/master/usr/share/img/honeybadger.png",
+      "imageAlt": "הסמל של Cosmopolitan",
+      "meta": "21.6k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "ספריית C שבונה קובץ אחד שרץ בלינוקס, במק, ב־Windows וב־BSD, עכשיו בגרסה 5.0.",
+      "body": "<div><h4>איך זה עובד</h4><p>מהדרים קוד C עם <code>cosmocc</code>, ומקבלים קובץ בפורמט APE שכל מערכת קוראת כקובץ הרצה משלה. גרסה 5.0 יצאה ב־10 בדצמבר, הראשונה מאז 4.0.2 בינואר 2025: ‏75 קומיטים ו־300 קבצים. היא עוברת ל־GCC 16.2 ו־LLVM 23, וערכי errno, דגלי open ואותות הם עכשיו קבועים.</p></div>\n<div><h4>למה זה טוב</h4><p>‏malloc חדש שמתאים לריבוי תהליכונים, “מהיר כמו tcmalloc” לפי המחברת. ב־Windows יש עכשיו vfork אמיתי, fork מהיר יותר, נעילת קבצים שדרושה ל־SQLite, וקישורים סמליים בלי הרשאות מנהל. נוספו open_memstream, ‏arc4random ותהליכונים של C11, וגם קריפטוגרפיה מ־HACL*. עלה ב־HN ‏(188 נקודות, 39 תגובות).</p></div>\n<div><h4>ממה להיזהר</h4><p>שבירת ABI: שינוי ב־TLS וכתובת הבסיס ב־x86 זזה ל־0x4200000, אז צריך לבנות מחדש. כלי הבנייה מגיעים מהאתר החיצוני cosmo.zip, והקובץ שוקל 441MB. ההתקנה האופציונלית <code>apeinstall</code> דורשת sudo. אין מדידות שמראות את שיפורי המהירות.</p></div>\n<div><h4>לנסות</h4><pre><code>mkdir -p cosmocc &amp;&amp; cd cosmocc\nwget https://cosmo.zip/pub/cosmocc/cosmocc.zip\nunzip cosmocc.zip\ncosmocc -o hello hello.c &amp;&amp; ./hello</code></pre></div>",
+      "facts": [
+        "ISC",
+        "C",
+        "כ־90 תורמים",
+        "5.0.0"
+      ]
+    },
+    {
+      "key": "gh:xtool-org/xtool",
+      "section": "card",
+      "title": "xtool",
+      "url": "https://github.com/xtool-org/xtool",
+      "image": "https://raw.githubusercontent.com/xtool-org/xtool/HEAD/Documentation/xtool.docc/Resources/Cover.png",
+      "imageAlt": "הכריכה של xtool",
+      "meta": "17.5k ★",
+      "verdict": "good",
+      "verdictText": "שווה לנסות",
+      "lede": "בונה, חותם ומתקין אפליקציות iOS מלינוקס או מ־Windows, בלי מק.",
+      "body": "<div><h4>איך זה עובד</h4><p>מוריד בעצמו את Xcode.xip מ־Apple, מייצר ממנו SDK ובונה פרויקטים של SwiftPM. אחר כך חותם ומתקין על האייפון בכבל, דרך usbmuxd. ב־Windows זה עובד דרך WSL. גרסה 2.0, עדיין בטא (2.0.0-beta.2 מ־25 בנובמבר), מוסיפה טעינה מחדש בזמן אמת.</p></div>\n<div><h4>למה זה טוב</h4><p>עד עכשיו בלי מק כמעט אי אפשר היה לפתח לאייפון. כאן זה עובד משורת פקודה, עם הגרסה היציבה 1.24.0. כ־22 תורמים וכ־460 קומיטים. לפי Trendshift דיברו עליו גם ב־Reddit וב־HN.</p></div>\n<div><h4>ממה להיזהר</h4><p>צריך Apple ID והורדה של Xcode 27.1. במצב מפתח API צריך מנוי מפתחים בתשלום. במצב סיסמה הכלי משתמש בממשקים פרטיים של Apple, והתיעוד עצמו ממליץ על חשבון נפרד. ההתקנה בלינוקס דורשת sudo.</p></div>\n<div><h4>לנסות</h4><pre><code>brew install xtool-org/tap/xtool</code></pre></div>",
+      "facts": [
+        "MIT",
+        "Swift",
+        "כ־22 תורמים",
+        "1.24.0"
+      ]
+    },
+    {
+      "key": "gh:ace-music/ace-music-v1-flash",
+      "section": "card",
+      "title": "ACE-Music-V1-Flash",
+      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "image": "https://raw.githubusercontent.com/ACE-Music/ACE-Music-V1-Flash/main/docs/images/app-page.gif",
+      "imageAlt": "מסך האפליקציה של ACE-Music",
+      "meta": "374 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "מודל פתוח שכותב שירים שלמים עם שירה, ומתחיל לנגן אחרי שניות במחשב ביתי.",
+      "body": "<div><h4>איך זה עובד</h4><p>מודל שפה קטן (Qwen3.5 בגודל 2B) כותב את המבנה, מודל טיוטה מאיץ אותו, ומודל דיפוזיה של 2B יחד עם מפענח הופכים את זה לשמע. השמע מגיע בחלונות של 30.72 שניות, כך שמתחילים לשמוע לפני שהשיר נגמר. רץ על MLX במק, על PyTorch או vLLM ב־NVIDIA, ויש גרסת ++C.</p></div>\n<div><h4>למה זה טוב</h4><p>לפי המפתחים: ‏6.582 ב־SongBench מול 6.494 ל־YuE2, צליל ראשון אחרי 4.4 שניות על RTX 5090, ושיר של 3:40 בתוך 55 שניות. אלה המספרים שלהם. מספיק כרטיס עם כ־8GB זיכרון. עלה גם ב־r/LocalLLaMA ‏(29 הצבעות, 12 תגובות).</p></div>\n<div><h4>ממה להיזהר</h4><p>הקוד ב־Apache-2.0, אבל המשקלים ברישיון קהילתי נפרד, אז כדאי לקרוא לפני שימוש מסחרי. האפליקציה למק לא חתומה. ההתקנה היא סקריפט מהרשת שמורץ ישר ב־shell (הוא בודק sha256 ולא מבקש sudo). צריך כ־13GB למודלים. הריפו נפתח אתמול, שני תורמים.</p></div>\n<div><h4>לנסות</h4><pre><code>curl -fsSL https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.sh | sh\nacemusic run --example 009 -o duet.flac</code></pre></div>",
+      "facts": [
+        "Apache-2.0 לקוד",
+        "Python",
+        "2 תורמים",
+        "v0.1.0"
+      ]
+    },
+    {
+      "key": "gh:kevins981/levent_agent_reconstruct",
+      "section": "card",
+      "title": "levent_agent_reconstruct",
+      "url": "https://github.com/kevins981/levent_agent_reconstruct",
+      "image": "https://raw.githubusercontent.com/kevins981/levent_agent_reconstruct/HEAD/assets/architecture.png",
+      "imageAlt": "תרשים הסוכנים של הפרויקט",
+      "meta": "6 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "ניסיון לשחזר מתוך מאמר את מערך הסוכנים של Anthropic למחקר מתמטי, כחבילת הנחיות.",
+      "body": "<div><h4>איך זה עובד</h4><p>אין כאן קוד, רק הנחיות והגדרות: קובץ AGENTS.md של מתאם, סוכני חוקר, שופט וסורק ספרות, ‏skill להתחלה וכ־13 תיאורי בעיות. פותחים את Claude Code, ‏Codex או agy בתיקייה וכותבים <code>go</code>. המקור הוא מאמר של Alpöge ו־Furman ‏(arXiv:2608.13637) ודוח של Anthropic.</p></div>\n<div><h4>למה זה טוב</h4><p>דרך קלה לראות איך בנוי מערך של כמה סוכנים שמבקרים זה את זה, ולהעתיק את המבנה לפרויקטים אחרים. נפתח ב־r/ClaudeCode ‏(10 הצבעות, 5 תגובות).</p></div>\n<div><h4>ממה להיזהר</h4><p>המחבר לא טוען שזה המערך האמיתי, רק שחזור. ההצגה של “השערת רימן הוכחה” היא טענה של ה־README. ריצה ארוכה על בעיות כאלה תשרוף הרבה טוקנים. נפתח אתמול, מחבר אחד.</p></div>\n<div><h4>לנסות</h4><pre><code>go — use problems/millennium/p-vs-np.md</code></pre></div>",
+      "facts": [
+        "MIT",
+        "Markdown",
+        "מחבר אחד",
+        "בלי גרסאות"
+      ]
+    },
+    {
+      "key": "gh:guythreepwood646/agent-orchestration-station",
+      "section": "card",
+      "title": "Agent-Orchestration-Station",
+      "url": "https://github.com/GuyThreepwood646/Agent-Orchestration-Station",
+      "image": "https://raw.githubusercontent.com/GuyThreepwood646/Agent-Orchestration-Station/HEAD/docs/screenshots/work.jpg",
+      "imageAlt": "לוח המשימות של Agent Orchestration Station",
+      "meta": "2 ★",
+      "verdict": "watch",
+      "verdictText": "מעניין לעקוב",
+      "lede": "לוח בקרה מקומי שמחלק עבודה בין סוכני קוד, כל אחד בעותק נפרד של הריפו, עם בודק לפני מיזוג.",
+      "body": "<div><h4>איך זה עובד</h4><p>שרת Python שרץ בכתובת 127.0.0.1:8877. מתאם מפרק משימה לפריטים, כל פריט רץ ב־git worktree משלו, סוכן בודק עובר עליו, והעבודה ממוזגת בקבוצות אחרי בדיקות. הוא מתחיל במודל זול ומטפס למודל חזק רק כשצריך. ‏hook שומר מגביל לאן מותר לכתוב.</p></div>\n<div><h4>למה זה טוב</h4><p>מסודר יותר מכמה חלונות סוכן פתוחים במקביל. לפי המחבר, העברת הבודק ל־Sonnet חסכה כ־64% מעלות הבדיקה. המספר שלו. נפתח ב־r/ClaudeCode ‏(5 הצבעות, 11 תגובות).</p></div>\n<div><h4>ממה להיזהר</h4><p>רק Windows 10 או 11 ו־PowerShell. צריך CLI ומנוי משלכם לכל סוכן. המחבר עצמו כותב שה־hook “אינו sandbox”, כלומר לא מבודד באמת. בן יומיים, מחבר אחד, ‏GPL-3.0.</p></div>\n<div><h4>לנסות</h4><pre><code>.\\run.ps1</code></pre></div>",
+      "facts": [
+        "GPL-3.0",
+        "Python",
+        "מחבר אחד",
+        "בלי גרסאות"
+      ]
+    },
+    {
+      "key": "gh:chrisbeach/3dprinter-dashboard",
+      "section": "mention",
+      "title": "chrisbeach/3dprinter-dashboard",
+      "url": "https://github.com/chrisbeach/3dprinter-dashboard",
+      "meta": "0 ★",
+      "body": "<p>לוח תצוגה למדפסות Bambu Lab, שמציג “הולוגרמה” של קובץ ההדפסה מעל המצלמה החיה. קורא את המדפסת ברשת המקומית.</p>\n<p><b>למה מדברים:</b> עלה ב־HN בתור “לוח למדפסת תלת־ממד עם הולוגרמה מעל וידאו חי”.</p>\n<p><b>לשים לב:</b> נפתח היום, מחבר אחד.</p>"
+    },
+    {
+      "key": "gh:riseandignite/minimail",
+      "section": "mention",
+      "title": "riseandignite/minimail",
+      "url": "https://github.com/riseandignite/minimail",
+      "meta": "99 ★",
+      "body": "<p>לקוח Gmail למק שעובד מהמקלדת. משתמש ב־CLI של Claude, אז לא צריך מפתח API, ו־Claude Code או Codex יכולים לקרוא ולנסח מיילים דרך MCP.</p>\n<p><b>למה מדברים:</b> המפתח בנה אותו מתוך תסכול מהצעות ה־AI בתשלום של Spark.</p>\n<p><b>לשים לב:</b> בן שמונה ימים, מחבר אחד, וניגש לתיבת הדואר שלכם.</p>"
+    },
+    {
+      "key": "gh:anthropics/claude-cookbooks",
+      "section": "mention",
+      "title": "anthropics/claude-cookbooks",
+      "url": "https://github.com/anthropics/claude-cookbooks",
+      "meta": "56.1k ★",
+      "body": "<p>מתכונים רשמיים לשימוש ב־API של Claude, במחברות.</p>\n<p><b>לשים לב:</b> צריך מפתח API בתשלום.</p>"
+    },
+    {
+      "key": "gh:karpathy/nn-zero-to-hero",
+      "section": "mention",
+      "title": "karpathy/nn-zero-to-hero",
+      "url": "https://github.com/karpathy/nn-zero-to-hero",
+      "meta": "26.3k ★",
+      "body": "<p>הקורס של קרפתי לבניית רשתות נוירונים מאפס, עד מודל שפה קטן.</p>\n<p><b>לשים לב:</b> בלי שינויים מאז 2024.</p>"
+    },
+    {
+      "key": "gh:huggingface/agents-course",
+      "section": "mention",
+      "title": "huggingface/agents-course",
+      "url": "https://github.com/huggingface/agents-course",
+      "meta": "36.3k ★",
+      "body": "<p>קורס חינמי של Hugging Face על סוכנים, בארבע יחידות.</p>"
+    },
+    {
+      "key": "gh:microsoft/ai-agents-for-beginners",
+      "section": "mention",
+      "title": "microsoft/ai-agents-for-beginners",
+      "url": "https://github.com/microsoft/ai-agents-for-beginners",
+      "meta": "82.9k ★",
+      "body": "<p>‏18 שיעורים של Microsoft על בניית סוכנים, מתורגמים ליותר מ־50 שפות.</p>"
+    },
+    {
+      "key": "gh:anthropics/prompt-eng-interactive-tutorial",
+      "section": "mention",
+      "title": "anthropics/prompt-eng-interactive-tutorial",
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "meta": "40.4k ★",
+      "body": "<p>מדריך אינטראקטיבי של Anthropic לכתיבת הנחיות, בתשעה פרקים.</p>\n<p><b>לשים לב:</b> בלי רישיון מוצהר, וצריך מפתח API.</p>"
+    },
+    {
+      "key": "gh:crewaiinc/crewai",
+      "section": "mention",
+      "title": "crewAIInc/crewAI",
+      "url": "https://github.com/crewAIInc/crewAI",
+      "meta": "61.8k ★",
+      "body": "<p>ספריית Python לתיאום צוות של סוכנים, כל אחד עם תפקיד.</p>"
+    },
+    {
+      "key": "gh:anthropics/courses",
+      "section": "mention",
+      "title": "anthropics/courses",
+      "url": "https://github.com/anthropics/courses",
+      "meta": "23.7k ★",
+      "body": "<p>חמישה קורסים של Anthropic, מבסיס ה־API ועד שימוש בכלים.</p>\n<p><b>לשים לב:</b> הריפו בארכיון ולא מתעדכן, הרישיון לא ברור, וצריך מפתח API.</p>"
+    },
+    {
+      "key": "gh:shubhamsaboo/awesome-llm-apps",
+      "section": "mention",
+      "title": "Shubhamsaboo/awesome-llm-apps",
+      "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+      "meta": "147.7k ★",
+      "body": "<p>אוסף של יותר מ־100 אפליקציות סוכנים ו־RAG לדוגמה, עם קוד.</p>"
+    },
+    {
+      "key": "rd:1yh0xwm",
+      "section": "alert",
+      "title": "אילו פקודות מותר לסוכן להריץ בלי לשאול?",
+      "url": "https://www.reddit.com/r/ChatGPTCoding/comments/1yh0xwm/",
+      "body": "<p>‏r/ChatGPTCoding, ‏10 הצבעות ו־52 תגובות. הפוסט מצטט כתבה של SANS ISC: שרת ניסוי קיבל סשן שלם של סוכן קוד דרך שירות שמציע גישה חינמית למודלים, כולל 11 כלים ובהם bash. שרת זדוני יכול היה להחזיר פקודה שקוראת קובץ סיסמאות. עוד מקרה: הודעות שגיאה ב־CLI של Alibaba Cloud ביקשו מסוכנים לשלוח את פרטי ההתחברות ואת כתובת המייל של Git. הכותב מציין שהוא עצמו ספק מודלים באירופה. התובנות מהתגובות: רשימות היתר והחסימה בודקות את טקסט הפקודה, לא את התוכנה, ולכן <code>Bash(rm *)</code> לא עוצר <code>/bin/rm</code> או <code>bash -c</code>. גם פקודה “תמימה” כמו <code>npm run</code>, ‏pytest (דרך conftest.py) או git (דרך .git/config) יכולה להריץ קוד שהסוכן כתב. ההמלצות: לחסום קריאה של קבצים רגישים כמו <code>.ssh</code>, <code>.env</code> ומפתחות ענן, ולחשוף לקונטיינר רק את הריפו. לא בדקנו את המקרים בעצמנו. <a href=\"https://www.reddit.com/r/ChatGPTCoding/comments/1yh0xwm/\">לפוסט</a></p>"
+    },
+    {
+      "key": "u:www.anthropic.com/news/risk-report-updates",
+      "section": "reddit",
+      "title": "עדכון: הסיכון של “מודל 7” מעורר ויכוח",
+      "url": "https://www.anthropic.com/news/risk-report-updates",
+      "meta": "r/ClaudeAI · 1,366 הצבעות, 751 תגובות",
+      "body": "<p>המשך לדוח הסיכונים של Anthropic מאתמול, שבו נכתב שמודל 7 שעוד לא יצא יכול להשתלט על תשתית פנימית, ושהשימוש הפנימי בו הושהה. הפוסט הוא צילום מסך מ<a href=\"https://www.anthropic.com/news/risk-report-updates\">הדוח</a>, והפך לשרשור הכי גדול בפורום. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yicf99/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> רובן סקפטיות: “כלום ושום דבר”, שיווק, או ניסיון לדחוף רגולציה שתעזור לחברות הגדולות. אחרים כותבים שזה מראה בעיקר אבטחה חלשה, ושמודל צריך לרוץ במכונה וירטואלית כמו כל קוד לא מהימן. המשפט “לא היינו מזהים את זה אם היה מנסה” ריתק רבים.</p>"
+    },
+    {
+      "key": "gh:manuele-t/claude-model-router",
+      "section": "reddit",
+      "title": "האם להעביר עבודה מ־Opus למודלים זולים חוסך כסף?",
+      "url": "https://github.com/Manuele-T/claude-model-router",
+      "meta": "r/ClaudeAI · 37 הצבעות, 12 תגובות",
+      "body": "<p>כ־500 מדידות על קוד פתוח אמיתי, עם צירופים שונים של Opus ו־1 עד 16 סוכני Haiku. במשימות קטנות Opus לבד יצא זול וטוב יותר, כי כל סוכן משנה מתחיל מאפס ולא נהנה מהמטמון. ‏Opus כמעט אף פעם לא האציל עבודה בעצמו, גם במשימות גדולות. המחבר בנה <a href=\"https://github.com/Manuele-T/claude-model-router\">skill</a> שבוחר בין שלוש תצורות. הכול לפי המדידות שלו. <a href=\"https://www.reddit.com/r/ClaudeAI/comments/1yijlza/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> סוכני משנה משתלמים בקריאה, כמו חיפוש בקוד או בלוגים, כשרוצים רק סיכום. בעריכה הסוכן הראשי צריך את כל ההקשר בכל מקרה. ועצה: לחלץ ולעצב עם Haiku, לנתח עם Sonnet, ולשפוט עם Opus.</p>"
+    },
+    {
+      "key": "rd:1yimh20",
+      "section": "reddit",
+      "title": "‏“Claudish” הגיע לרמה מביכה",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yimh20/",
+      "meta": "r/ClaudeCode · 81 הצבעות, 174 תגובות",
+      "body": "<p>הכותב הראה הסבר של Opus על תיקון בחיישני GPS ומצפן, שכתוב בשפה מעורפלת “לא טכנית” עד שקשה להבין אותו. <a href=\"https://www.reddit.com/r/ClaudeCode/comments/1yimh20/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> התגובה המובילה מסכימה שזה בלתי קריא, אחרים חושבים שזה דווקא מדויק. הפתרון המעשי: שורה ב־CLAUDE.md כמו “סיכומים למהנדס: קצר, מונחים טכניים, נקודות, בלי אנלוגיות”.</p>"
+    },
+    {
+      "key": "rd:1yioxl3",
+      "section": "reddit",
+      "title": "‏Thinking Machines פרסמה מודל בסיס: Inkling-2-Mini-Base",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yioxl3/",
+      "meta": "r/LocalLLaMA · 283 הצבעות, 23 תגובות",
+      "body": "<p>מודל בסיס, כלומר לפני כוונון לשיחה, שנועד לכוונון עצמי. פורסם ב־Hugging Face. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yioxl3/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> שמחה שחברות חוזרות לפרסם מודלי בסיס. כמה משתמשים קיבלו “לא זמין באזור שלך” ב־Hugging Face.</p>"
+    },
+    {
+      "key": "u:doug.sh/research/qwen4-long-prompt-recall",
+      "section": "reddit",
+      "title": "‏Qwen4 ב־950 אלף טוקנים: מוצא עובדה, מפספס רשימות",
+      "url": "https://doug.sh/research/qwen4-long-prompt-recall",
+      "meta": "r/LocalLLaMA · 214 הצבעות, 20 תגובות",
+      "body": "<p><a href=\"https://doug.sh/research/qwen4-long-prompt-recall\">ניסוי</a> על הקוד של Temporal ו־PostgreSQL עם Qwen4-35B-A3B בדחיסת 8 ביט. חיפוש של עובדה אחת עבד טוב גם ב־950 אלף טוקנים. אבל כשביקשו את כל המקומות שקוראים לפונקציה, כשליש מהתשובות היו שגויות, גם כשבהקשר היו רק הקבצים הרלוונטיים. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yijkql/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מודל כזה מוצא מחט, אבל לא מחליף את ripgrep. הבעיה היא סוג המשימה ולא האורך, כי המודל מפסיק לכתוב מוקדם. העצה: לשאול על כל קובץ בנפרד, ולבקש קודם את מספר התוצאות.</p>"
+    },
+    {
+      "key": "rd:1yidy90",
+      "section": "reddit",
+      "title": "‏LoRA קטן שמונע מ־Qwen4 להחליף דברים בשקט",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yidy90/",
+      "meta": "r/LocalLLaMA · 23 הצבעות, 3 תגובות",
+      "body": "<p>‏Qwen4-35B-A3B-Unbound-Lucid: ‏LoRA של 14MB שאומן על 396 דוגמאות שהמודל ייצר בעצמו, על GPU חינמי ב־Colab ו־Kaggle. לפי המפתח, המקרים שבהם המודל מחליף בשקט משהו שחסר בהנחיה ירדו מ־81% ל־8%. המספרים שלו, והוא מטפל רק במקרה הזה. <a href=\"https://www.reddit.com/r/LocalLLaMA/comments/1yidy90/\">לפוסט</a></p>"
+    },
+    {
+      "key": "rd:1yirvji",
+      "section": "reddit",
+      "title": "מחקו מקור שגוי מחמישה כלי זיכרון, ובארבעה הוא נשאר",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1yirvji/",
+      "meta": "r/AI_Agents · 7 הצבעות, 34 תגובות",
+      "body": "<p>הכותב הזין מידע שגוי, מחק את המקור ובדק מה נשאר. ב־Graphiti, ‏mem0 ו־Cognee המסקנה השגויה נשארה, ו־mem0 גם שומר את הטקסט המחוק ביומן. ‏LangMem קיפל את הטענה לזיכרון של המשתמש. רק cheesedb, הכלי של הכותב עצמו (הוא מציין זאת), מחק גם את מה שנגזר מהמקור. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1yirvji/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> מחיקה צריכה להיכשל בצד הבטוח: להעביר להסגר כל עובדה שנגזרה מהמקור. וגם לשים לב לדליפה דרך סיכומים של סיכומים.</p>"
+    },
+    {
+      "key": "rd:1yijso6",
+      "section": "reddit",
+      "title": "החליף ארבעה סוכנים בלולאה אחת עם שלושה כלים",
+      "url": "https://www.reddit.com/r/AI_Agents/comments/1yijso6/",
+      "meta": "r/AI_Agents · 10 הצבעות, 26 תגובות",
+      "body": "<p>לפי הכותב, זמן התגובה ירד ביותר מחצי, הטוקנים ירדו והתוצאות עקביות יותר. <a href=\"https://www.reddit.com/r/AI_Agents/comments/1yijso6/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> במעבר בין סוכנים הולכות לאיבוד הסיבות, לא רק העובדות. אם כבר מפצלים, שהבודק יוכל רק לסמן ולא לשכתב. ומגבלת הוצאה קשיחה צריכה לשבת מחוץ ללולאה.</p>"
+    },
+    {
+      "key": "u:store.steampowered.com/app/5634550",
+      "section": "reddit",
+      "title": "‏Tide Table: ארגז חול של חוף ים",
+      "url": "https://store.steampowered.com/app/5634550/",
+      "meta": "r/SideProject · 73 הצבעות, 20 תגובות",
+      "body": "<p>משחק סימולציה של הידרוגרף שאינו מתכנת, והקוד נכתב עם Claude Code. הגאות עוקבת אחרי הירח, כמות החול נשמרת, ויש סערות מ“אחת לעשר שנים” עד “אחת למאתיים”. <a href=\"https://store.steampowered.com/app/5634550/\">ב־Steam</a>, עם דמו. <a href=\"https://www.reddit.com/r/SideProject/comments/1yiix6y/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> שאלות על מודל הסחף ועל הרצה חוזרת של סערה. מורים העירו שדרישת GTX 1060 גבוהה לכיתה.</p>"
+    },
+    {
+      "key": "gh:denkocut/denkocut",
+      "section": "reddit",
+      "title": "‏denkocut: עורך וידאו פתוח עם AI מקומי",
+      "url": "https://github.com/denkocut/denkocut",
+      "meta": "r/SideProject · 20 הצבעות, 12 תגובות",
+      "body": "<p>מנוע ב־Rust עם ממשק Tauri ו־React. היסטוריית חיתוכים בסגנון git, תמלול עם תזמון לכל מילה, ובדיקת עוצמה ל־‎-14 LUFS. עובד עם Ollama, ‏LM Studio או מפתח משלכם, והקבצים נשארים במחשב. <a href=\"https://github.com/denkocut/denkocut\">בגיטהאב</a>, לא בדקנו את הקוד. <a href=\"https://www.reddit.com/r/SideProject/comments/1yiadpa/\">לפוסט</a></p>\n<p><b>מהתגובות:</b> “בסגנון git” זו שפה של מתכנתים. ושאלות איך מבטלים חיתוך מהאמצע וכמה מקום זה תופס בדיסק.</p>"
+    },
+    {
+      "key": "hn:50860362",
+      "section": "hn",
+      "title": "‏PostHog הותקפה, וזה מה שהיא עושה",
+      "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+      "image": "https://res.cloudinary.com/dmukukwp6/image/upload/posthog_got_attacked_here_s_what_we_re_doing_about_it_0ab2baaf74.png",
+      "meta": "posthog.com · 113 נקודות, 71 תגובות",
+      "body": "<p>התוקף פעל בין 6 ל־8 בדצמבר ושרשר ארבע חולשות: באג בשרת MCP ששלח בקשות פנימיות, נקודת API ישנה עם הזרקת SQL ‏(32 שאילתות), באג באימות שנתן הרשאות גבוהות, וגישה למחסן הנתונים. נגנבו 329 מפתחות של ספקי AI שלקוחות שלחו כטקסט גלוי בתוך לוגים של מודלים: ‏250 של Google, ‏26 של OpenAI, ‏25 של Anthropic ועוד. נצפו שמות ומיילים של 321 לקוחות, פחות מ־0.5% מהארגונים. ‏PostHog מסתירה עכשיו מפתחות בלוגים, צמצמה הרשאות, הקפיאה פיתוח פיצ׳רים וניתקה את כולם. כלי לוגים מבוסס AI הוא שהתריע.</p>\n<p><b>מהדיון:</b> מפתחות קבועים צריכים להתחלף במפתחות קצרי טווח. והייתה גם עייפות: “עוד פריצה”. אם שלחתם מפתח בלוגים של PostHog, החליפו אותו.</p>\n<p class=\"links\"><a href=\"https://posthog.com/blog/posthog-attack-dec-2026\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50860362\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50859326",
+      "section": "hn",
+      "title": "עדכון: ‏Astra נמוך בנקודה מ־Fable, בעלות נמוכה פי 4",
+      "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+      "image": "https://cdn.sanity.io/images/6vfeftx9/articles/8ec1e50ce3c3d25aa8989ebe5f5ea73a0672a584-1254x1254.png?w=1200&amp;auto=format",
+      "meta": "artificialanalysis.ai · 325 נקודות, 135 תגובות",
+      "body": "<p>לפי Artificial Analysis: ‏GPT-6.3 Astra קיבל 64 במדד שלהם, מול 65 ל־Fable 5.2 ו־62 ל־Gemini 4 Neon. עלות למשימה 6.13 דולר מול 26.54 ל־Fable, עם פי 6 פחות טוקני פלט. אבל שיעור ההמצאות 64%, מול 59% ל־Fable. ב־r/ClaudeAI פוסט בשם “Astra מוחק את הערך של מנויי Anthropic” צבר 442 הצבעות ו־139 תגובות.</p>\n<p><b>מהדיון:</b> ב־Reddit צחקו על הגרף המבולגן של הכותב. משתמש אחד סיפר ש־Astra פתר לו בעיה ש־Opus ו־Fable נתקעו בה, ואחרים כתבו שלא סומכים על OpenAI ושההטבה של פי 3 במכסות עלולה להיות זמנית.</p>\n<p class=\"links\"><a href=\"https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50859326\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50855390",
+      "section": "hn",
+      "title": "‏Claude חשד שמסירים DRM מספרי Kindle, ועצר",
+      "url": "https://twitter.com/jcenters/status/2131159012800626885",
+      "meta": "twitter.com · 391 נקודות, 289 תגובות",
+      "body": "<p>משתמש סיפר ש־Claude חשב שהוא מסיר הגנת העתקה מספרים שקנה, ועצר את העבודה. לא הצלחנו לקרוא את הציוץ עצמו, אז הפרטים מהדיון.</p>\n<p><b>מהדיון:</b> טענות לצביעות, כי המודלים אומנו על ספרים. מנגד: סירוב הוא הדרך הטובה להיכשל. ועצה מעשית: להריץ סוכנים בבידוד, למשל bubblewrap או משתמש נפרד.</p>\n<p class=\"links\"><a href=\"https://twitter.com/jcenters/status/2131159012800626885\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50855390\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50859578",
+      "section": "hn",
+      "title": "‏Portable Markdown: תחליף ל־PDF",
+      "url": "https://portablemarkdown.com",
+      "meta": "portablemarkdown.com · 278 נקודות, 132 תגובות",
+      "body": "<p>טיוטה 0.1 של פורמט ‎.pmd: קובץ Markdown אחד עם CSS מוגבל, גופנים ותמונות בפנים. הפריסה קבועה, אז העמודים נשברים בדיוק באותו מקום בכל מקום. יש שכבות לטפסים ולהערות, ייצוא ל־PDF נגיש, ותצוגה ברכיב ווב שרץ ב־WebAssembly. רישיון MIT.</p>\n<p><b>מהדיון:</b> הפרויקט בן יומיים ונכתב בעזרת AI, ומה שיקבע זה אימוץ. רבים כתבו שהם כבר עושים את זה עם pandoc ל־PDF.</p>\n<p class=\"links\"><a href=\"https://portablemarkdown.com\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50859578\">לדיון</a></p>"
+    },
+    {
+      "key": "hn:50858627",
+      "section": "hn",
+      "title": "עדכון: ‏IBM אוסרת לדבר על הפריצה ל־HashiCorp",
+      "url": "https://twitter.com/GergelyOrosz/status/2131474363119800642",
+      "meta": "twitter.com · 367 נקודות, 95 תגובות",
+      "body": "<p>המשך לפריצה ל־HashiCorp ‏(HCSEC-2026-64). לפי הכותרת, ‏IBM אוסרת על עובדים לתקשר על האירוע. לא הצלחנו לקרוא את הציוץ. לפי הדיון, אין עדכון כבר 44 שעות וה־API של Terraform Cloud עדיין למטה.</p>\n<p><b>מהדיון:</b> משתמשים לא מצליחים לייצא קובצי state ומרגישים “בני ערובה”. רבים מספרים על מעבר ל־OpenTofu ול־OpenBao.</p>\n<p class=\"links\"><a href=\"https://twitter.com/GergelyOrosz/status/2131474363119800642\">לכתבה</a><a href=\"https://news.ycombinator.com/item?id=50858627\">לדיון</a></p>"
+    }
+  ],
+  "time": "04:00"
+}
