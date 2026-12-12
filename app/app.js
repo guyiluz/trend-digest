@@ -11,7 +11,7 @@ const SAVED_KINDS = [
 ]
 const FIT_SCORE = 3
 const READ_KEY = 'trend-digest:read'
-const editionLabel = (row) => (row.time ? `${hebrewDate(row.date)}, מהדורת ${row.time}` : hebrewDate(row.date))
+const editionLabel = (row) => (row.time ? `${hebrewDate(row.date)} · מהדורת ${row.time}` : hebrewDate(row.date))
 
 const describe = (error) => {
   if (error instanceof PermissionError) return `אין הרשאה: ${error.message}`
@@ -128,6 +128,42 @@ export function start(page, client) {
   }
 
   // Item parts
+  // Links at the end of an item: the digest's own link line, else the item's main link.
+  const plain = (html) => html.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/[‎‏]/g, '').trim()
+  const linksOf = (item) => {
+    const body = item.body ?? ''
+    const block = body.match(/<p class="links">([\s\S]*?)<\/p>/)
+    if (block) return [...block[1].matchAll(/<a [^>]*href="(https?:[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => [m[1].replace(/&amp;/g, '&'), plain(m[2])])
+    const out = []
+    const url = isHttp(item.url) ? item.url : null
+    const post = body.match(/href="(https:\/\/(?:www\.|old\.)?reddit\.com\/r\/[^"]+)"/)?.[1] ?? (url && /reddit\.com\/r\//.test(url) ? url : null)
+    if (item.section === 'hn') {
+      if (url) out.push([url, 'לכתבה'])
+      const id = item.key?.match(/^hn:(\d+)$/)?.[1]
+      if (id) out.push([`https://news.ycombinator.com/item?id=${id}`, 'לדיון'])
+    } else if (post) out.push([post, 'לפוסט'])
+    else if (url) out.push([url, /^https:\/\/github\.com\//.test(url) ? 'GitHub' : 'לקישור'])
+    return out
+  }
+  const stripLinks = (html = '') => html.replace(/<p class="links">[\s\S]*?<\/p>/g, '')
+  const UPDATE = /^[\s‎‏]*עדכון:\s*/
+  const isUpdate = (item) => UPDATE.test(item.title ?? '')
+  const cleanTitle = (item) => (item.title ?? '').replace(UPDATE, '')
+  const readFlag = () => h('span', { className: 'read-flag', text: '✓ נקרא' })
+
+  // A paragraph that opens with a bold "Label:" gives up the label.
+  const takeLabel = (node) => {
+    if (node.nodeType !== 1 || node.tagName !== 'P') return null
+    let first = node.firstChild
+    while (first && first.nodeType === 3 && !first.textContent.replace(/[\s‎‏]/g, '')) first = first.nextSibling
+    if (!first || first.nodeType !== 1 || !['B', 'STRONG'].includes(first.tagName)) return null
+    const text = first.textContent.trim()
+    if (!text.endsWith(':')) return null
+    first.remove()
+    return text.slice(0, -1).trim()
+  }
+  const blocksOf = (html) => [...safeHtml(page, html).childNodes].filter((node) => node.nodeType === 1 || node.textContent.trim())
+
   const actions = (item) => {
     const mark = markOf(item.key)
     const toggle = (field, label, extra = '') =>
@@ -149,10 +185,10 @@ export function start(page, client) {
         : request
           ? h('button', { type: 'button', className: 'btn', disabled: true, text: request.status === 'done' ? 'נחקר לעומק' : 'בתור למחקר' })
           : h('button', { type: 'button', className: 'btn', text: 'לחקור לעומק', onclick: (event) => askResearch(item, event.currentTarget) })
-    const link = h('button', {
+    const copy = h('button', {
       type: 'button',
-      className: 'btn',
-      text: 'קישור',
+      className: 'text-btn',
+      text: 'העתקת קישור',
       onclick: async () => {
         const url = `${location.origin}${location.pathname}#/day/${item.edition ?? item.day}/${encodeURIComponent(item.key)}`
         try {
@@ -163,7 +199,8 @@ export function start(page, client) {
         }
       },
     })
-    const bar = h('div', { className: 'actions' }, toggle('liked', 'אהבתי', 'like'), toggle('later', 'לנסות'), toggle('tried', 'ניסיתי'), toggle('hidden', 'לא מעניין'), research, link)
+    const ends = h('span', { className: 'ends' }, linksOf(item).map(([href, label]) => h('a', { href, target: '_blank', rel: 'noreferrer', text: `${label} ↗` })), copy)
+    const bar = h('div', { className: 'actions' }, toggle('liked', 'אהבתי', 'like'), toggle('later', 'לנסות'), toggle('tried', 'ניסיתי'), research, toggle('hidden', 'לא מעניין'), ends)
     return h('div', { className: 'mark-area' }, bar, noteArea(item, mark))
   }
 
@@ -187,17 +224,18 @@ export function start(page, client) {
     if (mark.note) {
       return h('p', { className: 'note-text' }, h('span', { text: mark.note }), ' ', h('button', { type: 'button', className: 'btn', text: 'עריכה', onclick: () => (editingNote.add(item.key), refreshItem(item.key)) }))
     }
-    if (mark.tried) return h('button', { type: 'button', className: 'btn', text: 'להוסיף הערה', onclick: () => (editingNote.add(item.key), refreshItem(item.key)) })
+    if (mark.tried) return h('div', { className: 'actions' }, h('button', { type: 'button', className: 'btn', text: 'להוסיף הערה', onclick: () => (editingNote.add(item.key), refreshItem(item.key)) }))
     return null
   }
 
   let fitKeys = new Set()
   const fitBadge = (item) => (fitKeys.has(item.key) ? h('span', { className: 'fit', text: 'מתאים לך' }) : null)
-  const titleNode = (item) => (isHttp(item.url) ? h('a', { href: item.url, target: '_blank', rel: 'noreferrer', text: item.title }) : item.title)
+  const titleNode = (item, text = item.title) => (isHttp(item.url) ? h('a', { href: item.url, target: '_blank', rel: 'noreferrer', text }) : text)
 
   const wire = (node, item) => {
     node.dataset.key = item.key
     if (read.has(item.key)) node.classList.add('is-read')
+    node.classList.toggle('is-hidden', isHidden(item))
     node.addEventListener('click', (event) => {
       if (event.target.closest('a[href^="http"]')) markRead(item.key)
     })
@@ -216,20 +254,46 @@ export function start(page, client) {
   const card = (item, w) => {
     const shot = isHttp(item.image) ? h('div', { className: 'shot' }, h('img', { src: item.image, alt: item.imageAlt ?? '', loading: 'lazy', referrerpolicy: 'no-referrer' })) : null
     const facts = item.facts?.length ? h('p', { className: 'facts' }, item.facts.map((fact) => h('span', { text: fact }))) : null
-    const deep = item.body ? h('details', {}, h('summary', { text: 'לעומק' }), h('div', { className: 'deep' }, safeHtml(page, item.body), facts)) : null
+    let deep = null
+    if (item.body) {
+      const box = h('div', { className: 'deep' }, safeHtml(page, stripLinks(item.body)), facts)
+      for (const label of box.querySelectorAll('h4')) if (label.textContent.includes('להיזהר')) label.className = 'warn'
+      deep = h('details', {}, h('summary', { text: 'לעומק' }), box)
+    }
     return wire(
       h(
         'article',
         { className: 'card' },
         shot,
+        h('div', { className: 'top' }, h('h3', { dir: 'ltr' }, titleNode(item)), item.meta ? h('span', { className: 'stars', text: item.meta }) : null),
+        h('div', { className: 'badges' }, item.verdict ? h('span', { className: `verdict v-${item.verdict}`, text: item.verdictText ?? '' }) : null, fitBadge(item, w), readFlag()),
+        item.lede ? h('p', { className: 'lede' }, safeHtml(page, item.lede)) : null,
+        deep,
+        actions(item),
+      ),
+      item,
+    )
+  }
+
+  const mentionItem = (item, w, number) => {
+    const desc = []
+    const notes = []
+    for (const node of blocksOf(stripLinks(item.body ?? ''))) {
+      const label = takeLabel(node)
+      if (label) notes.push(h('div', {}, h('span', { className: 'label', text: label }), ...node.childNodes))
+      else desc.push(node)
+    }
+    return wire(
+      h(
+        'li',
+        { className: 'mention' },
+        h('div', { className: 'num', text: String(number).padStart(2, '0') }),
         h(
           'div',
-          { className: 'body' },
-          h('div', { className: 'top' }, h('h3', {}, titleNode(item)), item.meta ? h('span', { className: 'stars', text: item.meta }) : null),
-          item.verdict ? h('span', { className: `verdict v-${item.verdict}`, text: item.verdictText ?? '' }) : null,
-          fitBadge(item, w),
-          item.lede ? h('p', { className: 'lede' }, safeHtml(page, item.lede)) : null,
-          deep,
+          { className: 'main' },
+          h('div', { className: 'top' }, h('h3', { dir: 'ltr' }, titleNode(item)), item.meta ? h('span', { className: 'stars', text: item.meta }) : null, fitBadge(item, w), readFlag()),
+          desc.length ? h('div', { className: 'desc' }, desc) : null,
+          notes.length ? h('div', { className: 'notes' }, notes) : null,
           actions(item),
         ),
       ),
@@ -237,25 +301,65 @@ export function start(page, client) {
     )
   }
 
-  const listItem = (item, w) =>
-    wire(
+  const COMMENT_LABELS = ['מהתגובות', 'מהדיון', 'התובנות מהתגובות', 'מה הדיון מוסיף']
+  const storyItem = (item, w) => {
+    const text = []
+    for (const node of blocksOf(stripLinks(item.body ?? ''))) {
+      const label = takeLabel(node)
+      if (label && COMMENT_LABELS.includes(label)) text.push(h('div', { className: 'comments' }, h('span', { className: 'label', text: label }), ...node.childNodes))
+      else if (label) text.push(h('p', {}, h('b', { text: `${label}: ` }), ...node.childNodes))
+      else text.push(node)
+    }
+    return wire(
       h(
-        'div',
-        { className: 'item' },
-        h('div', {}, isHttp(item.image) ? h('img', { className: 'thumb', src: item.image, alt: item.imageAlt ?? '', loading: 'lazy', referrerpolicy: 'no-referrer' }) : null, h('h3', {}, titleNode(item)), item.meta ? h('p', { className: 'meta', text: item.meta }) : null, fitBadge(item, w)),
-        h('div', { className: 'text' }, safeHtml(page, item.body ?? ''), actions(item)),
+        'article',
+        { className: 'story' },
+        isHttp(item.image) ? h('div', { className: 'thumb' }, h('img', { src: item.image, alt: item.imageAlt ?? '', loading: 'lazy', referrerpolicy: 'no-referrer' })) : null,
+        h(
+          'div',
+          { className: 'main' },
+          h('div', { className: 'meta-line' }, isUpdate(item) ? h('span', { className: 'badge-update', text: 'עדכון' }) : null, ...(item.meta ? item.meta.split(' · ').map((part) => h('bdi', { text: part })) : []), fitBadge(item, w), readFlag()),
+          h('h3', {}, titleNode(item, cleanTitle(item))),
+          h('div', { className: 'text' }, text),
+          actions(item),
+        ),
       ),
       item,
     )
+  }
 
-  const alertBox = (item) => wire(h('div', { className: 'alert' }, h('h3', { text: item.title }), safeHtml(page, item.body ?? ''), actions(item)), item)
+  // The alert body is one paragraph; its "r/x, N votes and M comments." opening becomes the meta line,
+  // and the known lead-ins start paragraphs of their own.
+  const alertBox = (item) => {
+    let html = stripLinks(item.body ?? '')
+    let source = item.url?.match(/reddit\.com\/(r\/[^/]+)/)?.[1] ?? ''
+    let meta = ''
+    html = html.replace(/^(\s*<p>)[\s‎‏]*(r\/[A-Za-z0-9_]+),[\s‎‏]*([^.<]*?תגובות)\.\s*/, (all, open, sub, counts) => {
+      source = sub
+      meta = counts.replace(/[‎‏]/g, '').replace(/ ו־/, ' · ')
+      return open
+    })
+    html = html.replace(/(?<!<b>|<strong>)(התובנות מהתגובות:|ההמלצות:|מהתגובות:|מהדיון:)/g, '</p><p><b>$1</b>').replace(/<p>\s*<\/p>/g, '')
+    return wire(
+      h(
+        'div',
+        { className: 'alert' },
+        h('div', { className: 'lead' }, h('div', { className: 'kicker', text: source ? `שימו לב · ${source}` : 'שימו לב' }), h('h2', {}, titleNode(item, cleanTitle(item))), meta ? h('div', { className: 'meta' }, meta, ' ', readFlag()) : h('div', { className: 'meta' }, readFlag())),
+        h('div', { className: 'text' }, safeHtml(page, html), actions(item)),
+      ),
+      item,
+    )
+  }
 
   const refreshItem = (key) => {
     for (const node of page.querySelectorAll(`[data-key="${CSS.escape(key)}"]`)) {
       const area = node.querySelector('.mark-area')
       const item = node._item
       if (area && item) area.replaceWith(actions(item))
-      if (item && node.closest('#view-day')) node.hidden = !filters.showHidden && isHidden(item)
+      if (item && node.closest('#view-day')) {
+        node.hidden = !filters.showHidden && isHidden(item)
+        node.classList.toggle('is-hidden', isHidden(item))
+      }
     }
     if (!$('#view-saved').hidden) renderSaved()
     if (!$('#view-topics').hidden) renderTopics()
@@ -263,8 +367,8 @@ export function start(page, client) {
   }
 
   // Day view
-  const visible = (item, w) => {
-    if (filters.section && item.section !== filters.section && item.section !== 'alert') return false
+  const visible = (item, w, anySection = false) => {
+    if (!anySection && filters.section && item.section !== filters.section && item.section !== 'alert') return false
     if (filters.verdict && item.verdict !== filters.verdict) return false
     if (filters.hideRead && read.has(item.key)) return false
     if (!filters.showHidden && isHidden(item)) return false
@@ -281,11 +385,12 @@ export function start(page, client) {
     const count = hiddenCount()
     line.hidden = count === 0
     line.replaceChildren(
-      filters.showHidden ? `${count} פריטים מוסתרים מוצגים עכשיו. ` : `${count} פריטים מוסתרים (לא מעניין או נושא מושתק). `,
-      h('button', { type: 'button', className: 'btn', text: filters.showHidden ? 'להסתיר שוב' : 'להציג', onclick: () => ((filters.showHidden = !filters.showHidden), renderDay()) }),
+      h('span', { text: filters.showHidden ? `${count} פריטים מוסתרים מוצגים עכשיו.` : `${count} פריטים מוסתרים (לא מעניין או נושא מושתק).` }),
+      h('button', { type: 'button', className: 'pill', text: filters.showHidden ? 'להסתיר' : 'להציג', onclick: () => ((filters.showHidden = !filters.showHidden), renderDay()) }),
     )
   }
 
+  const COUNT_WORDS = ['', 'דבר אחד שחשוב לדעת', 'שני דברים שחשוב לדעת', 'שלושה דברים שחשוב לדעת', 'ארבעה דברים שחשוב לדעת', 'חמישה דברים שחשוב לדעת']
   const renderDay = () => {
     const day = current
     if (!day) return
@@ -297,16 +402,29 @@ export function start(page, client) {
       const full = { ...item, day: day.date, edition: day.id, index }
       return full
     })
-    $('#brief').replaceChildren(...items.filter((item) => item.section === 'brief').map((item) => h('li', {}, h('b', { text: item.title }), safeHtml(page, item.body ?? ''))))
+    const briefs = items.filter((item) => item.section === 'brief')
+    $('#day-kicker').textContent = [day.time ? `מהדורת ${day.time}` : null, COUNT_WORDS[briefs.length] ?? null].filter(Boolean).join(' · ')
+    $('#brief').replaceChildren(
+      ...briefs.map((item, index) =>
+        h(
+          'li',
+          {},
+          h('div', { className: 'kicker', text: `${String(index + 1).padStart(2, '0')}${isUpdate(item) ? ' · עדכון' : ''}` }),
+          h('h2', { text: cleanTitle(item) }),
+          h('p', {}, safeHtml(page, item.body ?? '')),
+        ),
+      ),
+    )
 
     const at = editions.findIndex((edition) => edition.id === day.id)
     $('#prev-day').disabled = at <= 0
     $('#next-day').disabled = at === -1 || at >= editions.length - 1
 
     const present = day.sections.map((section) => section.section).filter((section, index, list) => list.indexOf(section) === index)
+    const countOf = (value) => items.filter((item) => item.section !== 'brief' && (!value || item.section === value) && visible(item, w, true)).length
     $('#section-chips').replaceChildren(
       ...[['', 'הכול'], ...present.map((section) => [section, SECTION_NAMES[section]])].map(([value, label]) =>
-        h('button', { type: 'button', className: 'btn', 'aria-pressed': String(filters.section === value), text: label, onclick: () => ((filters.section = value), renderDay()) }),
+        h('button', { type: 'button', 'aria-pressed': String(filters.section === value), onclick: () => ((filters.section = value), renderDay()) }, label, h('span', { className: 'count', text: String(countOf(value)) })),
       ),
     )
 
@@ -327,26 +445,31 @@ export function start(page, client) {
     $('#foryou-wrap').hidden = fits.length === 0
     $('#foryou').replaceChildren(
       ...fits.map(([item]) =>
-        h('a', { href: `#/day/${day.id}/${encodeURIComponent(item.key)}` }, h('b', { text: item.title }), h('small', { text: `${SECTION_NAMES[item.section]}. ${topicsOf(item).slice(0, 3).join(', ')}` })),
+        h('a', { href: `#/day/${day.id}/${encodeURIComponent(item.key)}` }, h('b', { text: cleanTitle(item) }), h('small', { text: `${SECTION_NAMES[item.section]}. ${topicsOf(item).slice(0, 3).join(', ')}` })),
       ),
     )
 
     const blocks = []
     const alerts = items.filter((item) => item.section === 'alert' && visible(item, w))
-    if (alerts.length) blocks.push(h('section', { className: 'section' }, h('div', { className: 'container' }, alerts.map((item) => keep(alertBox(item), item)))))
+    if (alerts.length) blocks.push(h('section', { className: 'section alerts' }, h('div', { className: 'container' }, alerts.map((item) => keep(alertBox(item), item)))))
+    let number = 0
     for (const section of day.sections) {
       if (blocks.some((block) => block.dataset.section === section.section)) continue
       const list = order(items.filter((item) => item.section === section.section && visible(item, w)))
       if (list.length === 0) continue
+      number += 1
       const body =
         section.section === 'card'
-          ? h('div', { className: 'grid' }, list.map((item) => keep(card(item, w), item)))
-          : h('div', { className: 'list' }, list.map((item) => keep(listItem(item, w), item)))
-      const block = h('section', { className: 'section' }, h('div', { className: 'container' }, h('div', { className: 'section-head' }, h('h2', { text: section.heading }), h('p', {}, safeHtml(page, section.intro))), body))
+          ? h('div', { className: 'content grid' }, list.map((item) => keep(card(item, w), item)))
+          : section.section === 'mention'
+            ? h('ol', { className: 'content mentions' }, list.map((item, index) => keep(mentionItem(item, w, index + 1), item)))
+            : h('div', { className: 'content list' }, list.map((item) => keep(storyItem(item, w), item)))
+      const rail = h('div', { className: 'rail' }, h('div', { className: 'kicker', text: `${String(number).padStart(2, '0')} / ${SECTION_NAMES[section.section] ?? section.heading}` }), h('h2', { text: section.heading }), h('p', {}, safeHtml(page, section.intro)))
+      const block = h('section', { className: 'section' }, h('div', { className: 'container' }, h('div', { className: 'shell' }, rail, body)))
       block.dataset.section = section.section
       blocks.push(block)
     }
-    if (blocks.length === 0) blocks.push(h('div', { className: 'container' }, h('p', { className: 'empty', text: 'אין פריטים שמתאימים לסינון.' })))
+    if (blocks.length === 0) blocks.push(h('div', { className: 'container' }, h('p', { className: 'empty', text: 'אין תוצאות. נסו חיפוש אחר או כבו את "בלי מה שקראתי".' })))
     $('#day-sections').replaceChildren(...blocks)
     updateHiddenLine()
 
@@ -394,7 +517,7 @@ export function start(page, client) {
     $('#saved-chips').replaceChildren(
       ...SAVED_KINDS.map(([kind, label]) => {
         const count = [...marks.values()].filter((mark) => mark[kind]).length
-        return h('button', { type: 'button', className: 'btn', 'aria-pressed': String(savedKind === kind), text: `${label} (${count})`, onclick: () => ((savedKind = kind), renderSaved()) })
+        return h('button', { type: 'button', 'aria-pressed': String(savedKind === kind), onclick: () => ((savedKind = kind), renderSaved()) }, label, h('span', { className: 'count', text: String(count) }))
       }),
     )
     const rows = [...marks.values()].filter((mark) => mark[savedKind]).sort((a, b) => (b.updatedAt ?? '').localeCompare(a.updatedAt ?? ''))
@@ -627,6 +750,21 @@ export function start(page, client) {
     }
   })
   $('#sign-out').addEventListener('click', () => client.auth.signOut())
+  // Theme: light or dark, kept in localStorage.
+  const themeButton = $('#theme-toggle')
+  const paintTheme = () => (themeButton.textContent = page.documentElement.dataset.theme === 'dark' ? 'מצב בהיר' : 'מצב כהה')
+  themeButton.addEventListener('click', () => {
+    const next = page.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+    page.documentElement.dataset.theme = next
+    try {
+      localStorage.setItem('digest-theme', next)
+    } catch {}
+    paintTheme()
+  })
+  paintTheme()
+  // The section rails stick just below the toolbar, whose height changes as it wraps.
+  const tools = $('.tools')
+  if (tools && 'ResizeObserver' in window) new ResizeObserver(() => page.documentElement.style.setProperty('--tools-h', `${tools.offsetHeight}px`)).observe(tools)
   client.auth.restore().then(
     (identity) => identity ?? signedOut(),
     (error) => {
@@ -635,3 +773,4 @@ export function start(page, client) {
     },
   )
 }
+
