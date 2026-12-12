@@ -458,13 +458,17 @@ export function start(page, client) {
       const list = order(items.filter((item) => item.section === section.section && visible(item, w)))
       if (list.length === 0) continue
       number += 1
+      // Two page sections of the same kind share one block, so show both headings and intros.
+      const same = day.sections.filter((other) => other.section === section.section)
+      const heading = same.map((other) => other.heading).join(' · ')
+      const intro = same.map((other) => other.intro).join(' ')
       const body =
         section.section === 'card'
           ? h('div', { className: 'content grid' }, list.map((item) => keep(card(item, w), item)))
           : section.section === 'mention'
             ? h('ol', { className: 'content mentions' }, list.map((item, index) => keep(mentionItem(item, w, index + 1), item)))
             : h('div', { className: 'content list' }, list.map((item) => keep(storyItem(item, w), item)))
-      const rail = h('div', { className: 'rail' }, h('div', { className: 'kicker', text: `${String(number).padStart(2, '0')} / ${SECTION_NAMES[section.section] ?? section.heading}` }), h('h2', { text: section.heading }), h('p', {}, safeHtml(page, section.intro)))
+      const rail = h('div', { className: 'rail' }, h('div', { className: 'kicker', text: `${String(number).padStart(2, '0')} / ${SECTION_NAMES[section.section] ?? section.heading}` }), h('h2', { text: heading }), h('p', {}, safeHtml(page, intro)))
       const block = h('section', { className: 'section' }, h('div', { className: 'container' }, h('div', { className: 'shell' }, rail, body)))
       block.dataset.section = section.section
       blocks.push(block)
